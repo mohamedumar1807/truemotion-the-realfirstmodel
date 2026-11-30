@@ -138,22 +138,22 @@ export const AdminWatchProfileModal: React.FC = () => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="w-full max-w-5xl bg-gradient-to-b from-[#0F111A] via-[#090A10] to-[#07080C] border border-[#D4AF37]/35 rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.95),0_0_30px_rgba(212,175,55,0.15)] overflow-hidden flex flex-col max-h-[94vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#162C22]/55 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="w-full max-w-5xl bg-white border border-[#E2D9C8] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh] text-[#1A231E]">
         {/* Master Profile Header */}
-        <div className="bg-gradient-to-r from-[#18140B] via-[#0C0E14] to-[#18140B] px-6 py-4 border-b border-[#D4AF37]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-[#FAF7F2] px-6 py-4 border-b border-[#E2D9C8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#241C0E] to-[#0A0B10] border border-[#D4AF37]/50 text-[#E6CA65] flex items-center justify-center font-bold shadow-[0_0_15px_rgba(212,175,55,0.2)]">
-              <WatchIcon className="w-5 h-5 text-[#E6CA65]" />
+            <div className="w-10 h-10 rounded-xl bg-[#162C22] text-[#FAF7F2] flex items-center justify-center font-bold shadow-sm">
+              <WatchIcon className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-mono-code font-bold text-gold-gradient">
+                <span className="text-sm font-mono-code font-bold text-[#C2561A]">
                   {watch.tmqcWatchId}
                 </span>
                 <VerificationStatusCard watch={watch} variant="badge" />
               </div>
-              <h2 className="text-base font-serif italic text-white mt-0.5">
+              <h2 className="text-base font-display font-bold text-[#162C22] mt-0.5">
                 {watch.brand} {watch.model}
               </h2>
             </div>
@@ -162,14 +162,14 @@ export const AdminWatchProfileModal: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPublicVerifyWatchId(watch.tmqcWatchId)}
-              className="px-3.5 py-1.5 rounded-xl bg-[#141724] hover:bg-[#1E2336] text-[#D8D4CA] border border-[#D4AF37]/30 text-xs font-medium flex items-center gap-1.5 transition cursor-pointer"
+              className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#162C22] border border-[#D6CCB8] text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
             >
-              <QrCode className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <QrCode className="w-3.5 h-3.5 text-[#C2561A]" />
               <span>Public QR Scan</span>
             </button>
             <button
               onClick={() => setSelectedWatchIdForProfile(null)}
-              className="p-1.5 rounded-lg text-[#888888] hover:text-white hover:bg-[#1A1D2C] transition cursor-pointer"
+              className="p-1.5 rounded-lg text-[#5C6660] hover:text-[#162C22] hover:bg-[#EFE8DC] transition cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -177,15 +177,15 @@ export const AdminWatchProfileModal: React.FC = () => {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="bg-[#090A10] px-6 border-b border-[#D4AF37]/20 flex items-center gap-1 overflow-x-auto text-xs scrollbar-none">
+        <div className="bg-white px-6 border-b border-[#E2D9C8] flex items-center gap-1 overflow-x-auto text-xs scrollbar-none">
           {tabs.map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3 py-2.5 border-b-2 font-medium transition whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-2.5 border-b-2 font-semibold transition whitespace-nowrap cursor-pointer ${
                 activeTab === tab
-                  ? 'border-[#D4AF37] text-gold-gradient font-bold'
-                  : 'border-transparent text-[#8C887B] hover:text-white'
+                  ? 'border-[#C2561A] text-[#C2561A] font-bold'
+                  : 'border-transparent text-[#5C6660] hover:text-[#162C22]'
               }`}
             >
               {tab}
@@ -643,13 +643,18 @@ export const AdminWatchProfileModal: React.FC = () => {
                           8. Visible Inconsistencies
                         </span>
                         <div className="text-xs">
-                          {watch.aiInspectionReport.visible_inconsistencies && watch.aiInspectionReport.visible_inconsistencies.length > 0 ? (
-                            <span className="text-[#F87171] font-mono-code">{watch.aiInspectionReport.visible_inconsistencies.join('; ')}</span>
-                          ) : (
-                            <span className="text-[#34D399] font-mono-code flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> None detected
-                            </span>
-                          )}
+                          {(() => {
+                            const raw = watch.aiInspectionReport.visible_inconsistencies as unknown;
+                            const text = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : '';
+                            const hasIssue = Array.isArray(raw) ? raw.length > 0 : Boolean(text && !/^(none|zero)\b/i.test(text));
+                            return hasIssue ? (
+                              <span className="text-[#F87171] font-mono-code">{text}</span>
+                            ) : (
+                              <span className="text-[#34D399] font-mono-code flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> {text || 'None detected'}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </div>
 
@@ -659,13 +664,18 @@ export const AdminWatchProfileModal: React.FC = () => {
                           9. Missing / Unclear Evidence
                         </span>
                         <div className="text-xs">
-                          {watch.aiInspectionReport.missing_or_unclear_evidence && watch.aiInspectionReport.missing_or_unclear_evidence.length > 0 ? (
-                            <span className="text-[#FBBF24] font-mono-code">{watch.aiInspectionReport.missing_or_unclear_evidence.join('; ')}</span>
-                          ) : (
-                            <span className="text-[#34D399] font-mono-code flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> All 6 angles verified
-                            </span>
-                          )}
+                          {(() => {
+                            const raw = watch.aiInspectionReport.missing_or_unclear_evidence as unknown;
+                            const text = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : '';
+                            const hasMissing = Array.isArray(raw) ? raw.length > 0 : Boolean(text && !/^(none|zero)\b/i.test(text));
+                            return hasMissing ? (
+                              <span className="text-[#FBBF24] font-mono-code">{text}</span>
+                            ) : (
+                              <span className="text-[#34D399] font-mono-code flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> {text || 'All 6 angles verified'}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </div>
 
@@ -675,13 +685,18 @@ export const AdminWatchProfileModal: React.FC = () => {
                           10. Risk Flags
                         </span>
                         <div className="text-xs">
-                          {watch.aiInspectionReport.risk_flags && watch.aiInspectionReport.risk_flags.length > 0 ? (
-                            <span className="text-[#F87171] font-mono-code">{watch.aiInspectionReport.risk_flags.join('; ')}</span>
-                          ) : (
-                            <span className="text-[#34D399] font-mono-code flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> Zero counterfeit flags
-                            </span>
-                          )}
+                          {(() => {
+                            const raw = watch.aiInspectionReport.risk_flags as unknown;
+                            const text = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : '';
+                            const hasFlags = Array.isArray(raw) ? raw.length > 0 : Boolean(text && !/^(none|zero)\b/i.test(text));
+                            return hasFlags ? (
+                              <span className="text-[#F87171] font-mono-code">{text}</span>
+                            ) : (
+                              <span className="text-[#34D399] font-mono-code flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" /> {text || 'Zero counterfeit flags'}
+                              </span>
+                            );
+                          })()}
                         </div>
                       </div>
 
@@ -741,6 +756,33 @@ export const AdminWatchProfileModal: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {watch.videoEvidence && !watchEvidence.some((ev) => ev.mediaUrl === watch.videoEvidence) && (
+                  <div className="p-3 rounded-xl bg-[#080808] border border-[#34D399]/40 text-xs space-y-2">
+                    <div className="relative w-full h-44 rounded-lg overflow-hidden border border-[#222222] bg-black">
+                      <video
+                        src={watch.videoEvidence}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between text-[10px] text-[#888888]">
+                      <span className="font-mono-code text-[#C5A059] flex items-center gap-1">
+                        <Video className="w-3 h-3 text-[#34D399]" />
+                        Continuous Video Evidence
+                      </span>
+                      <span className="text-[#34D399] font-semibold">Supabase</span>
+                    </div>
+                    <h5 className="font-semibold text-white flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
+                      Continuous Video Verification Recording
+                    </h5>
+                    <p className="text-[11px] text-[#888888]">
+                      {watch.videoDuration ? `Duration: ${watch.videoDuration}s · ` : ''}Streamed directly from Supabase Storage.
+                    </p>
+                  </div>
+                )}
                 {watchEvidence.map((ev) => {
                   const isVideo =
                     ev.event.toLowerCase().includes('video') ||

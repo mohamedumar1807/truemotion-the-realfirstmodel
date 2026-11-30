@@ -1,0 +1,357 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - generic:
+          - link:
+            - /url: "#main"
+            - generic: Skip to content
+        - generic:
+          - banner:
+            - generic:
+              - generic:
+                - link:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr
+                  - generic: Back to organization home
+                - generic:
+                  - generic:
+                    - link:
+                      - /url: /dashboard/org/qljktyqngxutkeviudgr
+                      - generic: mohamedumar1807's Org
+                    - link:
+                      - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                      - generic: Free
+                    - button
+                  - generic:
+                    - generic:
+                      - link:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - generic: mohamedumar1807's Project
+                      - button
+                    - generic:
+                      - link:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - generic: main
+                        - generic: Production
+                      - button
+                - generic:
+                  - button:
+                    - generic: Connect
+              - generic:
+                - button:
+                  - generic: Feedback
+                - generic:
+                  - button:
+                    - generic:
+                      - paragraph: Search...
+                    - generic [aria-hidden]:
+                      - generic: Ctrl K
+                  - button:
+                    - generic: Help
+                  - generic:
+                    - button:
+                      - generic: Advisor Center
+                  - button:
+                    - generic: SQL Editor
+                  - button:
+                    - generic: AI Assistant
+                - button
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - navigation:
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                            - generic: Compute
+                            - generic: New
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+                            - generic: Advisors
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+                - generic:
+                  - generic:
+                    - button
+          - generic:
+            - generic:
+              - generic:
+                - main:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - heading [level=4]: Storage
+                              - generic:
+                                - menu:
+                                  - list:
+                                    - generic:
+                                      - generic:
+                                        - generic: Manage
+                                        - generic:
+                                          - link:
+                                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                                            - menuitem:
+                                              - generic:
+                                                - generic:
+                                                  - paragraph: Files
+                                        - generic:
+                                          - link:
+                                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/analytics
+                                            - menuitem:
+                                              - generic:
+                                                - generic:
+                                                  - paragraph: Analytics
+                                        - generic:
+                                          - link:
+                                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/vectors
+                                            - menuitem:
+                                              - generic:
+                                                - generic:
+                                                  - paragraph: Vectors
+                                      - generic:
+                                        - generic: Configuration
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/s3
+                                          - menuitem:
+                                            - generic:
+                                              - paragraph: S3
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/signing-keys
+                                          - menuitem:
+                                            - generic:
+                                              - paragraph: URL signing keys
+                      - separator [disabled]
+                      - generic:
+                        - generic:
+                          - main:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - heading [level=1]: Files
+                                    - generic: General file storage for most types of digital content
+                                  - generic:
+                                    - link:
+                                      - /url: https://supabase.com/docs/guides/storage/buckets/fundamentals
+                                      - generic: Docs
+                              - generic:
+                                - generic:
+                                  - navigation:
+                                    - menu:
+                                      - listitem:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                                          - text: Buckets
+                                      - listitem:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files/settings
+                                          - text: Settings
+                                      - listitem:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files/policies
+                                          - text: Policies
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - heading [level=2]: Buckets
+                                          - generic: Write policies for each bucket to control access to the bucket and its contents
+                                        - button [expanded]
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - group:
+                                            - textbox:
+                                              - /placeholder: Filter buckets
+                                            - group
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - heading [level=3]: platform-assets
+                                                    - generic: Public
+                                                - button:
+                                                  - generic: New policy
+                                              - generic:
+                                                - paragraph: No policies created yet
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - heading [level=3]: investigation-attachments
+                                                - button:
+                                                  - generic: New policy
+                                              - generic:
+                                                - paragraph: No policies created yet
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - heading [level=3]: complaint-evidence
+                                                - button:
+                                                  - generic: New policy
+                                              - generic:
+                                                - paragraph: No policies created yet
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - heading [level=3]: product-media
+                                                    - generic: Public
+                                                - button:
+                                                  - generic: New policy
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - table:
+                                                      - rowgroup:
+                                                        - row:
+                                                          - columnheader: Name
+                                                          - columnheader: Command
+                                                          - columnheader: Applied to
+                                                          - columnheader:
+                                                            - generic: Actions
+                                                      - rowgroup:
+                                                        - row:
+                                                          - cell:
+                                                            - generic:
+                                                              - button:
+                                                                - generic: Authenticated insert 1y6ia2u_0
+                                                          - cell:
+                                                            - code: INSERT
+                                                          - cell:
+                                                            - generic:
+                                                              - generic:
+                                                                - generic:
+                                                                  - code: authenticated
+                                                          - cell:
+                                                            - button
+                                                        - row:
+                                                          - cell:
+                                                            - generic:
+                                                              - button:
+                                                                - generic: Public read access 1y6ia2u_0
+                                                          - cell:
+                                                            - code: SELECT
+                                                          - cell:
+                                                            - generic:
+                                                              - generic:
+                                                                - generic:
+                                                                  - code: authenticated
+                                                          - cell:
+                                                            - button
+                                          - generic:
+                                            - generic:
+                                              - generic:
+                                                - generic:
+                                                  - generic:
+                                                    - heading [level=3]: seller-documents
+                                                - button:
+                                                  - generic: New policy
+                                              - generic:
+                                                - paragraph: No policies created yet
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - heading [level=2]: Schema
+                                        - generic: Write policies for the tables under the storage schema directly for greater control
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - heading [level=3]: Other policies under storage.objects
+                                          - button:
+                                            - generic: New policy
+                                        - generic:
+                                          - paragraph: No policies created yet
+                                      - generic:
+                                        - generic:
+                                          - generic:
+                                            - generic:
+                                              - heading [level=3]: Policies under storage.buckets
+                                          - button:
+                                            - generic: New policy
+                                        - generic:
+                                          - paragraph: No policies created yet
+  - region "Notifications alt+T"
+  - dialog "Reviewing policies to be created for platform-assets Docs Close" [ref=f35e3899]:
+    - heading "Reviewing policies to be created for platform-assets Docs Close" [level=2] [ref=f35e3900]:
+      - generic [ref=f35e3729]:
+        - generic [ref=f35e3730]: Reviewing policies to be created for platform-assets
+        - link "Docs" [ref=f35e3731] [cursor=pointer]:
+          - /url: https://supabase.com/docs/learn/auth-deep-dive/auth-policies
+        - button "Close" [ref=f35e3736]
+    - generic [ref=f35e3901]:
+      - paragraph [ref=f35e3904]:
+        - text: These are the SQL statements that will be used to create your policies. The suffix appended to the end of your policy name (
+        - code [ref=f35e3905]: "[hashString]_[number]"
+        - text: ) just functions as a unique identifier for each of your policies.
+      - generic [ref=f35e3907]:
+        - paragraph [ref=f35e3908]: Add policy for the SELECT operation under the policy "Public read access"
+        - code [ref=f35e3912]:
+          - generic [ref=f35e3913]:
+            - generic [ref=f35e3918]: CREATE POLICY "Public read access 1u6uae5_0" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'platform-assets');
+            - textbox "Editor content" [active] [ref=f35e3928]: CREATE POLICY "Public read access 1u6uae5_0" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'platform-assets');
+    - generic [ref=f35e3930]:
+      - button "Back to edit" [ref=f35e3931] [cursor=pointer]
+      - button "Save policy" [ref=f35e3933] [cursor=pointer]

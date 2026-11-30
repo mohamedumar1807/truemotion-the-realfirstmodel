@@ -1,0 +1,69 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [aria-hidden] [ref=e6]:
+        - generic [ref=e7]: Loading
+        - progressbar [aria-hidden] [ref=e8]
+      - main [ref=e235]:
+        - generic [ref=e236]:
+          - generic [ref=e238]:
+            - generic [ref=e239]: Sign in with Google
+            - img "Firebase CLI" [ref=e243]
+          - generic [ref=e244]:
+            - heading "2-Step Verification" [level=1] [ref=e245]
+            - generic [ref=e246]: To help keep your account safe, Google wants to make sure it’s really you trying to sign in
+            - generic [ref=e247]: mohamedumar0607@gmail.com
+        - generic [ref=e264]:
+          - heading "Choose how you want to sign in:" [level=2] [ref=e266]
+          - list [ref=e271]:
+            - listitem [ref=e272]:
+              - link "Get a one-time security code Sign in on another device with your passkey or security key to get a code" [ref=e273] [cursor=pointer]:
+                - generic [ref=e278]:
+                  - generic [ref=e279]: Get a one-time security code
+                  - generic [ref=e280]: Sign in on another device with your passkey or security key to get a code
+            - listitem [ref=e281]:
+              - link "Use your Security Key Can’t find an eligible device" [disabled]:
+                - generic:
+                  - text: Use your Security Key
+                  - generic: Can’t find an eligible device
+            - listitem [ref=e282]:
+              - link [ref=e283] [cursor=pointer]:
+                - generic [ref=e287]:
+                  - text: Tap
+                  - strong [ref=e288]: "Yes"
+                  - text: on your phone or tablet
+            - listitem [ref=e289]:
+              - link "Use your phone or tablet to get a security code (even if it’s offline)" [ref=e290] [cursor=pointer]
+            - listitem [ref=e295]:
+              - link "Get a verification code at •••••• •••73 2-Step Verification phone Standard rates apply" [ref=e296] [cursor=pointer]:
+                - generic [ref=e300]:
+                  - generic [ref=e301]:
+                    - text: Get a verification code at
+                    - generic [ref=e302]: •••••• •••73
+                  - generic [ref=e303]:
+                    - text: 2-Step Verification phone
+                    - generic [ref=e304]: Standard rates apply
+            - listitem [ref=e305]:
+              - link "Use your passkey" [ref=e306] [cursor=pointer]
+            - listitem [ref=e311]:
+              - link "Try another way" [ref=e312] [cursor=pointer]
+        - button "Scroll down" [ref=e320]
+    - contentinfo [ref=e72]:
+      - combobox "Change language English (United States)" [ref=e76] [cursor=pointer]:
+        - generic [aria-hidden]:
+          - generic: English (United States)
+      - list [ref=e78]:
+        - listitem [ref=e79]:
+          - link "Open Google Account Help Center (external, opens in a new window)" [ref=e80] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=en-US&p=account_iph
+            - text: Help
+        - listitem [ref=e81]:
+          - link "Privacy Policy (external, opens in a new window)" [ref=e82] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US&privacy=true
+            - text: Privacy
+        - listitem [ref=e83]:
+          - link "Google Terms of Service (external, opens in a new window)" [ref=e84] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US
+            - text: Terms
+  - iframe [ref=e85]
+  - generic [ref=e164]: 2-Step Verification To help keep your account safe, Google wants to make sure it’s really you trying to sign in

@@ -1,0 +1,32 @@
+- generic [ref=f1e2]:
+  - img "Loading" [ref=f1e4]
+  - generic [ref=f1e7]:
+    - link "Skip to main content" [ref=f1e8] [cursor=pointer]:
+      - /url: "#main"
+    - banner:
+      - heading [level=1] [ref=f1e11]:
+        - link "Firebase Console" [ref=f1e12] [cursor=pointer]:
+          - /url: "#"
+          - img "Firebase logo" [ref=f1e15]
+    - main [ref=f1e17]:
+      - progressbar [ref=f1e21]
+    - generic "Gemini in Firebase" [ref=f1e36]:
+      - generic [ref=f1e37]:
+        - generic [ref=f1e38]:
+          - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f1e46] [cursor=pointer]'
+          - button "Open alerts" [ref=f1e50] [cursor=pointer]:
+            - img [aria-hidden] [ref=f1e51]: notifications
+          - button "Chat with Gemini (Alt+G)" [disabled] [ref=f1e59]:
+            - img [aria-hidden] [ref=f1e61]: spark
+            - tooltip [aria-hidden] [ref=f1e64]:
+              - text: Gemini in Firebase
+              - generic [ref=f1e65]: Select a project to use Gemini in Firebase
+          - button "Help" [ref=f1e68] [cursor=pointer]:
+            - img [aria-hidden] [ref=f1e69]: contact_support
+          - separator [ref=f1e72]
+          - button "Activate Cloud Shell" [ref=f1e73] [cursor=pointer]:
+            - tooltip [aria-hidden] [ref=f1e79]
+          - button "Toggle Learn Panel" [disabled]:
+            - img [aria-hidden]: school
+        - 'button "Current theme: Light, adjust theme" [ref=f1e83] [cursor=pointer]':
+          - img [aria-hidden] [ref=f1e84]: dark_mode

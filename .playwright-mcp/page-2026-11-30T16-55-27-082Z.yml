@@ -1,0 +1,218 @@
+- generic [ref=f43e1]:
+  - generic [ref=f43e4]:
+    - link "Skip to main content" [ref=f43e5] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f43e7]:
+      - generic [ref=f43e8]:
+        - navigation "Firebase Console products" [ref=f43e10]:
+          - heading [level=2] [ref=f43e11]:
+            - link "Firebase console (Go to project list)" [ref=f43e12] [cursor=pointer]:
+              - /url: "#"
+              - img "Firebase logo" [ref=f43e15]
+          - generic [ref=f43e19]:
+            - img [aria-hidden] [ref=f43e20]: search
+            - combobox "Search products and features" [ref=f43e21]
+          - link "Project Overview" [ref=f43e23] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f43e24]: gmp_nav20_overview
+          - menu [ref=f43e26]:
+            - menuitem "Settings" [ref=f43e27]:
+              - generic [ref=f43e28] [cursor=pointer]:
+                - img [aria-hidden] [ref=f43e29]: settings
+                - generic [ref=f43e30]: Settings
+                - img [aria-hidden] [ref=f43e31]: chevron_right
+        - separator [ref=f43e32]
+        - generic [ref=f43e1102]:
+          - generic [ref=f43e1103]: Project shortcuts
+          - group "Project shortcuts" [ref=f43e1104]:
+            - link "Storage" [ref=f43e1106] [cursor=pointer]:
+              - /url: "#"
+              - img [aria-hidden] [ref=f43e1107]: gmp_nav20_storage
+              - generic [ref=f43e1109]:
+                - button "Hide Storage" [ref=f43e1110]
+                - button "Pin Storage" [ref=f43e1111]
+            - link "Firestore" [ref=f43e1113] [cursor=pointer]:
+              - /url: "#"
+              - img [aria-hidden] [ref=f43e1114]: gmp_firestore
+              - generic [ref=f43e1116]:
+                - button "Hide Firestore" [ref=f43e1117]
+                - button "Pin Firestore" [ref=f43e1118]
+        - separator [ref=f43e1119]
+        - generic [ref=f43e58]:
+          - generic [ref=f43e59]: Product categories
+          - menu "Product categories" [ref=f43e60]:
+            - menuitem "Databases & Storage" [ref=f43e61]:
+              - generic [ref=f43e62] [cursor=pointer]:
+                - generic [ref=f43e63]: Databases & Storage
+                - img [aria-hidden] [ref=f43e64]: chevron_right
+            - menuitem "Security" [ref=f43e65]:
+              - generic [ref=f43e66] [cursor=pointer]:
+                - generic [ref=f43e67]: Security
+                - img [aria-hidden] [ref=f43e68]: chevron_right
+            - menuitem "AI services" [ref=f43e69]:
+              - generic [ref=f43e70] [cursor=pointer]:
+                - generic [ref=f43e71]: AI services
+                - img [aria-hidden] [ref=f43e72]: chevron_right
+            - menuitem "Hosting & Serverless" [ref=f43e73]:
+              - generic [ref=f43e74] [cursor=pointer]:
+                - generic [ref=f43e75]: Hosting & Serverless
+                - img [aria-hidden] [ref=f43e76]: chevron_right
+            - menuitem "DevOps & Engagement" [ref=f43e77]:
+              - generic [ref=f43e78] [cursor=pointer]:
+                - generic [ref=f43e79]: DevOps & Engagement
+                - img [aria-hidden] [ref=f43e80]: chevron_right
+            - menuitem "Analytics" [ref=f43e81]:
+              - generic [ref=f43e82] [cursor=pointer]:
+                - generic [ref=f43e83]: Analytics
+                - img [aria-hidden] [ref=f43e84]: chevron_right
+      - generic [ref=f43e85]:
+        - separator [ref=f43e86]
+        - 'group "Billing plan: Spark" [ref=f43e1272]':
+          - generic [ref=f43e1273]:
+            - generic "Billing plan name" [ref=f43e1274]:
+              - generic [ref=f43e1275]: "Billing plan:"
+              - text: Spark
+            - generic "Billing plan description" [ref=f43e1276]: No-cost ($0/month)
+          - button "Upgrade billing plan" [ref=f43e1278]:
+            - generic [ref=f43e1279]:
+              - generic [ref=f43e1280]: Upgrade
+              - generic [ref=f43e1281]: New
+            - tooltip [aria-hidden] [ref=f43e1286]
+        - separator [ref=f43e88]
+        - button "Toggle navigation sidebar" [expanded] [ref=f43e90] [cursor=pointer]:
+          - img [aria-hidden] [ref=f43e91]: chevron_left
+    - banner:
+      - generic [ref=f43e94]:
+        - button "TrueMotionqc (Open select project menu)" [ref=f43e1121] [cursor=pointer]:
+          - text: TrueMotionqc
+          - img [aria-hidden] [ref=f43e356]: arrow_drop_down
+        - link "Project settings" [ref=f43e1291] [cursor=pointer]:
+          - /url: "#"
+    - main [ref=f43e97]:
+      - generic [ref=f43e1123]:
+        - region "Product header" [ref=f43e1124]:
+          - generic [ref=f43e1126]:
+            - heading "Project settings" [level=2] [ref=f43e1130]
+            - tablist "Product features" [ref=f43e1134]:
+              - generic [ref=f43e1137]:
+                - 'tab "Selected Tab: General" [selected] [ref=f43e1138] [cursor=pointer]':
+                  - generic [ref=f43e1140]: General
+                - tab "Cloud Messaging" [ref=f43e1144] [cursor=pointer]
+                - tab "Integrations" [ref=f43e1150] [cursor=pointer]
+                - tab "Service accounts" [ref=f43e1156] [cursor=pointer]
+                - tab "Data privacy" [ref=f43e1162] [cursor=pointer]
+                - tab "Users and permissions" [ref=f43e1168] [cursor=pointer]
+                - tab "Alerts" [ref=f43e1174] [cursor=pointer]
+        - generic [ref=f43e1181]:
+          - generic [ref=f43e1184]:
+            - heading "Your project" [level=2] [ref=f43e1185]
+            - button "View in Google Cloud (opens in new tab)" [ref=f43e1187]:
+              - generic [ref=f43e1194]: View in Google Cloud open_in_new
+          - generic [ref=f43e1198]:
+            - generic [ref=f43e1199]:
+              - generic [ref=f43e1201]:
+                - generic [ref=f43e1202]: Project name
+                - generic [ref=f43e1203]: TrueMotionqc
+                - button "Edit project name" [ref=f43e1204] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f43e1205]: mode_edit
+              - generic [ref=f43e1208]:
+                - generic [ref=f43e1209]:
+                  - text: Project ID
+                  - button "Learn more about project IDs" [ref=f43e1211]:
+                    - img [aria-hidden] [ref=f43e1212]: help
+                - generic [ref=f43e1213]: truemotion-11de7
+              - generic [ref=f43e1214]:
+                - generic [ref=f43e1215]:
+                  - text: Project number
+                  - button "Learn more about project numbers" [ref=f43e1217]:
+                    - img [aria-hidden] [ref=f43e1218]: help
+                - generic [ref=f43e1219]: "164140007973"
+            - separator [ref=f43e1220]
+            - generic [ref=f43e1221]:
+              - heading "Environment" [level=3] [ref=f43e1222]
+              - generic [ref=f43e1223]: This setting customizes your project for different stages of the app lifecycle
+              - generic [ref=f43e1224]:
+                - generic [ref=f43e1225]: Environment type
+                - generic [ref=f43e1226]: Unspecified
+                - button "Edit environment type" [ref=f43e1228] [cursor=pointer]:
+                  - img [aria-hidden] [ref=f43e1229]: mode_edit
+        - heading "Your apps" [level=2] [ref=f43e1236]
+        - generic [ref=f43e1238]:
+          - generic [ref=f43e1239]:
+            - text: There are no apps in your project
+            - generic [ref=f43e1240]: Select a platform to get started
+          - generic [ref=f43e1242]:
+            - button "Add Firebase to your Apple app" [ref=f43e1243] [cursor=pointer]:
+              - img [aria-hidden] [ref=f43e1244]: plat_ios
+            - button "Add Firebase to your Android app" [ref=f43e1247] [cursor=pointer]:
+              - img [aria-hidden] [ref=f43e1248]: plat_android
+            - button "Add Firebase to your Web app" [ref=f43e1251] [cursor=pointer]:
+              - img [aria-hidden] [ref=f43e1252]: plat_web
+            - button "Add Firebase to your Unity apps" [ref=f43e1256] [cursor=pointer]:
+              - img [aria-hidden] [ref=f43e1257]: plat_unity
+            - button "Add Firebase to your Flutter app" [ref=f43e1260] [cursor=pointer]:
+              - img [aria-hidden] [ref=f43e1261]: plat_flutter
+        - button "Delete project" [ref=f43e1266]:
+          - img [aria-hidden] [ref=f43e1267]: delete
+    - generic "Gemini in Firebase" [ref=f43e282]:
+      - generic [ref=f43e283]:
+        - generic [ref=f43e284]:
+          - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f43e292] [cursor=pointer]'
+          - button "Open alerts" [ref=f43e296] [cursor=pointer]:
+            - img [aria-hidden] [ref=f43e297]: notifications
+          - button "Chat with Gemini (Alt+G)" [ref=f43e305] [cursor=pointer]:
+            - img [aria-hidden] [ref=f43e307]: spark
+          - button "Help" [ref=f43e310] [cursor=pointer]:
+            - img [aria-hidden] [ref=f43e311]: contact_support
+          - separator [ref=f43e314]
+          - button "Activate Cloud Shell" [ref=f43e315] [cursor=pointer]:
+            - tooltip [aria-hidden] [ref=f43e321]
+          - button "Toggle Learn Panel" [ref=f43e324] [cursor=pointer]:
+            - img [aria-hidden] [ref=f43e325]: school
+        - 'button "Current theme: Light, adjust theme" [ref=f43e329] [cursor=pointer]':
+          - img [aria-hidden] [ref=f43e330]: dark_mode
+  - generic [ref=f43e333]: A user-assigned unique identifier for your Firebase project. This identifier may appear in URLs or names for some Firebase resources, but it should generally be treated as a convenience alias to reference your project.
+  - dialog "Add Firebase to your web app" [ref=f43e1295]:
+    - generic [ref=f43e1297]:
+      - link "Go to docs (opens Firebase documentation in new tab)" [ref=f43e1299] [cursor=pointer]:
+        - /url: https://firebase.google.com/docs/web/setup?hl=en&authuser=0
+        - text: Go to docs open_in_new
+      - generic [ref=f43e1300]:
+        - generic [ref=f43e1301]:
+          - heading "Add Firebase to your web app" [active] [level=1] [ref=f43e1303]
+          - button "Close" [ref=f43e1304] [cursor=pointer]:
+            - img [aria-hidden] [ref=f43e1305]: close
+        - generic [ref=f43e1312]:
+          - img [aria-hidden] [ref=f43e1313]: bolt
+          - generic [ref=f43e1314]: You can also register a web app with an AI coding agent
+          - button "Try it" [ref=f43e1316]
+        - generic [ref=f43e1323]:
+          - generic [ref=f43e1324]:
+            - button "Register app" [expanded] [ref=f43e1325] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f43e1328]: "1"
+            - region "Register app" [ref=f43e1333]:
+              - generic [ref=f43e1339]:
+                - generic [ref=f43e1340]:
+                  - generic [ref=f43e1342]:
+                    - generic [ref=f43e1343]:
+                      - generic [ref=f43e1344]: App nickname
+                      - button "Learn more about app nicknames" [ref=f43e1346]:
+                        - img [aria-hidden] [ref=f43e1347]: help
+                    - textbox "App nickname" [ref=f43e1348]:
+                      - /placeholder: My web app
+                  - generic [ref=f43e1349]:
+                    - generic [ref=f43e1350]:
+                      - generic [ref=f43e1352] [cursor=pointer]:
+                        - checkbox "Also set up Firebase Hosting for this app." [ref=f43e1355]
+                        - generic [ref=f43e1357]:
+                          - text: Also set up
+                          - strong [ref=f43e1358]: Firebase Hosting
+                          - text: for this app.
+                      - link "Learn more about Firebase Hosting (opens in new tab)" [ref=f43e1360] [cursor=pointer]:
+                        - /url: https://firebase.google.com/docs/hosting/?hl=en&authuser=0
+                        - text: Learn more open_in_new
+                    - generic [ref=f43e1361]: Hosting can also be set up later. There is no cost to get started anytime.
+                - generic [ref=f43e1362]:
+                  - button "Register app" [disabled]
+          - button "Add Firebase SDK" [disabled] [ref=f43e1364] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f43e1367]: "2"

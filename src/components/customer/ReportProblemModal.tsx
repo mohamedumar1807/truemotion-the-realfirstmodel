@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { DisputeIssue } from '../../types';
+import { uploadFileToSupabaseBucket } from '../../services/supabaseStorageService';
 
 interface ReportProblemModalProps {
   watchId: string;
@@ -30,28 +31,52 @@ const ISSUE_OPTIONS: DisputeIssue[] = [
 ];
 
 export const ReportProblemModal: React.FC<ReportProblemModalProps> = ({ watchId, orderId, onClose }) => {
-  const { watches, orders, openDispute } = useApp();
+  const { watches, orders, openDispute, currentUser } = useApp();
 
   const watch = watches.find((w) => w.watchId === watchId) || watches[0];
-  const linkedOrder = orders.find((o) => o.watchId === watch.watchId || o.orderId === orderId);
+  const linkedOrder = orders.find((o) => (watch && o.watchId === watch.watchId) || o.orderId === orderId);
 
   const [selectedIssue, setSelectedIssue] = useState<DisputeIssue>(
     'Not as described'
   );
   const [description, setDescription] = useState<string>('');
   
-  // Section 24: Four evidence upload items
-  const [boxPhotoUrl, setBoxPhotoUrl] = useState<string>(
-    'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&auto=format&fit=crop&q=80'
-  );
-  const [sealPhotoUrl, setSealPhotoUrl] = useState<string>(
-    'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80'
-  );
+  // Section 24: Evidence uploads stored in Supabase `complaint-evidence` bucket
+  const [boxPhotoUrl, setBoxPhotoUrl] = useState<string>('');
+  const [sealPhotoUrl, setSealPhotoUrl] = useState<string>('');
   const [sealCondition, setSealCondition] = useState<'Intact' | 'Broken'>('Broken');
-  const [customerEvidenceUrl, setCustomerEvidenceUrl] = useState<string>(
-    'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&auto=format&fit=crop&q=80'
-  );
+  const [customerEvidenceUrl, setCustomerEvidenceUrl] = useState<string>('');
+  const [uploadingSlot, setUploadingSlot] = useState<'box' | 'seal' | 'watch' | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [customerScaleWeight, setCustomerScaleWeight] = useState<string>('142.10');
+
+  const handleEvidenceFileUpload = async (
+    slot: 'box' | 'seal' | 'watch',
+    file: File | undefined
+  ) => {
+    if (!file) return;
+    setUploadError(null);
+    setUploadingSlot(slot);
+    try {
+      const entityId = linkedOrder?.orderId || watch?.watchId || 'dispute';
+      const res = await uploadFileToSupabaseBucket({
+        bucket: 'complaint-evidence',
+        file,
+        folderPath: `${entityId}/${slot}`,
+        relatedEntityId: entityId,
+        uploadedBy: currentUser.userId,
+        fileCategory: `complaint_${slot}_photo`,
+      });
+      const url = res.accessUrl || '';
+      if (slot === 'box') setBoxPhotoUrl(url);
+      if (slot === 'seal') setSealPhotoUrl(url);
+      if (slot === 'watch') setCustomerEvidenceUrl(url);
+    } catch (err: any) {
+      setUploadError(err?.message || 'Failed to upload evidence to Supabase Storage.');
+    } finally {
+      setUploadingSlot(null);
+    }
+  };
 
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [comparisonResult, setComparisonResult] = useState<{
@@ -98,15 +123,15 @@ export const ReportProblemModal: React.FC<ReportProblemModalProps> = ({ watchId,
     setValidationError(null);
 
     openDispute({
-      watchId: watch.watchId,
-      tmqcWatchId: watch.tmqcWatchId,
-      orderId: linkedOrder?.orderId || 'TMQC-ORD-2026-00091',
-      customerId: 'CUST-001',
-      customerName: 'Marcus Vance',
-      sellerId: watch.sellerId,
+      watchId: watch?.watchId,
+      tmqcWatchId: watch?.tmqcWatchId,
+      orderId: linkedOrder?.orderId || orderId || 'TMQC-ORD-UNKNOWN',
+      customerId: currentUser.userId,
+      customerName: currentUser.name,
+      sellerId: watch?.sellerId,
       issue: selectedIssue,
       description: `[Seal: ${sealCondition}] [Customer Weight: ${customerScaleWeight || 'N/A'}g] - ${description}`,
-      customerEvidence: [boxPhotoUrl, sealPhotoUrl, customerEvidenceUrl],
+      customerEvidence: [boxPhotoUrl, sealPhotoUrl, customerEvidenceUrl].filter(Boolean),
     });
 
     setSubmittedSuccess(true);
@@ -183,28 +208,40 @@ export const ReportProblemModal: React.FC<ReportProblemModalProps> = ({ watchId,
               <span className="text-[10px] text-[#888888] font-mono-code">4 Inspection Vectors</span>
             </div>
 
+            {uploadError && (
+              <div className="p-2.5 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[11px]">
+                {uploadError}
+              </div>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* 1. Received Box Photo */}
               <div className="p-2.5 rounded-xl bg-[#080808] border border-[#222222] space-y-2">
                 <span className="text-[10px] uppercase font-mono-code text-[#C5A059] block font-semibold">
                   1. Received Box Photo
                 </span>
-                <img
-                  src={boxPhotoUrl}
-                  alt="Received Box"
-                  className="w-full h-24 object-cover rounded-lg border border-[#333]"
-                  referrerPolicy="no-referrer"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    const sample = prompt('Enter box photo URL:', 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&auto=format&fit=crop&q=80');
-                    if (sample) setBoxPhotoUrl(sample);
-                  }}
-                  className="w-full py-1 text-[10px] rounded bg-white/5 hover:bg-white/10 text-[#bbb] font-mono-code text-center block transition"
-                >
-                  Change Box Photo
-                </button>
+                {boxPhotoUrl ? (
+                  <img
+                    src={boxPhotoUrl}
+                    alt="Received Box"
+                    className="w-full h-24 object-cover rounded-lg border border-[#333]"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-full h-24 rounded-lg border border-dashed border-[#333] flex items-center justify-center text-[10px] text-[#666]">
+                    No box photo uploaded
+                  </div>
+                )}
+                <label className="w-full py-1.5 text-[10px] rounded bg-white/5 hover:bg-white/10 text-[#bbb] font-mono-code text-center block transition cursor-pointer">
+                  {uploadingSlot === 'box' ? 'Uploading...' : 'Upload Box Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={uploadingSlot !== null}
+                    onChange={(e) => handleEvidenceFileUpload('box', e.target.files?.[0])}
+                  />
+                </label>
               </div>
 
               {/* 2. Seal Photo (Intact or Broken) */}
@@ -232,22 +269,28 @@ export const ReportProblemModal: React.FC<ReportProblemModalProps> = ({ watchId,
                     ))}
                   </div>
                 </div>
-                <img
-                  src={sealPhotoUrl}
-                  alt="Seal Condition"
-                  className="w-full h-24 object-cover rounded-lg border border-[#333]"
-                  referrerPolicy="no-referrer"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    const sample = prompt('Enter seal photo URL:', 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=800&auto=format&fit=crop&q=80');
-                    if (sample) setSealPhotoUrl(sample);
-                  }}
-                  className="w-full py-1 text-[10px] rounded bg-white/5 hover:bg-white/10 text-[#bbb] font-mono-code text-center block transition"
-                >
-                  Change Seal Photo
-                </button>
+                {sealPhotoUrl ? (
+                  <img
+                    src={sealPhotoUrl}
+                    alt="Seal Condition"
+                    className="w-full h-24 object-cover rounded-lg border border-[#333]"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-full h-24 rounded-lg border border-dashed border-[#333] flex items-center justify-center text-[10px] text-[#666]">
+                    No seal photo uploaded
+                  </div>
+                )}
+                <label className="w-full py-1.5 text-[10px] rounded bg-white/5 hover:bg-white/10 text-[#bbb] font-mono-code text-center block transition cursor-pointer">
+                  {uploadingSlot === 'seal' ? 'Uploading...' : 'Upload Seal Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={uploadingSlot !== null}
+                    onChange={(e) => handleEvidenceFileUpload('seal', e.target.files?.[0])}
+                  />
+                </label>
               </div>
 
               {/* 3. Received Watch Photo */}
@@ -255,22 +298,28 @@ export const ReportProblemModal: React.FC<ReportProblemModalProps> = ({ watchId,
                 <span className="text-[10px] uppercase font-mono-code text-[#C5A059] block font-semibold">
                   3. Received Watch
                 </span>
-                <img
-                  src={customerEvidenceUrl}
-                  alt="Received Watch"
-                  className="w-full h-24 object-cover rounded-lg border border-[#333]"
-                  referrerPolicy="no-referrer"
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    const sample = prompt('Enter watch photo URL:', 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&auto=format&fit=crop&q=80');
-                    if (sample) setCustomerEvidenceUrl(sample);
-                  }}
-                  className="w-full py-1 text-[10px] rounded bg-white/5 hover:bg-white/10 text-[#bbb] font-mono-code text-center block transition"
-                >
-                  Change Watch Photo
-                </button>
+                {customerEvidenceUrl ? (
+                  <img
+                    src={customerEvidenceUrl}
+                    alt="Received Watch"
+                    className="w-full h-24 object-cover rounded-lg border border-[#333]"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div className="w-full h-24 rounded-lg border border-dashed border-[#333] flex items-center justify-center text-[10px] text-[#666]">
+                    No watch photo uploaded
+                  </div>
+                )}
+                <label className="w-full py-1.5 text-[10px] rounded bg-white/5 hover:bg-white/10 text-[#bbb] font-mono-code text-center block transition cursor-pointer">
+                  {uploadingSlot === 'watch' ? 'Uploading...' : 'Upload Watch Photo'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={uploadingSlot !== null}
+                    onChange={(e) => handleEvidenceFileUpload('watch', e.target.files?.[0])}
+                  />
+                </label>
               </div>
             </div>
 

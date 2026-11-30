@@ -1,0 +1,209 @@
+- generic [ref=f48e4]:
+  - link "Skip to main content" [ref=f48e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f48e88]:
+    - generic [ref=f48e89]:
+      - navigation "Firebase Console products" [ref=f48e91]:
+        - heading [level=2] [ref=f48e92]:
+          - link "Firebase console (Go to project list)" [ref=f48e93] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f48e96]
+        - generic [ref=f48e100]:
+          - img [aria-hidden] [ref=f48e101]: search
+          - combobox "Search products and features" [ref=f48e102]
+        - link "Project Overview" [ref=f48e104] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f48e105]: gmp_nav20_overview
+        - menu [ref=f48e107]:
+          - menuitem "Settings" [ref=f48e108]:
+            - generic [ref=f48e109] [cursor=pointer]:
+              - img [aria-hidden] [ref=f48e110]: settings
+              - generic [ref=f48e111]: Settings
+              - img [aria-hidden] [ref=f48e112]: chevron_right
+      - separator [ref=f48e113]
+      - generic [ref=f48e114]:
+        - generic [ref=f48e115]: Project shortcuts
+        - group "Project shortcuts" [ref=f48e116]:
+          - link "Authentication" [ref=f48e118] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e119]: gmp_nav20_auth
+            - generic [ref=f48e121]:
+              - button "Hide Authentication" [ref=f48e122]
+              - button "Pin Authentication" [ref=f48e123]
+          - link "Storage" [ref=f48e125] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e126]: gmp_nav20_storage
+            - generic [ref=f48e128]:
+              - button "Hide Storage" [ref=f48e129]
+              - button "Pin Storage" [ref=f48e130]
+          - link "Firestore" [ref=f48e132] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e133]: gmp_firestore
+            - generic [ref=f48e135]:
+              - button "Hide Firestore" [ref=f48e136]
+              - button "Pin Firestore" [ref=f48e137]
+      - separator [ref=f48e138]
+      - generic [ref=f48e139]:
+        - generic [ref=f48e140]: Product categories
+        - menu "Product categories" [ref=f48e141]:
+          - menuitem "Databases & Storage" [ref=f48e142]:
+            - generic [ref=f48e143] [cursor=pointer]:
+              - generic [ref=f48e144]: Databases & Storage
+              - img [aria-hidden] [ref=f48e145]: chevron_right
+          - menuitem "Security" [ref=f48e146]:
+            - generic [ref=f48e147] [cursor=pointer]:
+              - generic [ref=f48e148]: Security
+              - img [aria-hidden] [ref=f48e149]: chevron_right
+          - menuitem "AI services" [ref=f48e150]:
+            - generic [ref=f48e151] [cursor=pointer]:
+              - generic [ref=f48e152]: AI services
+              - img [aria-hidden] [ref=f48e153]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f48e154]:
+            - generic [ref=f48e155] [cursor=pointer]:
+              - generic [ref=f48e156]: Hosting & Serverless
+              - img [aria-hidden] [ref=f48e157]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f48e158]:
+            - generic [ref=f48e159] [cursor=pointer]:
+              - generic [ref=f48e160]: DevOps & Engagement
+              - img [aria-hidden] [ref=f48e161]: chevron_right
+          - menuitem "Analytics" [ref=f48e162]:
+            - generic [ref=f48e163] [cursor=pointer]:
+              - generic [ref=f48e164]: Analytics
+              - img [aria-hidden] [ref=f48e165]: chevron_right
+    - generic [ref=f48e166]:
+      - separator [ref=f48e167]
+      - 'group "Billing plan: Spark" [ref=f48e168]':
+        - generic [ref=f48e169]:
+          - generic "Billing plan name" [ref=f48e170]:
+            - generic [ref=f48e171]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f48e172]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f48e174]:
+          - generic [ref=f48e175]:
+            - generic [ref=f48e176]: Upgrade
+            - generic [ref=f48e177]: New
+          - tooltip [aria-hidden] [ref=f48e182]
+      - separator [ref=f48e185]
+      - button "Toggle navigation sidebar" [expanded] [ref=f48e187] [cursor=pointer]:
+        - img [aria-hidden] [ref=f48e188]: chevron_left
+  - banner:
+    - button "TrueMotionqc (Open select project menu)" [ref=f48e192] [cursor=pointer]:
+      - text: TrueMotionqc
+      - img [aria-hidden] [ref=f48e193]: arrow_drop_down
+  - main [ref=f48e14]:
+    - generic [ref=f48e196]:
+      - region "Product header" [ref=f48e305]:
+        - generic [ref=f48e307]:
+          - heading "Authentication" [level=2] [ref=f48e311]
+          - tablist "Authentication features" [ref=f48e315]:
+            - generic [ref=f48e318]:
+              - tab "Users" [ref=f48e319] [cursor=pointer]
+              - tab "Sign-in method" [ref=f48e614] [cursor=pointer]
+              - tab "Templates" [ref=f48e331] [cursor=pointer]
+              - tab "Usage" [ref=f48e337] [cursor=pointer]
+              - 'tab "Selected Tab: Settings" [active] [selected] [ref=f48e615] [cursor=pointer]':
+                - generic [ref=f48e345]: Settings
+      - generic [ref=f48e618]:
+        - heading "Settings" [level=2] [ref=f48e623]
+        - generic [ref=f48e628]:
+          - navigation "project authentication settings" [ref=f48e630]:
+            - tablist "User account management" [ref=f48e631]:
+              - tab "User account linking" [selected] [ref=f48e634] [cursor=pointer]:
+                - generic [ref=f48e635]:
+                  - img [aria-hidden] [ref=f48e637]: link
+                  - generic [ref=f48e638]: User account linking
+              - tab "User actions" [ref=f48e640] [cursor=pointer]:
+                - generic [ref=f48e641]:
+                  - img [aria-hidden] [ref=f48e643]: person_add_disabled
+                  - generic [ref=f48e644]: User actions
+              - tab "Blocking functions" [ref=f48e646] [cursor=pointer]:
+                - generic [ref=f48e647]:
+                  - img [aria-hidden] [ref=f48e649]: lock
+                  - generic [ref=f48e650]: Blocking functions
+                - tooltip [aria-hidden] [ref=f48e652]:
+                  - generic [ref=f48e654]:
+                    - generic [ref=f48e655]:
+                      - text: Upgrade to Firebase Auth with Identity Platform to access this feature.
+                      - link [ref=f48e656]:
+                        - /url: https://firebase.google.com/docs/auth?hl=en&authuser=0#identity-platform
+                        - text: Learn more open_in_new
+                    - button [ref=f48e657]:
+                      - generic [ref=f48e658]: Upgrade
+              - tab "User activity logging" [ref=f48e663] [cursor=pointer]:
+                - generic [ref=f48e664]:
+                  - img [aria-hidden] [ref=f48e666]: lock
+                  - generic [ref=f48e667]: User activity logging
+                - tooltip [aria-hidden] [ref=f48e669]:
+                  - generic [ref=f48e671]:
+                    - generic [ref=f48e672]:
+                      - text: Upgrade to Firebase Auth with Identity Platform to access this feature.
+                      - link [ref=f48e673]:
+                        - /url: https://firebase.google.com/docs/auth?hl=en&authuser=0#identity-platform
+                        - text: Learn more open_in_new
+                    - button [ref=f48e674]:
+                      - generic [ref=f48e675]: Upgrade
+              - tab "Sign-up quota" [ref=f48e680] [cursor=pointer]:
+                - generic [ref=f48e681]:
+                  - img [aria-hidden] [ref=f48e683]: manage_accounts
+                  - generic [ref=f48e684]: Sign-up quota
+              - tab "Password policy" [ref=f48e686] [cursor=pointer]:
+                - generic [ref=f48e687]:
+                  - img [aria-hidden] [ref=f48e689]: password
+                  - generic [ref=f48e690]: Password policy
+            - tablist "Domains" [ref=f48e692]:
+              - tab "Authorized domains" [ref=f48e695] [cursor=pointer]:
+                - generic [ref=f48e696]:
+                  - img [aria-hidden] [ref=f48e698]: business
+                  - generic [ref=f48e699]: Authorized domains
+            - tablist "SMS" [ref=f48e701]:
+              - tab "SMS region policy" [ref=f48e704] [cursor=pointer]:
+                - generic [ref=f48e705]:
+                  - img [aria-hidden] [ref=f48e707]: public
+                  - generic [ref=f48e708]: SMS region policy
+            - tablist "Fraud prevention" [ref=f48e710]:
+              - tab "Fraud Defense New name" [ref=f48e713] [cursor=pointer]:
+                - generic [ref=f48e714]:
+                  - img [aria-hidden] [ref=f48e716]: fraud_defense
+                  - generic [ref=f48e718]:
+                    - text: Fraud Defense
+                    - generic [ref=f48e719]:
+                      - generic [ref=f48e720]: New name
+                      - tooltip [aria-hidden] [ref=f48e722]:
+                        - generic [ref=f48e723]: We've updated the name to reflect new capabilities. Your existing integrations, keys, and configurations continue to work exactly as before, with no action required on your part.
+          - tabpanel [ref=f48e726]:
+            - article [ref=f48e727]:
+              - generic [ref=f48e729]:
+                - generic [ref=f48e730]:
+                  - heading "User account linking" [level=4] [ref=f48e731]
+                  - paragraph [ref=f48e732]:
+                    - text: When a user signs in using different identity providers, you can choose to automatically merge accounts on sign in.
+                    - link "Learn more about user account linking (opens in new tab)" [ref=f48e733] [cursor=pointer]:
+                      - /url: https://support.google.com/firebase/answer/9134820
+                      - text: Learn more open_in_new
+                - generic [ref=f48e734]:
+                  - radiogroup "button group for allowing user account linking setting" [ref=f48e735]:
+                    - generic [ref=f48e737] [cursor=pointer]:
+                      - radio "Link accounts that use the same email" [checked] [ref=f48e740]
+                      - generic [ref=f48e744]: Link accounts that use the same email
+                    - generic [ref=f48e746] [cursor=pointer]:
+                      - radio "Create multiple accounts for each identity provider" [ref=f48e749]
+                      - generic [ref=f48e752]: Create multiple accounts for each identity provider
+                  - generic [ref=f48e753]:
+                    - button "Save" [disabled]
+  - generic "Gemini in Firebase" [ref=f48e33]:
+    - generic [ref=f48e34]:
+      - generic [ref=f48e35]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f48e43] [cursor=pointer]'
+        - button "Open alerts" [ref=f48e47] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e48]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f48e56] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e58]: spark
+        - button "Help" [ref=f48e61] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e62]: contact_support
+        - separator [ref=f48e65]
+        - button "Activate Cloud Shell" [ref=f48e66] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f48e72]
+        - button "Toggle Learn Panel" [ref=f48e75] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e76]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f48e80] [cursor=pointer]':
+        - img [aria-hidden] [ref=f48e81]: dark_mode

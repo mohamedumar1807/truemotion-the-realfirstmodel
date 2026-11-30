@@ -1,0 +1,52 @@
+- generic [ref=f6e1]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [ref=f6e6]:
+        - generic [ref=f6e7]: Loading
+        - progressbar [active] [ref=f6e8]
+      - main [ref=f6e83]:
+        - generic [ref=f6e88]:
+          - heading "Welcome" [level=1] [ref=f6e89]
+          - link "mohamedumar0607@gmail.com selected. Switch account" [ref=f6e91] [cursor=pointer]:
+            - generic [ref=f6e96]: mohamedumar0607@gmail.com
+        - generic [ref=f6e101]:
+          - generic [ref=f6e25]:
+            - generic [ref=f6e30]:
+              - generic [ref=f6e35]:
+                - textbox "Email or phone" [ref=f6e36]: mohamedumar0607@gmail.com
+                - generic [aria-hidden]: Email or phone
+              - button "Forgot email?" [ref=f6e40] [cursor=pointer]
+            - generic [ref=f6e43]:
+              - text: Not your computer? Use Guest mode to sign in privately.
+              - link "Learn more about using Guest mode (external, opens in a new window)" [ref=f6e44] [cursor=pointer]:
+                - /url: https://support.google.com/chrome/answer/6130773?hl=en-US
+                - text: Learn more about using Guest mode
+          - generic [ref=f6e108]:
+            - generic [ref=f6e116]:
+              - textbox "Enter your password" [ref=f6e117]
+              - generic [aria-hidden]: Enter your password
+            - generic [ref=f6e124]:
+              - checkbox "Show password" [ref=f6e128] [cursor=pointer]
+              - generic [ref=f6e129]: Show password
+        - generic [ref=f6e133]:
+          - button "Next" [ref=f6e137]
+          - button "Forgot password?" [ref=f6e144]
+    - contentinfo [ref=f6e66]:
+      - combobox "Change language English (United States)" [ref=f6e70] [cursor=pointer]:
+        - generic [aria-hidden]:
+          - generic: English (United States)
+      - list [ref=f6e72]:
+        - listitem [ref=f6e73]:
+          - link "Open Google Account Help Center (external, opens in a new window)" [ref=f6e74] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=en-US&p=account_iph
+            - text: Help
+        - listitem [ref=f6e75]:
+          - link "Privacy Policy (external, opens in a new window)" [ref=f6e76] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US&privacy=true
+            - text: Privacy
+        - listitem [ref=f6e77]:
+          - link "Google Terms of Service (external, opens in a new window)" [ref=f6e78] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US
+            - text: Terms
+  - iframe [ref=f6e79]
+  - generic [ref=f6e150]: Welcome

@@ -1,0 +1,97 @@
+- generic [active] [ref=f35e1]:
+  - generic [ref=f35e5]:
+    - link "Skip to content" [ref=f35e7] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f35e10]:
+      - generic [ref=f35e11]:
+        - generic [ref=f35e12]:
+          - link "Supabase Back to organization home" [ref=f35e13] [cursor=pointer]:
+            - /url: /dashboard/org/qljktyqngxutkeviudgr
+            - img "Supabase" [ref=f35e14]
+            - generic [ref=f35e15]: Back to organization home
+          - generic [ref=f35e99]:
+            - link "mohamedumar1807's Org" [ref=f35e100] [cursor=pointer]:
+              - /url: /dashboard/org/qljktyqngxutkeviudgr
+            - link "Upgrade from the Free plan" [ref=f35e112] [cursor=pointer]:
+              - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+              - generic [ref=f35e113]: Free
+            - button "Show organizations" [ref=f35e114] [cursor=pointer]
+          - generic [ref=f35e16]: Organizations
+        - generic [ref=f35e21]:
+          - button "Feedback" [ref=f35e22] [cursor=pointer]
+          - generic [ref=f35e24]:
+            - button [ref=f35e25] [cursor=pointer]:
+              - paragraph [ref=f35e30]: Search...
+              - generic [ref=f35e32]: Ctrl K
+            - button "Help" [ref=f35e33] [cursor=pointer]
+            - button "Advisor Center" [ref=f35e40] [cursor=pointer]
+          - button [ref=f35e45] [cursor=pointer]:
+            - img "mohamedumar1807" [ref=f35e47]
+    - generic [ref=f35e48]:
+      - generic [ref=f35e122]:
+        - navigation [ref=f35e124]:
+          - list [ref=f35e126]:
+            - listitem [ref=f35e127]:
+              - link "Projects" [ref=f35e128] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr
+            - listitem [ref=f35e139]:
+              - link "Team" [ref=f35e140] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/team
+            - listitem [ref=f35e146]:
+              - link "Integrations" [ref=f35e147] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/integrations
+            - listitem [ref=f35e151]:
+              - link "Usage" [ref=f35e152] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/usage
+            - listitem [ref=f35e156]:
+              - link "Billing" [ref=f35e157] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/billing
+            - listitem [ref=f35e161]:
+              - link "Organization Settings" [ref=f35e162] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/general
+        - button "Sidebar control" [ref=f35e168] [cursor=pointer]
+      - main [ref=f35e52]:
+        - main [ref=f35e173]:
+          - heading "Projects" [level=1] [ref=f35e178]
+          - generic [ref=f35e182]:
+            - generic [ref=f35e183]:
+              - generic [ref=f35e184]:
+                - generic [ref=f35e185]:
+                  - group [ref=f35e186]:
+                    - textbox "Search for a project" [ref=f35e187]
+                    - group [ref=f35e188]
+                    - group
+                  - generic [ref=f35e192]:
+                    - button "Status" [ref=f35e193] [cursor=pointer]
+                    - button "Sorted by name" [ref=f35e199] [cursor=pointer]
+                - generic [ref=f35e206]:
+                  - group [ref=f35e207]:
+                    - radio "Toggle grid view" [checked] [ref=f35e208]
+                    - radio "Toggle list view" [ref=f35e212]
+                  - link "New project" [ref=f35e215] [cursor=pointer]:
+                    - /url: /dashboard/new/qljktyqngxutkeviudgr
+              - list [ref=f35e219]:
+                - generic [ref=f35e222]:
+                  - paragraph [ref=f35e223]
+                  - paragraph [ref=f35e224]
+                - generic [ref=f35e227]:
+                  - paragraph [ref=f35e228]
+                  - paragraph [ref=f35e229]
+            - complementary [ref=f35e230]:
+              - list [ref=f35e231]:
+                - listitem [ref=f35e232]:
+                  - generic [ref=f35e233]:
+                    - generic [ref=f35e234]:
+                      - generic [ref=f35e235]:
+                        - heading "Free plan usage" [level=5] [ref=f35e236]
+                        - paragraph [ref=f35e237]: Current billing cycle
+                      - link "Upgrade to Pro" [ref=f35e239] [cursor=pointer]:
+                        - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_projects_list
+                    - generic [ref=f35e241]:
+                      - generic [ref=f35e242]: Egress
+                      - generic [ref=f35e248]: Database size
+                      - generic [ref=f35e254]: Monthly active users
+                      - generic [ref=f35e260]: File storage
+                      - generic [ref=f35e266]: Log Ingestion
+                      - generic [ref=f35e272]: Log Query
+  - region "Notifications alt+T"

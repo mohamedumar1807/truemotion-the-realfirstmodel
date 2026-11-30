@@ -1,0 +1,48 @@
+- generic [active] [ref=f20e1]:
+  - generic [ref=f20e6]:
+    - navigation [ref=f20e8]:
+      - link [ref=f20e11] [cursor=pointer]:
+        - /url: https://supabase.com
+        - img "Supabase Logo" [ref=f20e12]
+      - link "Documentation" [ref=f20e14] [cursor=pointer]:
+        - /url: https://supabase.com/docs
+    - main [ref=f20e20]:
+      - generic [ref=f20e21]:
+        - generic [ref=f20e22]:
+          - heading "Welcome back" [level=1] [ref=f20e23]
+          - heading "Sign in to your account" [level=2] [ref=f20e24]
+        - group [ref=f20e25]:
+          - generic [ref=f20e26]:
+            - button "Continue with GitHub" [disabled] [ref=f20e29] [cursor=pointer]
+            - button "Continue with ChatGPT" [disabled] [ref=f20e35] [cursor=pointer]
+            - link "Continue with SSO" [ref=f20e41] [cursor=pointer]:
+              - /url: /dashboard/sign-in-sso
+            - generic [ref=f20e47]: or
+            - generic [ref=f20e52]:
+              - generic [ref=f20e54]:
+                - generic [ref=f20e55]: Email
+                - textbox "Email" [disabled] [ref=f20e60]:
+                  - /placeholder: you@example.com
+              - generic [ref=f20e61]:
+                - generic [ref=f20e63]:
+                  - generic [ref=f20e64]: Password
+                  - generic [ref=f20e69]:
+                    - textbox "Password" [disabled] [ref=f20e70]:
+                      - /placeholder: ••••••••
+                    - button "Show password" [disabled] [ref=f20e71] [cursor=pointer]
+                - link "Forgot password?" [ref=f20e76] [cursor=pointer]:
+                  - /url: /dashboard/forgot-password
+              - button "Sign in" [disabled] [ref=f20e79] [cursor=pointer]
+          - generic [ref=f20e81]:
+            - text: Don’t have an account?
+            - link "Sign up" [ref=f20e82] [cursor=pointer]:
+              - /url: /dashboard/sign-up?returnTo=%2Fnew
+      - paragraph [ref=f20e84]:
+        - text: By continuing, you agree to Supabase’s
+        - link "Terms of Service" [ref=f20e85] [cursor=pointer]:
+          - /url: https://supabase.com/terms
+        - text: and
+        - link "Privacy Policy" [ref=f20e86] [cursor=pointer]:
+          - /url: https://supabase.com/privacy
+        - text: ", and to receive periodic emails with updates."
+  - region "Notifications alt+T"

@@ -1,1089 +1,828 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
-  Watch as WatchIcon,
-  ShieldCheck,
   Search,
-  Filter,
-  SlidersHorizontal,
-  Award,
+  ShieldCheck,
   Sparkles,
-  QrCode,
-  Lock,
+  Scale,
+  Box,
+  Heart,
   ShoppingBag,
   Truck,
   AlertTriangle,
-  ExternalLink,
-  ChevronRight,
-  Eye,
-  Camera,
   CheckCircle2,
-  Phone,
-  Key,
+  Eye,
+  QrCode,
   MapPin,
-  Clock,
-  Crown,
-  ChevronLeft,
-  Scale,
-  Check,
-  Flame,
-  Activity,
-  Cloud,
+  Plus,
+  UserCheck,
+  Store,
+  SearchCode,
+  ArrowRight,
+  SlidersHorizontal,
+  Trash2,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { Watch, WatchType } from '../../types';
+import { Watch } from '../../types';
 import { CheckoutModal } from './CheckoutModal';
 import { ReportProblemModal } from './ReportProblemModal';
-import { LuxuryHeroSection } from './LuxuryHeroSection';
-import { HeritageAntiqueSection } from './HeritageAntiqueSection';
 import { WatchComparisonModal } from './WatchComparisonModal';
 import { WatchComparisonDock } from './WatchComparisonDock';
-import { ScarcityIndicator } from '../common/ScarcityIndicator';
-import { getWatchScarcity } from '../../utils/watchScarcity';
-import { WarrantyCountdownIndicator } from '../common/WarrantyCountdownIndicator';
+import { TrustBadge } from '../common/TrustBadge';
+import { getProductTrustBadges } from '../../utils/trustBadges';
+import { PortalSidebarLayout } from '../common/PortalSidebarLayout';
+import { Compass } from 'lucide-react';
+
+const CATEGORIES = [
+  { id: 'all', label: 'All Products', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80' },
+  { id: 'Horology & Watches', label: 'Watches & Horology', image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=400&auto=format&fit=crop&q=80' },
+  { id: 'Electronics', label: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&auto=format&fit=crop&q=80' },
+  { id: 'Bags & Travel', label: 'Bags & Travel', image: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&auto=format&fit=crop&q=80' },
+  { id: 'Home & Living', label: 'Home & Living', image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&auto=format&fit=crop&q=80' },
+  { id: 'Fashion', label: 'Fashion', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80' },
+];
 
 export const MarketplaceView: React.FC = () => {
-  const salonSectionRef = useRef<HTMLDivElement>(null);
-
   const {
     watches,
+    sellers,
     orders,
     shipments,
-    proofRecords = [],
-    setSelectedProofRecordId,
+    disputes,
+    passports,
+    certificates,
+    setCurrentRole,
     setSelectedWatchIdForProfile,
     setSelectedPassportId,
     setSelectedCertificateId,
     setPublicVerifyWatchId,
+    openInsuranceQuote,
     setSelectedTrackingOrderId,
     setSelectedPackingInspectionOrderId,
     approveCustomerPacking,
     confirmOrderDelivery,
-    salonTheme,
-    setSalonTheme,
     mobileNavTab,
     setMobileNavTab,
-    setActiveMobileWatchId,
-    openAuthPage,
-    openGoogleDriveVault,
     comparisonWatchIds,
-    setComparisonWatchIds,
     isComparisonOpen,
     setIsComparisonOpen,
     toggleCompareWatch,
     removeCompareWatch,
     clearComparison,
-    openComparisonWith,
-    openInsuranceQuote,
-    getPolicyForWatch,
+    wishlistWatchIds,
+    toggleWishlist,
+    cartWatchIds,
+    addToCart,
+    removeFromCart,
+    customerAddresses,
+    addCustomerAddress,
+    setDefaultAddress,
   } = useApp();
 
-  const isHeritage = salonTheme === 'heritage-green';
-
-  // Navigation tab for Customer: Browse vs My Orders & Vault
-  const [activeTab, setActiveTab] = useState<'browse' | 'myVault'>('browse');
-
-  // Synchronize with mobile bottom navigation tabs
-  useEffect(() => {
-    if (mobileNavTab === 'marketplace' || mobileNavTab === 'home' || mobileNavTab === 'explore') {
-      setActiveTab('browse');
-    } else if (mobileNavTab === 'vault' || mobileNavTab === 'orders') {
-      setActiveTab('myVault');
-    } else if (mobileNavTab === 'profile') {
-      openAuthPage('buyer');
-    }
-  }, [mobileNavTab, openAuthPage]);
-
-  // Filtering states
+  const [activeTab, setActiveTab] = useState<'browse' | 'orders' | 'cart' | 'addresses'>('browse');
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
-  const [selectedType, setSelectedType] = useState<string>('all');
-  const [selectedMovement, setSelectedMovement] = useState<string>('all');
-  const [priceMax, setPriceMax] = useState<number>(100000);
-  const [selectedScarcity, setSelectedScarcity] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
-  // Checkout & Dispute Modals
   const [checkoutWatch, setCheckoutWatch] = useState<Watch | null>(null);
   const [disputeWatchId, setDisputeWatchId] = useState<string | null>(null);
   const [comparisonModalViewMode, setComparisonModalViewMode] = useState<'matrix' | 'charts' | 'diff'>('diff');
 
-  // Brands list
-  const brands = useMemo(() => {
-    const list = Array.from(new Set(watches.map((w) => w.brand)));
-    return ['all', ...list];
-  }, [watches]);
+  // New Address Form
+  const [showAddAddress, setShowAddAddress] = useState(false);
+  const [addrLabel, setAddrLabel] = useState('Office');
+  const [addrLine, setAddrLine] = useState('');
+  const [addrCity, setAddrCity] = useState('');
+  const [addrPostal, setAddrPostal] = useState('');
 
-  // Types list
-  const watchTypes: (string | WatchType)[] = [
-    'all',
-    'TMQC Verified Authentic',
-    'TMQC Verified Independent',
-    'TMQC Homage / Alternative',
-    'Refurbished',
-  ];
+  useEffect(() => {
+    if (mobileNavTab === 'home' || mobileNavTab === 'explore' || mobileNavTab === 'marketplace') {
+      setActiveTab('browse');
+    } else if (mobileNavTab === 'orders' || mobileNavTab === 'vault') {
+      setActiveTab('orders');
+    } else if (mobileNavTab === 'issues') {
+      setActiveTab('orders');
+    } else if (mobileNavTab === 'profile') {
+      setActiveTab('addresses');
+    }
+  }, [mobileNavTab]);
 
-  // Filtered watches
+  const brands = useMemo(() => ['all', ...Array.from(new Set(watches.map((w) => w.brand)))], [watches]);
+
   const filteredWatches = useMemo(() => {
-    return watches.filter((w) => {
+    const list = watches.filter((w) => {
       if (w.status !== 'Listed' && w.status !== 'Verified' && w.status !== 'Sold') return false;
-
+      const q = searchQuery.toLowerCase();
       const matchSearch =
-        w.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        w.model.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        w.reference.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        w.tmqcWatchId.toLowerCase().includes(searchQuery.toLowerCase());
-
+        !q ||
+        w.brand.toLowerCase().includes(q) ||
+        w.model.toLowerCase().includes(q) ||
+        w.reference.toLowerCase().includes(q) ||
+        w.tmqcWatchId.toLowerCase().includes(q);
+      const cat = w.productCategory || 'Horology & Watches';
+      const matchCat = selectedCategory === 'all' || cat === selectedCategory;
       const matchBrand = selectedBrand === 'all' || w.brand === selectedBrand;
-      const matchType = selectedType === 'all' || w.watchType === selectedType;
-      const matchMovement = selectedMovement === 'all' || w.movement === selectedMovement;
-      const matchPrice = w.price <= priceMax;
-      const matchScarcity =
-        selectedScarcity === 'all' || getWatchScarcity(w).type === selectedScarcity;
-
-      return matchSearch && matchBrand && matchType && matchMovement && matchPrice && matchScarcity;
+      return matchSearch && matchCat && matchBrand;
     });
-  }, [watches, searchQuery, selectedBrand, selectedType, selectedMovement, priceMax, selectedScarcity]);
+
+    if (sortBy === 'price-asc') return [...list].sort((a, b) => a.price - b.price);
+    if (sortBy === 'price-desc') return [...list].sort((a, b) => b.price - a.price);
+    return list;
+  }, [watches, searchQuery, selectedCategory, selectedBrand, sortBy]);
+
+  const cartItems = watches.filter((w) => cartWatchIds.includes(w.watchId));
+
+  const handleSaveAddress = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!addrLine.trim() || !addrCity.trim()) return;
+    addCustomerAddress({
+      label: addrLabel || 'Shipping Address',
+      recipientName: 'Marcus Vance',
+      phone: '+91 98199 43991',
+      line1: addrLine,
+      city: addrCity,
+      state: 'MH',
+      postalCode: addrPostal || '400001',
+      country: 'India',
+      isDefault: customerAddresses.length === 0,
+    });
+    setAddrLine('');
+    setAddrCity('');
+    setAddrPostal('');
+    setShowAddAddress(false);
+  };
 
   return (
-    <div className="space-y-12">
-      {/* Royal Hero Showcase - British Racing Green Heritage vs Geneva Obsidian Vault */}
+    <div className="space-y-8">
+      {/* Compact single-line Customer Portal mode switcher on Browse */}
       {activeTab === 'browse' && (
-        isHeritage ? (
-          <HeritageAntiqueSection
-            onExploreCollection={() => {
-              salonSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            onOpenVault={() => setActiveTab('myVault')}
-          />
-        ) : (
-          <LuxuryHeroSection
-            onExploreCollection={() => {
-              salonSectionRef.current?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            onOpenVault={() => setActiveTab('myVault')}
-          />
-        )
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto">
+            {[
+              { id: 'browse', label: 'Marketplace' },
+              { id: 'orders', label: `Orders (${orders.length})` },
+              { id: 'cart', label: `Cart (${cartItems.length})` },
+              { id: 'addresses', label: `Addresses (${customerAddresses.length})` },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                  activeTab === tab.id
+                    ? 'bg-[#162C22] text-white'
+                    : 'bg-white border border-[#E2D9C8] text-[#3F4A44] hover:bg-[#FAF7F2]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
 
-      {/* Marketplace Header & Switcher */}
-      <div
-        ref={salonSectionRef}
-        className={`flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 pt-4 border-b transition-colors duration-700 ${
-          isHeritage ? 'border-[#C9A050]/25 text-[#FAF7EE]' : 'border-[#C5A059]/20 text-white'
-        }`}
-      >
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`text-[10px] uppercase tracking-[0.25em] font-mono-code font-bold flex items-center gap-1.5 ${
-                isHeritage ? 'text-[#E2C479]' : 'text-[#D4AF37]'
-              }`}
-            >
-              <Crown className="w-3.5 h-3.5 text-[#E2C479]" />
-              {isHeritage ? 'ANTIQUE HOROLOGICAL SALON' : 'HAUTE HORLOGERIE EXCHANGE'}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1 text-[9px] px-2.5 py-0.5 rounded-full uppercase tracking-widest font-mono-code font-semibold border ${
-                isHeritage
-                  ? 'bg-[#0E2A1D] text-[#E2C479] border-[#C9A050]/40'
-                  : 'bg-[#18150D] text-[#D4AF37] border-[#D4AF37]/40'
-              }`}
-            >
-              <ShieldCheck className="w-3 h-3" /> TMQC Certified Custody
-            </span>
-          </div>
-          <h1
-            className={`text-2xl sm:text-3xl font-luxury tracking-wide mt-1.5 ${
-              isHeritage ? 'text-[#FAF7EE]' : 'text-white'
-            }`}
-          >
-            {isHeritage ? 'Mayfair Antique & Archival Collection' : 'Verified Timepiece Salon'}
-          </h1>
-          <p
-            className={`text-xs mt-1 font-light tracking-wide ${
-              isHeritage ? 'text-[#E8DFC8]' : 'text-[#A69B82]'
-            }`}
-          >
-            {isHeritage
-              ? 'Hand-curated museum-grade timepieces with original patina, manufacture registry extract, and biometric vault custody.'
-              : 'Every sovereign timepiece carries a permanent TMQC Watch ID, 7-Stage AI consistency scan, and Digital Passport.'}
-          </p>
-        </div>
-
-        {/* Customer Nav Switcher & Atelier Theme Toggle */}
-        <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-          {/* Aesthetic Toggle */}
-          <div
-            className={`flex items-center p-1 rounded-xl border text-xs shadow-md ${
-              isHeritage ? 'bg-[#061912] border-[#C9A050]/35' : 'bg-[#0D0F16] border-[#C5A059]/25'
-            }`}
-          >
-            <button
-              onClick={() => setSalonTheme('heritage-green')}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-mono-code transition cursor-pointer flex items-center gap-1.5 ${
-                salonTheme === 'heritage-green'
-                  ? 'bg-gradient-to-r from-[#C9A050] to-[#E2C479] text-[#071912] font-bold shadow-md'
-                  : 'text-[#E8DFC8] hover:text-[#FAF7EE]'
-              }`}
-              title="British Racing Green & Antique Brass Atelier"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#12422C] border border-[#C9A050]" />
-              <span>British Racing Green</span>
-            </button>
-            <button
-              onClick={() => setSalonTheme('geneva-obsidian')}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-mono-code transition cursor-pointer flex items-center gap-1.5 ${
-                salonTheme === 'geneva-obsidian'
-                  ? 'bg-gradient-to-r from-[#D4AF37] to-[#DFBF77] text-[#0A0B0E] font-bold shadow-md'
-                  : 'text-[#9A9BA8] hover:text-[#E6CA65]'
-              }`}
-              title="Geneva Obsidian Noir Vault"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#050609] border border-[#D4AF37]" />
-              <span>Obsidian Noir</span>
-            </button>
-          </div>
-
-          {/* Customer Tabs */}
-          <div
-            className={`flex items-center p-1 rounded-xl border text-xs shadow-md ${
-              isHeritage ? 'bg-[#061912] border-[#C9A050]/35' : 'bg-[#0D0F16] border-[#C5A059]/25'
-            }`}
-          >
-            <button
-              onClick={() => setActiveTab('browse')}
-              className={`px-4 py-2 rounded-lg font-medium transition cursor-pointer ${
-                activeTab === 'browse'
-                  ? isHeritage
-                    ? 'bg-gradient-to-r from-[#C9A050] to-[#E2C479] text-[#071912] font-bold shadow-[0_2px_10px_rgba(201,160,80,0.3)]'
-                    : 'bg-gradient-to-r from-[#D4AF37] to-[#DFBF77] text-[#0A0B0E] font-bold shadow-[0_2px_10px_rgba(212,175,55,0.3)]'
-                  : 'text-[#9A9BA8] hover:text-[#E6CA65]'
-              }`}
-            >
-              Salon ({filteredWatches.length})
-            </button>
-            <button
-              onClick={() => setActiveTab('myVault')}
-              className={`px-4 py-2 rounded-lg font-medium transition flex items-center gap-1.5 cursor-pointer ${
-                activeTab === 'myVault'
-                  ? isHeritage
-                    ? 'bg-gradient-to-r from-[#C9A050] to-[#E2C479] text-[#071912] font-bold shadow-[0_2px_10px_rgba(201,160,80,0.3)]'
-                    : 'bg-gradient-to-r from-[#D4AF37] to-[#DFBF77] text-[#0A0B0E] font-bold shadow-[0_2px_10px_rgba(212,175,55,0.3)]'
-                  : 'text-[#9A9BA8] hover:text-[#E6CA65]'
-              }`}
-            >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Orders & Vault ({orders.length})</span>
-            </button>
-          </div>
-
-          {/* Side-by-Side Comparator Launcher */}
-          <button
-            onClick={() => {
-              if (comparisonWatchIds.length < 2) {
-                const defaultIds = [
-                  filteredWatches[0]?.watchId,
-                  filteredWatches[1]?.watchId || filteredWatches[0]?.watchId,
-                ].filter(Boolean);
-                if (comparisonWatchIds.length === 1) {
-                  const other = filteredWatches.find((w) => w.watchId !== comparisonWatchIds[0]);
-                  if (other) setComparisonWatchIds([comparisonWatchIds[0], other.watchId]);
-                } else {
-                  setComparisonWatchIds(defaultIds as string[]);
-                }
-              }
-              setIsComparisonOpen(true);
-            }}
-            className={`px-3.5 py-2 rounded-xl text-xs font-mono-code transition cursor-pointer flex items-center gap-2 border shadow-md ${
-              comparisonWatchIds.length >= 2
-                ? isHeritage
-                  ? 'bg-gradient-to-r from-[#C9A050] to-[#E2C479] text-[#071912] font-bold border-[#C9A050] shadow-[0_2px_12px_rgba(201,160,80,0.3)]'
-                  : 'bg-gradient-to-r from-[#D4AF37] to-[#DFBF77] text-black font-bold border-[#D4AF37] shadow-[0_2px_12px_rgba(212,175,55,0.3)]'
-                : comparisonWatchIds.length === 1
-                ? 'bg-[#18150D] text-[#D4AF37] border-[#D4AF37]/50 font-semibold'
-                : isHeritage
-                ? 'bg-[#061912] text-[#E8DFC8] border-[#C9A050]/35 hover:text-white hover:border-[#C9A050]'
-                : 'bg-[#0D0F16] text-[#A69B82] border-[#C5A059]/25 hover:text-white hover:border-[#D4AF37]'
-            }`}
-            title="Open Side-by-Side Watch Specifications Comparator"
-          >
-            <Scale className="w-3.5 h-3.5 text-[#D4AF37]" />
-            <span>
-              {comparisonWatchIds.length > 0 ? `Compare (${comparisonWatchIds.length}/2)` : 'Compare Watches'}
-            </span>
-            {comparisonWatchIds.length > 0 && (
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {activeTab === 'browse' ? (
-        <div className="space-y-6">
-          {/* Filter Toolbar - Royal Obsidian Glass */}
-          <div className="p-5 rounded-2xl bg-royal-card space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
-              {/* Search bar */}
-              <div className="lg:col-span-2 relative">
-                <Search className="w-4 h-4 text-[#C5A059] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  placeholder="Search brand, model, reference, Watch ID..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-[#090A0F] border border-[#C5A059]/25 rounded-xl pl-10 pr-4 py-2.5 text-[#E5E5E7] placeholder-[#6E6E7A] focus:outline-none focus:border-[#D4AF37] focus:ring-1 focus:ring-[#D4AF37]/40 transition"
-                />
-              </div>
-
-              {/* Brand select */}
-              <div>
-                <select
-                  value={selectedBrand}
-                  onChange={(e) => setSelectedBrand(e.target.value)}
-                  className="w-full bg-[#090A0F] border border-[#C5A059]/25 rounded-xl px-3.5 py-2.5 text-[#D8D4CA] focus:outline-none focus:border-[#D4AF37] transition"
-                >
-                  <option value="all">All Brands</option>
-                  {brands.filter((b) => b !== 'all').map((b) => (
-                    <option key={b} value={b}>
-                      {b}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Classification Type select */}
-              <div>
-                <select
-                  value={selectedType}
-                  onChange={(e) => setSelectedType(e.target.value)}
-                  className="w-full bg-[#090A0F] border border-[#C5A059]/25 rounded-xl px-3.5 py-2.5 text-[#D8D4CA] focus:outline-none focus:border-[#D4AF37] transition"
-                >
-                  <option value="all">All Classifications</option>
-                  {watchTypes.filter((t) => t !== 'all').map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Price max slider */}
-              <div className="flex flex-col justify-center px-2">
-                <div className="flex justify-between text-[11px] text-[#888888] mb-1">
-                  <span>Max Price:</span>
-                  <span className="text-[#C5A059] font-mono-code font-bold">${priceMax.toLocaleString()}</span>
+      {activeTab === 'browse' && (
+        <>
+          {/* 1. HERO BANNER (Replicating TrustMart Confidence Marketplace Homepage-1 & -6) */}
+          <section className="rounded-3xl bg-[#162C22] text-[#FAF7F2] overflow-hidden shadow-lg border border-[#234234]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-6">
+                <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#D7DFD9]">
+                  <span>Evidence-Based Marketplace</span>
+                  <span className="w-8 h-[1px] bg-[#C2561A]" />
                 </div>
-                <input
-                  type="range"
-                  min="2000"
-                  max="100000"
-                  step="1000"
-                  value={priceMax}
-                  onChange={(e) => setPriceMax(Number(e.target.value))}
-                  className="accent-[#C5A059] cursor-pointer"
+
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold leading-[1.08] text-white">
+                  Shop with more{' '}
+                  <span className="text-[#E88A56] underline decoration-[#C2561A] decoration-4 underline-offset-8">
+                    confidence
+                  </span>
+                </h1>
+
+                <p className="text-sm sm:text-base text-[#D7DFD9] max-w-xl leading-relaxed">
+                  A marketplace that verifies sellers within 7 days, checks products separately with real evidence,
+                  and handles complaints fairly with human oversight.
+                </p>
+
+                {/* Pill Search Bar */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="bg-white rounded-2xl p-1.5 flex items-center gap-2 shadow-md max-w-xl"
+                >
+                  <Search className="w-4 h-4 text-[#5C6660] ml-3 shrink-0" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search for products, brands or reference IDs..."
+                    className="flex-1 bg-transparent text-sm text-[#1A231E] placeholder-[#757E77] outline-none py-2 px-1 min-w-0"
+                  />
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-[#C2561A] hover:bg-[#A84712] text-white text-xs sm:text-sm font-bold shrink-0 cursor-pointer transition"
+                  >
+                    Search
+                  </button>
+                </form>
+
+                {/* 3 Hero Trust Pillars */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
+                  <div className="flex items-start gap-2.5">
+                    <ShieldCheck className="w-4 h-4 text-[#E88A56] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-white">Verified Sellers</div>
+                      <div className="text-[11px] text-[#B8C7BE]">Identity & business checked</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Box className="w-4 h-4 text-[#E88A56] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-white">Evidence-Checked Products</div>
+                      <div className="text-[11px] text-[#B8C7BE]">Photos, videos & details reviewed</div>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <Scale className="w-4 h-4 text-[#E88A56] mt-0.5 shrink-0" />
+                    <div>
+                      <div className="text-xs font-bold text-white">Fair Complaint Resolution</div>
+                      <div className="text-[11px] text-[#B8C7BE]">Investigated by people</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 h-64 lg:h-full min-h-[300px] relative">
+                <img
+                  src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&auto=format&fit=crop&q=80"
+                  alt="TrueMotionQC verified package and products"
+                  className="w-full h-full object-cover"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#162C22] via-[#162C22]/25 to-transparent" />
+              </div>
+            </div>
+          </section>
+
+          {/* 2. 4-STEP TRUST STRIP */}
+          <section className="tm-card-warm p-5 sm:p-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-full bg-[#E6F2EB] text-[#1B5E3A] flex items-center justify-center shrink-0">
+                  <UserCheck className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#162C22]">Seller Verification</h3>
+                  <p className="text-xs text-[#5C6660] mt-0.5">
+                    Identity & business documents reviewed within a 7-calendar-day target.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-full bg-[#F5EFE2] text-[#8A5300] flex items-center justify-center shrink-0">
+                  <Box className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#162C22]">Product Verification</h3>
+                  <p className="text-xs text-[#5C6660] mt-0.5">
+                    Each listing is checked separately with its own photos, video, and serial proof.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-full bg-[#FEF5E7] text-[#C2561A] flex items-center justify-center shrink-0">
+                  <Sparkles className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#162C22]">AI as Support</h3>
+                  <p className="text-xs text-[#5C6660] mt-0.5">
+                    AI analyzes evidence and flags risk (LOW, MEDIUM, HIGH, INSUFFICIENT EVIDENCE).
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-full bg-[#EAF1F8] text-[#1E4B7A] flex items-center justify-center shrink-0">
+                  <Scale className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-[#162C22]">Human Final Decisions</h3>
+                  <p className="text-xs text-[#5C6660] mt-0.5">
+                    Investigators examine cases side-by-side and administrators make every final decision.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 3. SHOP BY CATEGORY */}
+          <section id="categories-section" className="space-y-4">
+            <div className="flex items-end justify-between">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#C2561A]">Explore</span>
+                <h2 className="font-display text-2xl font-extrabold text-[#162C22]">Shop by Category</h2>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+              {CATEGORIES.map((cat) => {
+                const active = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={() => setSelectedCategory(cat.id)}
+                    className={`group rounded-2xl overflow-hidden border text-left transition cursor-pointer bg-white ${
+                      active ? 'border-[#C2561A] ring-2 ring-[#C2561A]/20' : 'border-[#E2D9C8] hover:border-[#162C22]'
+                    }`}
+                  >
+                    <div className="h-24 overflow-hidden">
+                      <img
+                        src={cat.image}
+                        alt={cat.label}
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                      />
+                    </div>
+                    <div className="p-2.5 flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#162C22] truncate">{cat.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#5C6660] shrink-0" />
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* 4. CURATED FOR YOU / VERIFIED CATALOG */}
+          <section id="catalog-section" className="space-y-5">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#162C22]">Curated for You</h2>
+                <p className="text-sm text-[#5C6660] mt-1">
+                  Discover products from verified sellers, with clear and evidence-backed product badges.
+                </p>
+              </div>
+
+              {/* Filter & Sort Controls */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-[#E2D9C8] text-xs">
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#5C6660]" />
+                  <select
+                    value={selectedBrand}
+                    onChange={(e) => setSelectedBrand(e.target.value)}
+                    aria-label="Filter by brand"
+                    className="bg-transparent font-semibold text-[#1A231E] outline-none cursor-pointer"
+                  >
+                    {brands.map((b) => (
+                      <option key={b} value={b}>
+                        {b === 'all' ? 'All Brands' : b}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as any)}
+                  aria-label="Sort products"
+                  className="px-3 py-2 rounded-xl bg-white border border-[#E2D9C8] text-xs font-semibold text-[#1A231E] outline-none cursor-pointer"
+                >
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
               </div>
             </div>
 
-            {/* Quick Classification Explanations (Strict Non-Counterfeit Compliance) */}
-            <div className="flex items-center gap-2 overflow-x-auto text-[11px] text-[#777777] pt-2 border-t border-[#1e1e1e]">
-              <span className="text-[#555555] shrink-0 uppercase tracking-wider text-[10px]">Trust Classifications:</span>
-              <span className="px-2 py-0.5 rounded bg-[#111111] text-[#aaaaaa] border border-[#1e1e1e] shrink-0">
-                • Verified Authentic: Luxury tier
-              </span>
-              <span className="px-2 py-0.5 rounded bg-[#111111] text-[#aaaaaa] border border-[#1e1e1e] shrink-0">
-                • Independent: Microbrands & independent horology
-              </span>
-              <span className="px-2 py-0.5 rounded bg-[#111111] text-[#aaaaaa] border border-[#1e1e1e] shrink-0">
-                • Homage / Alternative: Original homage designs
-              </span>
-              <span className="px-2 py-0.5 rounded bg-[#111111] text-[#aaaaaa] border border-[#1e1e1e] shrink-0">
-                • Refurbished: Disclosed serviced parts
-              </span>
-            </div>
-
-            {/* Scarcity & Urgency Quick Filter Row */}
-            <div className="flex items-center gap-2 overflow-x-auto text-xs pt-2.5 border-t border-white/5 scrollbar-none">
-              <span className="text-[#8C877B] shrink-0 uppercase tracking-wider text-[10px] font-mono-code flex items-center gap-1">
-                <Flame className="w-3.5 h-3.5 text-[#D4AF37]" />
-                Vault Scarcity:
-              </span>
-              {[
-                { id: 'all', label: 'All Vault Pieces' },
-                { id: 'Low Stock', label: '🔥 Low Stock' },
-                { id: 'Rare Find', label: '✨ Rare Finds' },
-                { id: 'Limited Edition', label: '👑 Limited Edition' },
-              ].map((pill) => (
+            {filteredWatches.length === 0 ? (
+              <div className="tm-card p-10 text-center space-y-3">
+                <p className="text-sm font-semibold text-[#162C22]">No matching verified products found.</p>
                 <button
-                  key={pill.id}
-                  onClick={() => setSelectedScarcity(pill.id)}
-                  className={`px-3 py-1 rounded-lg text-xs font-mono-code transition cursor-pointer shrink-0 ${
-                    selectedScarcity === pill.id
-                      ? isHeritage
-                        ? 'bg-[#153B28] text-[#E2C479] border border-[#C9A050]/60 font-bold shadow'
-                        : 'bg-[#221D12] text-[#D4AF37] border border-[#D4AF37]/60 font-bold shadow-[0_0_10px_rgba(212,175,55,0.25)]'
-                      : 'bg-white/5 text-[#888] hover:text-white border border-white/5'
-                  }`}
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSelectedCategory('all');
+                    setSelectedBrand('all');
+                  }}
+                  className="px-4 py-2 rounded-xl tm-btn-forest text-xs cursor-pointer"
                 >
-                  {pill.label}
+                  Reset Filters
                 </button>
-              ))}
-            </div>
-          </div>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {filteredWatches.map((watch) => {
+                  const seller = sellers.find((s) => s.sellerId === watch.sellerId);
+                  const badges = getProductTrustBadges(watch, seller);
+                  const isWishlisted = wishlistWatchIds.includes(watch.watchId);
+                  const isCompared = comparisonWatchIds.includes(watch.watchId);
 
-          {/* Watches Grid */}
-          {filteredWatches.length === 0 ? (
-            <div className="p-12 text-center bg-[#0a0a0a] rounded-xl border border-[#222222] text-[#666666]">
-              No verified watches match your current filters. Try resetting search criteria.
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredWatches.map((w) => {
-                const isSelectedForCompare = comparisonWatchIds.includes(w.watchId);
-                return (
-                <div
-                  key={w.watchId}
-                  className={`bg-royal-card rounded-2xl overflow-hidden transition-all duration-500 flex flex-col group shadow-lg ${
-                    isSelectedForCompare
-                      ? 'border-2 border-[#D4AF37] ring-1 ring-[#D4AF37]/50 shadow-[0_8px_32px_rgba(212,175,55,0.25)]'
-                      : 'border border-[#C5A059]/20 hover:border-[#D4AF37]/50 hover:shadow-[0_8px_30px_rgba(212,175,55,0.18)]'
-                  }`}
-                >
-                  {/* Photo with Overlay Badges */}
-                  <div
-                    onClick={() => setActiveMobileWatchId(w.watchId)}
-                    className="relative aspect-[4/3] overflow-hidden bg-[#090A10] cursor-pointer"
-                  >
-                    <img
-                      src={w.images.front}
-                      alt={w.model}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
-                    />
-
-                    {/* Royal Gradient Vignette */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0B10]/80 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Top Badges & Compare Toggle */}
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                      <div className="px-2.5 py-1 rounded-md bg-[#0A0B10]/90 backdrop-blur-md border border-[#C5A059]/40 text-[#E6CA65] text-[9px] font-mono-code tracking-[0.2em] shadow-md pointer-events-none">
-                        {w.tmqcWatchId}
-                      </div>
-
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleCompareWatch(w.watchId);
-                          }}
-                          className={`px-2.5 py-1 rounded-md text-[9px] font-mono-code tracking-wider uppercase transition cursor-pointer flex items-center gap-1.5 shadow-md border ${
-                            isSelectedForCompare
-                              ? 'bg-gradient-to-r from-[#D4AF37] to-[#E2C479] text-[#071912] border-[#D4AF37] font-bold shadow-[0_0_12px_rgba(212,175,55,0.45)]'
-                              : 'bg-[#0A0B10]/90 text-[#C8C4B8] hover:text-white border-[#C5A059]/40 hover:border-[#D4AF37]'
-                          }`}
-                          title={
-                            isSelectedForCompare
-                              ? 'Selected for comparison (Click to remove)'
-                              : 'Select for comparison'
-                          }
-                          aria-label={`Select ${w.brand} ${w.model} for comparison`}
-                        >
-                          <div
-                            className={`w-3 h-3 rounded-[2px] border flex items-center justify-center transition-all ${
-                              isSelectedForCompare
-                                ? 'bg-black text-[#D4AF37] border-black'
-                                : 'border-[#C5A059]/60 bg-black/40'
-                            }`}
+                  return (
+                    <article
+                      key={watch.watchId}
+                      className="tm-card overflow-hidden flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Product Image + Wishlist */}
+                        <div className="relative h-52 bg-[#EFE8DC] overflow-hidden">
+                          <img
+                            src={watch.images.front}
+                            alt={`${watch.brand} ${watch.model}`}
+                            onClick={() => setSelectedWatchIdForProfile(watch.watchId)}
+                            className="w-full h-full object-cover cursor-pointer hover:scale-105 transition duration-300"
+                          />
+                          <button
+                            onClick={() => toggleWishlist(watch.watchId)}
+                            aria-label="Save to wishlist"
+                            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 border border-[#E2D9C8] flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition"
                           >
-                            {isSelectedForCompare && (
-                              <Check className="w-2.5 h-2.5 stroke-[3]" />
-                            )}
-                          </div>
-                          <span>{isSelectedForCompare ? 'Selected ✓' : 'Compare'}</span>
-                        </button>
+                            <Heart
+                              className={`w-4 h-4 ${
+                                isWishlisted ? 'fill-[#C2561A] text-[#C2561A]' : 'text-[#5C6660]'
+                              }`}
+                            />
+                          </button>
+                          {watch.status === 'Sold' && (
+                            <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#162C22] text-white text-[10px] font-bold uppercase">
+                              Sold
+                            </span>
+                          )}
+                        </div>
 
-                        <div className="px-2.5 py-1 rounded-md bg-gradient-to-r from-[#D4AF37] to-[#DFBF77] text-black text-[9px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-md pointer-events-none">
-                          <ShieldCheck className="w-3 h-3 text-black" />
-                          <span>TMQC VERIFIED</span>
+                        {/* Card Body */}
+                        <div className="p-4 space-y-2.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <div className="text-[11px] font-semibold text-[#5C6660] uppercase tracking-wider">
+                                {watch.brand} · {watch.reference}
+                              </div>
+                              <h3
+                                onClick={() => setSelectedWatchIdForProfile(watch.watchId)}
+                                className="font-display font-bold text-base text-[#162C22] hover:text-[#C2561A] cursor-pointer leading-snug"
+                              >
+                                {watch.model}
+                              </h3>
+                            </div>
+                            <div className="font-display font-extrabold text-base text-[#162C22] whitespace-nowrap">
+                              ${watch.price.toLocaleString()}
+                            </div>
+                          </div>
+
+                          {/* Product-Specific Trust Badges (Hover/Click for scope) */}
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {badges.slice(0, 3).map((b) => (
+                              <TrustBadge key={b.badgeId} type={b.type} size="xs" />
+                            ))}
+                          </div>
+
+                          <div className="text-[11px] text-[#5C6660]">
+                            Seller: <span className="font-semibold text-[#1A231E]">{seller?.businessName || 'Verified Seller'}</span>
+                          </div>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Floating Scarcity Badge on Photo */}
-                    <div className="absolute bottom-3.5 left-3.5 z-10 pointer-events-none group-hover:opacity-20 md:group-hover:opacity-0 transition-opacity duration-300">
-                      <ScarcityIndicator watch={w} variant="overlay" />
-                    </div>
-
-                    {/* Quick Trigger View Details Bar (Desktop hover) */}
-                    <div className="hidden md:flex absolute bottom-3.5 left-3.5 right-3.5 items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300 gap-1.5">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedWatchIdForProfile(w.watchId);
-                        }}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#0A0B10]/95 hover:bg-[#151722] text-[#E5E5E7] text-[11px] font-medium border border-[#C5A059]/40 flex items-center gap-1 backdrop-blur-md transition shadow-md cursor-pointer"
-                        title="View Master Custody Journey"
-                      >
-                        <Eye className="w-3 h-3 text-[#D4AF37]" />
-                        <span>Journey</span>
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (!comparisonWatchIds.includes(w.watchId)) {
-                            const other = filteredWatches.find((ow) => ow.watchId !== w.watchId) || watches.find((ow) => ow.watchId !== w.watchId);
-                            setComparisonWatchIds([w.watchId, ...(other ? [other.watchId] : [])]);
-                          }
-                          setComparisonModalViewMode('diff');
-                          setIsComparisonOpen(true);
-                        }}
-                        className="px-2 py-1.5 rounded-lg bg-[#0A0B10]/95 hover:bg-[#151722] text-[#D4AF37] text-[11px] font-medium border border-[#C5A059]/40 flex items-center gap-1 backdrop-blur-md transition shadow-md cursor-pointer"
-                        title="Side-by-Side Diff Report"
-                      >
-                        <Scale className="w-3 h-3 text-[#D4AF37]" />
-                        <span>Diff Report</span>
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (!comparisonWatchIds.includes(w.watchId)) {
-                            setComparisonWatchIds([w.watchId, ...comparisonWatchIds.filter((id) => id !== w.watchId)].slice(0, 2));
-                          }
-                          setComparisonModalViewMode('charts');
-                          setIsComparisonOpen(true);
-                        }}
-                        className="px-2 py-1.5 rounded-lg bg-[#0A0B10]/95 hover:bg-[#151722] text-[#38BDF8] hover:text-white text-[11px] font-medium border border-[#38BDF8]/40 flex items-center gap-1 backdrop-blur-md transition shadow-md cursor-pointer"
-                        title="Recharts Telemetry Specs (Movement Accuracy, Power Reserve, Water Resistance)"
-                      >
-                        <Activity className="w-3 h-3 text-[#38BDF8]" />
-                        <span>Charts</span>
-                      </button>
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setPublicVerifyWatchId(w.tmqcWatchId);
-                        }}
-                        className="p-1.5 rounded-lg bg-[#0A0B10]/95 hover:bg-[#151722] text-[#E5E5E7] border border-[#C5A059]/40 backdrop-blur-md transition shadow-md cursor-pointer"
-                        title="Simulate Public QR Scan"
-                      >
-                        <QrCode className="w-3 h-3 text-[#D4AF37]" />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Watch Card Details */}
-                  <div className="p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
-                    <div
-                      onClick={() => setActiveMobileWatchId(w.watchId)}
-                      className="cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between text-[11px] text-[#A69B82] mb-1">
-                        <span className="uppercase font-semibold tracking-[0.2em] text-gold-gradient font-mono-code text-[10px]">
-                          {w.brand}
-                        </span>
-                        <span className="text-[#7A7463] font-mono-code text-[11px]">Ref: {w.reference}</span>
-                      </div>
-
-                      <h3 className="text-base font-luxury text-white line-clamp-1 group-hover:text-[#E6CA65] transition-colors tracking-wide">
-                        {w.model}
-                      </h3>
-
-                      <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px]">
-                        <span className="px-2.5 py-1 rounded-md bg-[#10121A] border border-[#C5A059]/20 text-[#B5B0A2]">
-                          {w.condition}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-md bg-[#10121A] border border-[#C5A059]/20 text-[#B5B0A2]">
-                          {w.movement}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-md bg-[#10121A] border border-[#C5A059]/20 text-[#B5B0A2]">
-                          {w.caseSize}
-                        </span>
-                        <span className="px-2.5 py-1 rounded-md bg-[#18150D] text-[#D4AF37] border border-[#C5A059]/35 font-medium">
-                          {w.watchType}
-                        </span>
-                      </div>
-
-                      {/* Scarcity & Active Collector Urgency Bar */}
-                      <div className="mt-2.5">
-                        <ScarcityIndicator watch={w} variant="body-bar" showViewers={true} />
-                      </div>
-
-                      {/* Active Warranty Countdown Indicator */}
-                      <div className="mt-2">
-                        <WarrantyCountdownIndicator watch={w} variant="badge" />
-                      </div>
-
-                      {/* Select for Comparison Checkbox Row */}
-                      <div
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleCompareWatch(w.watchId);
-                        }}
-                        className={`mt-3 py-2 px-3 rounded-xl border transition-all duration-300 flex items-center justify-between cursor-pointer select-none group/compare ${
-                          isSelectedForCompare
-                            ? 'bg-[#121A15] border-[#D4AF37]/80 shadow-[0_0_15px_rgba(212,175,55,0.22)]'
-                            : 'bg-[#0E1018]/90 border-[#C5A059]/25 hover:border-[#D4AF37]/50 hover:bg-[#141724]'
-                        }`}
-                      >
-                        <label
-                          className="flex items-center gap-2.5 cursor-pointer pointer-events-none"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <div
-                            className={`w-4 h-4 rounded-[4px] border flex items-center justify-center transition-all ${
-                              isSelectedForCompare
-                                ? 'bg-gradient-to-br from-[#D4AF37] to-[#C5A059] border-[#D4AF37] text-black shadow-sm'
-                                : 'border-[#C5A059]/50 bg-black/60 group-hover/compare:border-[#D4AF37]'
+                      {/* Card Footer Actions */}
+                      <div className="px-4 pb-4 pt-2 border-t border-[#F2ECE1] space-y-2">
+                        <div className="flex items-center gap-2">
+                          <button
+                            disabled={watch.status === 'Sold'}
+                            onClick={() => setCheckoutWatch(watch)}
+                            className={`flex-1 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                              watch.status === 'Sold'
+                                ? 'bg-[#EFE8DC] text-[#757E77] cursor-not-allowed'
+                                : 'tm-btn-primary'
                             }`}
                           >
-                            {isSelectedForCompare && (
-                              <Check className="w-3 h-3 stroke-[3] text-black" />
-                            )}
-                          </div>
-                          <input
-                            type="checkbox"
-                            checked={isSelectedForCompare}
-                            onChange={() => {}}
-                            className="sr-only"
-                            aria-label={`Select ${w.brand} ${w.model} for comparison`}
-                          />
-                          <span
-                            className={`text-xs font-medium tracking-wide transition-colors ${
-                              isSelectedForCompare
-                                ? 'text-[#FAF7EE] font-semibold'
-                                : 'text-[#B8B2A4] group-hover/compare:text-[#FAF7EE]'
+                            {watch.status === 'Sold' ? 'Sold Out' : 'Buy Now'}
+                          </button>
+                          <button
+                            disabled={watch.status === 'Sold'}
+                            onClick={() => addToCart(watch.watchId)}
+                            className="p-2 rounded-xl border border-[#D6CCB8] bg-white hover:bg-[#FAF7F2] text-[#162C22] cursor-pointer disabled:opacity-40"
+                            title="Add to Cart"
+                            aria-label="Add to Cart"
+                          >
+                            <ShoppingBag className="w-4 h-4" />
+                          </button>
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-[#5C6660]">
+                          <button
+                            onClick={() => setSelectedWatchIdForProfile(watch.watchId)}
+                            className="inline-flex items-center gap-1 hover:text-[#162C22] cursor-pointer"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            Evidence
+                          </button>
+                          <button
+                            onClick={() => setPublicVerifyWatchId(watch.tmqcWatchId)}
+                            className="inline-flex items-center gap-1 hover:text-[#162C22] cursor-pointer"
+                          >
+                            <QrCode className="w-3.5 h-3.5" />
+                            Verify ID
+                          </button>
+                          <button
+                            onClick={() => toggleCompareWatch(watch.watchId)}
+                            className={`inline-flex items-center gap-1 cursor-pointer ${
+                              isCompared ? 'text-[#C2561A] font-bold' : 'hover:text-[#162C22]'
                             }`}
                           >
-                            Select for Comparison
-                          </span>
-                        </label>
-
-                        {isSelectedForCompare ? (
-                          <span className="text-[10px] font-mono-code font-bold uppercase tracking-wider text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded border border-[#D4AF37]/35 flex items-center gap-1">
-                            <Check className="w-2.5 h-2.5" />
-                            Selected
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-mono-code text-[#7A7463] uppercase tracking-wider flex items-center gap-1 group-hover/compare:text-[#C5A059]">
-                            <Scale className="w-3 h-3" />
-                            <span>Compare</span>
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Price & Action Row */}
-                    <div className="pt-3.5 border-t border-[#C5A059]/15 flex items-center justify-between">
-                      <div>
-                        <span className="text-[9px] text-[#8C887B] uppercase tracking-[0.16em] block font-light">Listed Price</span>
-                        <span className="text-xl font-bold font-mono-code text-white tracking-tight">
-                          ${w.price.toLocaleString()}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        {proofRecords.some((p) => p.watchId === w.watchId || p.tmqcWatchId === w.tmqcWatchId) && (
-                          <button
-                            onClick={() => {
-                              const pr = proofRecords.find((p) => p.watchId === w.watchId || p.tmqcWatchId === w.tmqcWatchId);
-                              if (pr) setSelectedProofRecordId(pr.proofId);
-                            }}
-                            className="p-2.5 rounded-xl bg-[#18150D] hover:bg-[#251E0E] text-[#D4AF37] border border-[#D4AF37]/35 transition shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-                            title="View Tamper-Evident Proof Record"
-                          >
-                            <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+                            {isCompared ? 'Compared' : 'Compare'}
                           </button>
-                        )}
-                        <button
-                          onClick={() => setSelectedPassportId(w.watchId)}
-                          className="p-2.5 rounded-xl bg-[#10121A] hover:bg-[#181A26] text-[#A69B82] hover:text-[#E6CA65] border border-[#C5A059]/25 transition shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-                          title="View Digital Passport"
-                        >
-                          <Award className="w-4 h-4 text-[#D4AF37]" />
-                        </button>
-                        <button
-                          onClick={() => openGoogleDriveVault(w.watchId)}
-                          className="p-2.5 rounded-xl bg-[#10121A] hover:bg-[#181A26] text-[#A69B82] hover:text-[#E6CA65] border border-[#C5A059]/25 transition shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
-                          title="Sync Watch Dossier to Google Drive"
-                        >
-                          <Cloud className="w-4 h-4 text-[#D4AF37]" />
-                        </button>
-                        <button
-                          onClick={() => toggleCompareWatch(w.watchId)}
-                          className={`p-2.5 rounded-xl border transition shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer ${
-                            comparisonWatchIds.includes(w.watchId)
-                              ? 'bg-[#221D12] text-[#D4AF37] border-[#D4AF37] shadow-[0_0_10px_rgba(212,175,55,0.35)]'
-                              : 'bg-[#10121A] hover:bg-[#181A26] text-[#A69B82] hover:text-[#E6CA65] border-[#C5A059]/25'
-                          }`}
-                          title={
-                            comparisonWatchIds.includes(w.watchId)
-                              ? 'Selected for Side-by-Side Comparison (Click to deselect)'
-                              : 'Add to Side-by-Side Comparison'
-                          }
-                        >
-                          <Scale className="w-4 h-4 text-[#D4AF37]" />
-                        </button>
-
-                        {w.status === 'Sold' ? (
-                          <span className="px-4 py-2.5 rounded-xl bg-[#10121A] text-[#7A7463] font-semibold text-xs border border-[#C5A059]/15 min-h-[44px] flex items-center">
-                            Acquired
-                          </span>
-                        ) : (
-                          <button
-                            onClick={() => setCheckoutWatch(w)}
-                            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#E5CA73] to-[#B89246] hover:brightness-110 text-black font-bold text-xs transition shadow-md shadow-[#C5A059]/20 flex items-center gap-1.5 uppercase tracking-wider min-h-[44px] cursor-pointer"
-                          >
-                            <Lock className="w-3.5 h-3.5 text-black" />
-                            <span>Buy Protected</span>
-                          </button>
-                        )}
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          )}
-        </div>
-      ) : (
-        /* TAB: MY VAULT & ORDERS */
-        <div className="space-y-6">
-          <div className="p-4 rounded-xl bg-[#0f0f0f] border border-[#222222] flex items-center justify-between">
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </>
+      )}
+
+      {/* CUSTOMER ACCOUNT VIEWS WITH LEFT VERTICAL SIDEBAR */}
+      {activeTab !== 'browse' && (
+        <PortalSidebarLayout
+          title="Customer Account"
+          activeId={activeTab}
+          onSelect={(id) => setActiveTab(id as any)}
+          items={[
+            { id: 'browse', label: 'Back to Shop', icon: Compass },
+            { id: 'orders', label: 'Orders & Disputes', count: orders.length, icon: Truck },
+            { id: 'cart', label: 'Cart', count: cartItems.length, icon: ShoppingBag },
+            { id: 'addresses', label: 'Addresses', count: customerAddresses.length, icon: MapPin },
+          ]}
+        >
+          {/* ORDERS, DELIVERY CONFIRMATION & COMPLAINTS TAB */}
+          {activeTab === 'orders' && (
+        <section className="space-y-6">
+          <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold text-white tracking-wide">
-                Marcus Vance’s Timepiece Vault & Orders
-              </h3>
-              <p className="text-xs text-[#888888]">
-                All purchased timepieces, escrow protection statuses, tracking codes, and digital passports.
+              <h2 className="font-display text-2xl font-extrabold text-[#162C22]">My Orders & Complaints</h2>
+              <p className="text-xs text-[#5C6660]">
+                Track deliveries, inspect pre-shipment packing proof, confirm delivery, or submit an evidence-backed complaint.
               </p>
             </div>
-            <span className="text-xs font-mono-code text-[#C5A059] bg-[#141414] px-3 py-1 rounded-full border border-[#C5A059]/30">
-              {orders.length} Active Orders
-            </span>
           </div>
 
-          <div className="space-y-4">
-            {orders.map((o) => {
-              const matchedWatch = watches.find((w) => w.watchId === o.watchId);
-              const matchedShipment = shipments.find((s) => s.orderId === o.orderId);
-              const insurancePolicy = matchedWatch ? getPolicyForWatch(matchedWatch.watchId) : undefined;
+          {orders.length === 0 ? (
+            <div className="tm-card p-8 text-center text-sm text-[#5C6660]">No orders placed yet.</div>
+          ) : (
+            <div className="space-y-4">
+              {orders.map((order) => {
+                const watch = watches.find((w) => w.watchId === order.watchId);
+                const shipment = shipments.find((s) => s.orderId === order.orderId);
+                const orderDispute = disputes.find((d) => d.orderId === order.orderId);
 
-              return (
-                <div
-                  key={o.orderId}
-                  className="p-5 rounded-xl bg-[#0f0f0f] border border-[#222222] space-y-4 shadow-lg"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#222222]">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#141414] text-[#C5A059] border border-[#2a2a2a] flex items-center justify-center font-bold">
-                        <ShoppingBag className="w-4 h-4" />
-                      </div>
+                return (
+                  <div key={order.orderId} className="tm-card p-5 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EFE8DC]">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono-code font-bold text-white text-xs">
-                            Order #{o.orderId}
-                          </span>
-                          <span className="text-[9px] px-2 py-0.5 rounded bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30 font-semibold uppercase font-mono-code">
-                            Escrow: {o.paymentStatus}
-                          </span>
-                          {insurancePolicy && (
-                            <span className="text-[9px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-semibold uppercase font-mono-code flex items-center gap-1">
-                              <ShieldCheck className="w-3 h-3" />
-                              Insured: {insurancePolicy.tierName}
-                            </span>
-                          )}
+                        <div className="font-mono-code text-xs font-bold text-[#C2561A]">{order.orderId}</div>
+                        <div className="font-display font-bold text-base text-[#162C22]">
+                          {watch ? `${watch.brand} ${watch.model}` : order.tmqcWatchId}
                         </div>
-                        <span className="text-[11px] text-[#777777]">
-                          Placed: {o.createdAt.split('T')[0]} • Status: <strong className="text-[#C5A059]">{o.shipmentStatus}</strong>
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="text-right">
-                      <span className="text-[9px] text-[#666666] uppercase tracking-widest block">Escrow Amount Locked</span>
-                      <span className="text-base font-bold font-mono-code text-white">
-                        ${o.amount.toLocaleString()}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Watch snapshot in order */}
-                  {matchedWatch && (
-                    <div className="flex items-center justify-between gap-4 bg-[#080808] p-3.5 rounded-lg border border-[#222222]">
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={matchedWatch.images.front}
-                          alt={matchedWatch.model}
-                          className="w-14 h-14 object-cover rounded-md border border-[#222222]"
-                          referrerPolicy="no-referrer"
-                        />
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono-code text-[#C5A059] font-bold text-xs">
-                              {matchedWatch.tmqcWatchId}
-                            </span>
-                          </div>
-                          <h4 className="text-sm font-serif italic text-white">
-                            {matchedWatch.brand} {matchedWatch.model}
-                          </h4>
-                          <p className="text-xs text-[#777777]">
-                            Serial: {matchedWatch.serialMasked} • Packing Verified:{' '}
-                            {o.packingVerified ? (
-                              <span className="text-[#C5A059] font-semibold">Yes ✓</span>
-                            ) : (
-                              <span className="text-[#888888]">Pending Seller Packing</span>
-                            )}
-                          </p>
+                        <div className="text-xs text-[#5C6660]">
+                          Amount: ${order.amount.toLocaleString()} · Status:{' '}
+                          <span className="font-bold text-[#162C22]">{order.status}</span>
                         </div>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <button
-                          onClick={() => matchedWatch && openInsuranceQuote(matchedWatch, o.orderId)}
-                          className={`px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer ${
-                            insurancePolicy
-                              ? 'bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-500/40'
-                              : 'bg-[#18150D] hover:bg-[#251E0E] text-[#D4AF37] border border-[#D4AF37]/35'
-                          }`}
-                          title={
-                            insurancePolicy
-                              ? `Active Policy: ${insurancePolicy.policyNumber} (${insurancePolicy.underwriter})`
-                              : 'Get Watch Insurance Quote'
-                          }
+                          onClick={() => setSelectedTrackingOrderId(order.orderId)}
+                          className="px-3 py-2 rounded-xl tm-btn-outline text-xs inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <ShieldCheck className={`w-3.5 h-3.5 ${insurancePolicy ? 'text-emerald-400' : 'text-[#D4AF37]'}`} />
-                          <span>{insurancePolicy ? 'Insured Policy ✓' : 'Insurance Quote'}</span>
+                          <Truck className="w-3.5 h-3.5" />
+                          Track ({shipment?.status || order.status})
                         </button>
-                        {proofRecords.some((p) => p.watchId === matchedWatch.watchId || p.tmqcWatchId === matchedWatch.tmqcWatchId) && (
+                        {order.packingVerified && (
                           <button
-                            onClick={() => {
-                              const pr = proofRecords.find((p) => p.watchId === matchedWatch.watchId || p.tmqcWatchId === matchedWatch.tmqcWatchId);
-                              if (pr) setSelectedProofRecordId(pr.proofId);
-                            }}
-                            className="px-3 py-1.5 rounded-md bg-[#18150D] hover:bg-[#251E0E] text-[#D4AF37] border border-[#D4AF37]/35 text-xs font-semibold flex items-center gap-1.5 transition"
-                            title="View Tamper-Evident Proof Record"
+                            onClick={() => setSelectedPackingInspectionOrderId(order.orderId)}
+                            className="px-3 py-2 rounded-xl tm-btn-outline text-xs inline-flex items-center gap-1.5 cursor-pointer"
                           >
-                            <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                            <span>Proof Record</span>
+                            <Eye className="w-3.5 h-3.5" />
+                            Packing Proof
                           </button>
                         )}
-                        <button
-                          onClick={() => setSelectedPassportId(matchedWatch.watchId)}
-                          className="px-3 py-1.5 rounded-md bg-[#141414] hover:bg-[#1e1e1e] text-[#cccccc] hover:text-white border border-[#222222] text-xs font-medium flex items-center gap-1.5 transition"
-                        >
-                          <Award className="w-3.5 h-3.5 text-[#C5A059]" />
-                          <span>Digital Passport</span>
-                        </button>
-                        <button
-                          onClick={() => setSelectedWatchIdForProfile(matchedWatch.watchId)}
-                          className="px-3 py-1.5 rounded-md bg-[#141414] hover:bg-[#1e1e1e] text-[#cccccc] hover:text-white border border-[#222222] text-xs font-medium transition"
-                        >
-                          Full Journey
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Packing Video & Tamper Seal Review Option */}
-                  {o.packingVerified ? (
-                    <div className="p-4 rounded-xl bg-gradient-to-r from-[#141414] to-[#0d0d0d] border border-[#2a2a2a] space-y-3">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30 flex items-center justify-center">
-                            <Camera className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <div className="flex items-center gap-2">
-                              <h5 className="text-xs font-bold text-white">
-                                6-Stage Pre-Shipment Packing Video & Tamper Seal Evidence
-                              </h5>
-                              <span className="px-2 py-0.2 rounded bg-emerald-950 text-emerald-400 text-[10px] font-mono-code font-bold">
-                                Tamper Seal #TMQC-SEC-948210
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[#888888]">
-                              Seller recorded multi-angle video inspection before armored vault packaging.
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2 self-end sm:self-auto">
+                        {order.packingVerified && !order.customerApprovedPacking && (
                           <button
-                            onClick={() => setSelectedPackingInspectionOrderId(o.orderId)}
-                            className="px-3.5 py-1.5 rounded-lg bg-[#1f1f1f] hover:bg-[#282828] text-white border border-[#333333] text-xs font-medium flex items-center gap-1.5 transition shadow"
+                            onClick={() => approveCustomerPacking(order.orderId)}
+                            className="px-3 py-2 rounded-xl tm-btn-forest text-xs inline-flex items-center gap-1.5 cursor-pointer"
                           >
-                            <Eye className="w-3.5 h-3.5 text-[#C5A059]" />
-                            <span>Watch Packing Video</span>
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            Approve Packing
                           </button>
-
-                          {!o.packingApprovedByCustomer ? (
-                            <button
-                              onClick={() => approveCustomerPacking(o.orderId)}
-                              className="px-3.5 py-1.5 rounded-lg bg-[#C5A059] hover:bg-[#b8934b] text-black text-xs font-bold flex items-center gap-1.5 transition shadow"
-                            >
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>Approve Packaging & Authorize Dispatch</span>
-                            </button>
-                          ) : (
-                            <span className="px-3 py-1.5 rounded-lg bg-emerald-950/70 border border-emerald-800/60 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
-                              <CheckCircle2 className="w-3.5 h-3.5" />
-                              <span>Packaging Approved by You ✓</span>
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="p-3 bg-[#111111] rounded-lg border border-[#222222] text-xs text-[#888888] flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <Camera className="w-4 h-4 text-[#C5A059]" />
-                        <span>Seller is preparing 6-stage video packaging & tamper seals.</span>
-                      </div>
-                      <span className="text-[11px] text-[#555555]">Dispatch locked until video verification</span>
-                    </div>
-                  )}
-
-                  {/* Armored Delivery Specialist & Live Tracking Space */}
-                  {matchedShipment ? (
-                    <div className="p-4 rounded-xl bg-[#0a0a0a] border border-[#222222] space-y-3">
-                      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        {/* Courier Details */}
-                        <div className="flex items-start gap-3.5">
-                          <div className="relative">
-                            <img
-                              src={
-                                matchedShipment.courierAgent?.avatarUrl ||
-                                'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80'
-                              }
-                              alt="Armored Courier Specialist"
-                              className="w-12 h-12 rounded-lg object-cover border border-[#C5A059]/50"
-                              referrerPolicy="no-referrer"
-                            />
-                            <div className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border border-black flex items-center justify-center">
-                              <ShieldCheck className="w-2.5 h-2.5 text-black" />
-                            </div>
-                          </div>
-
-                          <div className="space-y-0.5">
-                            <div className="flex items-center gap-2">
-                              <span className="font-semibold text-white text-xs">
-                                {matchedShipment.courierAgent?.agentName || 'Officer Victor Sterling'}
-                              </span>
-                              <span className="px-1.5 py-0.2 rounded bg-[#C5A059]/15 text-[#C5A059] border border-[#C5A059]/30 text-[9px] font-mono-code font-bold">
-                                {matchedShipment.courierAgent?.badgeId || 'TMQC-SEC-8821'}
-                              </span>
-                            </div>
-                            <p className="text-[11px] text-[#888888]">
-                              {matchedShipment.courierAgent?.securityClearance || 'Level 4 High-Value Armored Escort'} • {matchedShipment.courierAgent?.armoredVehicleId || 'Unit #NY-409'}
-                            </p>
-                            <p className="text-[11px] text-[#C5A059] flex items-center gap-1 font-mono-code">
-                              <Clock className="w-3 h-3" />
-                              <span>{matchedShipment.courierAgent?.distanceRemaining || 'Estimated Delivery: ' + matchedShipment.estimatedDelivery}</span>
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Handshake Security PIN & Tracker Button */}
-                        <div className="flex items-center gap-3">
-                          <div className="px-3 py-1.5 rounded-lg bg-black border border-[#333333] text-right">
-                            <span className="text-[9px] uppercase font-mono-code text-[#C5A059] block flex items-center justify-end gap-1">
-                              <Key className="w-2.5 h-2.5" /> Handshake PIN
-                            </span>
-                            <span className="text-sm font-bold font-mono-code text-white">
-                              {o.tamperSealPin || matchedShipment.courierAgent?.tamperSealPin || 'TMQC-8849'}
-                            </span>
-                          </div>
-
+                        )}
+                        {order.status !== 'Delivered' && order.status !== 'Completed' && (
                           <button
-                            onClick={() => setSelectedTrackingOrderId(o.orderId)}
-                            className="px-4 py-2 rounded-lg bg-[#C5A059] hover:bg-[#b8934b] text-black font-bold text-xs flex items-center gap-1.5 transition shadow-lg shadow-[#C5A059]/10 uppercase tracking-wider"
+                            onClick={() => confirmOrderDelivery(order.orderId)}
+                            className="px-3 py-2 rounded-xl tm-btn-primary text-xs cursor-pointer"
                           >
-                            <Truck className="w-3.5 h-3.5" />
-                            <span>Track Order Space</span>
+                            Confirm Delivery
                           </button>
-                        </div>
-                      </div>
-
-                      {/* Live GPS Route Bar */}
-                      <div className="pt-2.5 border-t border-[#1a1a1a] flex items-center justify-between text-[11px] text-[#777777]">
-                        <span className="flex items-center gap-1.5 text-[#aaaaaa]">
-                          <MapPin className="w-3.5 h-3.5 text-[#C5A059]" />
-                          <span>{matchedShipment.courierAgent?.currentGpsLocation || 'In transit via secure armored convoy'}</span>
-                        </span>
-                        <span className="font-mono-code text-[#666666]">
-                          Tracking: {matchedShipment.trackingNumber}
-                        </span>
+                        )}
+                        {!orderDispute && (
+                          <button
+                            onClick={() => setDisputeWatchId(order.orderId)}
+                            className="px-3 py-2 rounded-xl bg-[#FEECEC] text-[#9E2A2B] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                          >
+                            <AlertTriangle className="w-3.5 h-3.5" />
+                            Report Problem
+                          </button>
+                        )}
                       </div>
                     </div>
-                  ) : (
-                    <div className="p-3 bg-[#080808] rounded-lg border border-[#222222] text-xs flex items-center justify-between">
-                      <span className="text-[#888888]">
-                        Armored courier allocation pending packing approval.
-                      </span>
+
+                    {orderDispute && (
+                      <div className="p-3.5 rounded-xl bg-[#FEF5E7] border border-[#F5D6A7] text-xs space-y-1">
+                        <div className="font-bold text-[#8A5300]">
+                          Complaint {orderDispute.disputeId} · Status: {orderDispute.status}
+                        </div>
+                        <p className="text-[#4A554E]">{orderDispute.description}</p>
+                        {orderDispute.resolution && (
+                          <p className="font-semibold text-[#1B5E3A]">Final Admin Decision: {orderDispute.resolution}</p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Customer Passports, Certificates & Insurance Vault */}
+          <div className="pt-4 space-y-3">
+            <h3 className="font-display font-bold text-lg text-[#162C22]">My Digital Passports, Certificates & Asset Protection</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {passports.map((p) => {
+                const cert = certificates.find((c) => c.watchId === p.watchId);
+                const w = watches.find((item) => item.watchId === p.watchId);
+                return (
+                  <div key={p.passportId} className="tm-card p-4 space-y-2">
+                    <div className="font-mono-code text-xs font-bold text-[#C2561A]">{p.passportId}</div>
+                    <div className="font-bold text-sm text-[#162C22]">{p.brand} {p.model}</div>
+                    <div className="flex flex-wrap gap-2">
                       <button
-                        onClick={() => setSelectedTrackingOrderId(o.orderId)}
-                        className="text-[#C5A059] hover:underline font-mono-code flex items-center gap-1"
+                        onClick={() => setSelectedPassportId(p.passportId)}
+                        className="px-3 py-1.5 rounded-xl tm-btn-forest text-xs cursor-pointer"
                       >
-                        <span>View Tracking Space →</span>
+                        Digital Passport
                       </button>
-                    </div>
-                  )}
-
-                  {/* Action Bar (Report Problem / Delivery Confirmation) */}
-                  <div className="flex flex-wrap items-center justify-between pt-2 border-t border-[#1e1e1e] text-xs gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[#555555] text-[11px]">
-                        48-Hour Escrow Inspection Shield active upon delivery.
-                      </span>
-
-                      {o.deliveryStatus !== 'Delivered' && (
+                      {cert && (
                         <button
-                          onClick={() => confirmOrderDelivery(o.orderId, o.tamperSealPin)}
-                          className="px-3 py-1 rounded-md bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700 text-emerald-300 text-xs font-semibold flex items-center gap-1 transition"
+                          onClick={() => setSelectedCertificateId(cert.certificateId)}
+                          className="px-3 py-1.5 rounded-xl tm-btn-outline text-xs cursor-pointer"
                         >
-                          <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>Confirm Delivery Received</span>
+                          Certificate
+                        </button>
+                      )}
+                      {w && (
+                        <button
+                          onClick={() => openInsuranceQuote(w)}
+                          className="px-3 py-1.5 rounded-xl tm-btn-outline text-xs cursor-pointer"
+                        >
+                          Insurance Quote
                         </button>
                       )}
                     </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
+      {/* CART TAB */}
+      {activeTab === 'cart' && (
+        <section className="space-y-5">
+          <h2 className="font-display text-2xl font-extrabold text-[#162C22]">Shopping Cart</h2>
+          {cartItems.length === 0 ? (
+            <div className="tm-card p-8 text-center text-sm text-[#5C6660]">
+              Your cart is empty. Browse verified products to add items.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {cartItems.map((item) => (
+                <div key={item.watchId} className="tm-card p-4 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3.5">
+                    <img src={item.images.front} alt={item.model} className="w-16 h-16 rounded-xl object-cover" />
+                    <div>
+                      <div className="font-bold text-sm text-[#162C22]">
+                        {item.brand} {item.model}
+                      </div>
+                      <div className="text-xs text-[#5C6660]">${item.price.toLocaleString()}</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
                     <button
-                      onClick={() => setDisputeWatchId(o.watchId)}
-                      className="px-3 py-1.5 rounded-md bg-[#1c0c0c] hover:bg-[#2b1212] text-[#f87171] border border-[#441a1a] text-xs font-medium flex items-center gap-1.5 transition"
+                      onClick={() => setCheckoutWatch(item)}
+                      className="px-4 py-2 rounded-xl tm-btn-primary text-xs cursor-pointer"
                     >
-                      <AlertTriangle className="w-3.5 h-3.5 text-[#f87171]" />
-                      <span>Report a Problem / Dispute</span>
+                      Checkout
+                    </button>
+                    <button
+                      onClick={() => removeFromCart(item.watchId)}
+                      className="p-2 rounded-xl border border-[#E2D9C8] text-[#9E2A2B] hover:bg-[#FEECEC] cursor-pointer"
+                      aria-label="Remove from cart"
+                    >
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* ADDRESSES TAB */}
+      {activeTab === 'addresses' && (
+        <section className="space-y-5">
+          <div className="flex items-center justify-between">
+            <h2 className="font-display text-2xl font-extrabold text-[#162C22]">Saved Delivery Addresses</h2>
+            <button
+              onClick={() => setShowAddAddress(!showAddAddress)}
+              className="px-4 py-2 rounded-xl tm-btn-forest text-xs inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Add Address
+            </button>
           </div>
-        </div>
+
+          {showAddAddress && (
+            <form onSubmit={handleSaveAddress} className="tm-card p-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                type="text"
+                placeholder="Label (e.g. Home, Office)"
+                value={addrLabel}
+                onChange={(e) => setAddrLabel(e.target.value)}
+                className="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#D6CCB8] text-xs"
+              />
+              <input
+                type="text"
+                required
+                placeholder="Street Address"
+                value={addrLine}
+                onChange={(e) => setAddrLine(e.target.value)}
+                className="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#D6CCB8] text-xs"
+              />
+              <input
+                type="text"
+                required
+                placeholder="City"
+                value={addrCity}
+                onChange={(e) => setAddrCity(e.target.value)}
+                className="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#D6CCB8] text-xs"
+              />
+              <input
+                type="text"
+                placeholder="Postal Code"
+                value={addrPostal}
+                onChange={(e) => setAddrPostal(e.target.value)}
+                className="px-3 py-2 rounded-xl bg-[#FAF7F2] border border-[#D6CCB8] text-xs"
+              />
+              <button type="submit" className="sm:col-span-2 py-2.5 rounded-xl tm-btn-primary text-xs cursor-pointer">
+                Save Address
+              </button>
+            </form>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {customerAddresses.map((addr) => (
+              <div key={addr.addressId} className="tm-card p-4 flex items-start justify-between gap-3">
+                <div className="flex items-start gap-3">
+                  <MapPin className="w-4 h-4 text-[#C2561A] mt-0.5 shrink-0" />
+                  <div>
+                    <div className="text-xs font-bold text-[#162C22]">
+                      {addr.label}{' '}
+                      {addr.isDefault && (
+                        <span className="ml-1 px-2 py-0.5 rounded-full bg-[#E6F2EB] text-[#1B5E3A] text-[10px]">
+                          Default
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-xs text-[#4A554E] mt-1">
+                      {addr.line1}, {addr.city} {addr.postalCode}, {addr.country}
+                    </div>
+                  </div>
+                </div>
+                {!addr.isDefault && (
+                  <button
+                    onClick={() => setDefaultAddress(addr.addressId)}
+                    className="text-[11px] font-bold text-[#C2561A] hover:underline cursor-pointer"
+                  >
+                    Set Default
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+        </PortalSidebarLayout>
       )}
 
-      {/* Checkout Modal */}
-      {checkoutWatch && (
-        <CheckoutModal
-          watch={checkoutWatch}
-          onClose={() => setCheckoutWatch(null)}
-          onSuccess={(newOrderId) => {
-            setCheckoutWatch(null);
-            setActiveTab('myVault');
-          }}
-        />
-      )}
-
-      {/* Report Problem / Dispute Modal */}
-      {disputeWatchId && (
-        <ReportProblemModal
-          watchId={disputeWatchId}
-          onClose={() => setDisputeWatchId(null)}
-        />
-      )}
-
-      {/* Floating Comparison Dock (Active when at least one watch is selected) */}
+      {/* Preserved Modals & Comparison Dock */}
+      {checkoutWatch && <CheckoutModal watch={checkoutWatch} onClose={() => setCheckoutWatch(null)} />}
+      {disputeWatchId && <ReportProblemModal orderId={disputeWatchId} onClose={() => setDisputeWatchId(null)} />}
       <WatchComparisonDock
         selectedWatchIds={comparisonWatchIds}
         onRemoveWatch={removeCompareWatch}
@@ -1100,49 +839,17 @@ export const MarketplaceView: React.FC = () => {
           setComparisonModalViewMode('charts');
           setIsComparisonOpen(true);
         }}
-        onAutoPair={() => {
-          if (comparisonWatchIds.length === 1) {
-            const firstId = comparisonWatchIds[0];
-            const other =
-              filteredWatches.find((w) => w.watchId !== firstId) ||
-              watches.find((w) => w.watchId !== firstId);
-            if (other) {
-              setComparisonWatchIds([firstId, other.watchId]);
-              setComparisonModalViewMode('diff');
-              setIsComparisonOpen(true);
-            }
-          }
-        }}
       />
-
-      {/* Side-by-Side Comparison & Recharts Telemetry Modal */}
       {isComparisonOpen && (
         <WatchComparisonModal
           isOpen={isComparisonOpen}
+          watchId1={comparisonWatchIds[0] || null}
+          watchId2={comparisonWatchIds[1] || null}
           initialViewMode={comparisonModalViewMode}
           onClose={() => setIsComparisonOpen(false)}
-          watchId1={comparisonWatchIds[0] || (filteredWatches[0]?.watchId ?? null)}
-          watchId2={
-            comparisonWatchIds[1] ||
-            (filteredWatches.find((w) => w.watchId !== (comparisonWatchIds[0] || filteredWatches[0]?.watchId))?.watchId ?? null)
-          }
-          onSelectWatch1={(id) => {
-            const w2 =
-              comparisonWatchIds[1] ||
-              filteredWatches.find((w) => w.watchId !== id)?.watchId ||
-              id;
-            setComparisonWatchIds([id, w2]);
-          }}
-          onSelectWatch2={(id) => {
-            const w1 =
-              comparisonWatchIds[0] ||
-              filteredWatches.find((w) => w.watchId !== id)?.watchId ||
-              id;
-            setComparisonWatchIds([w1, id]);
-          }}
-          onBuyWatch={(watch) => {
+          onBuyWatch={(w) => {
             setIsComparisonOpen(false);
-            setCheckoutWatch(watch);
+            setCheckoutWatch(w);
           }}
         />
       )}

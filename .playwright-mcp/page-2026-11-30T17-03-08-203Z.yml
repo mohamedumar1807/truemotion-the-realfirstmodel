@@ -1,0 +1,183 @@
+- generic [ref=f55e7]:
+  - link "Skip to main content" [ref=f55e8] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f55e10]:
+    - generic [ref=f55e11]:
+      - navigation "Firebase Console products" [ref=f55e13]:
+        - heading [level=2] [ref=f55e14]:
+          - link "Firebase console (Go to project list)" [ref=f55e15] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f55e18]
+        - generic [ref=f55e22]:
+          - img [aria-hidden] [ref=f55e23]: search
+          - combobox "Search products and features" [ref=f55e24]
+        - link "Project Overview" [ref=f55e26] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f55e27]: gmp_nav20_overview
+        - menu [ref=f55e29]:
+          - menuitem "Settings" [ref=f55e30]:
+            - generic [ref=f55e31] [cursor=pointer]:
+              - img [aria-hidden] [ref=f55e32]: settings
+              - generic [ref=f55e33]: Settings
+              - img [aria-hidden] [ref=f55e34]: chevron_right
+      - separator [ref=f55e35]
+      - generic [ref=f55e197]:
+        - generic [ref=f55e198]: Project shortcuts
+        - group "Project shortcuts" [ref=f55e199]:
+          - link "Authentication" [ref=f55e201] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f55e202]: gmp_nav20_auth
+            - generic [ref=f55e204]:
+              - button "Hide Authentication" [ref=f55e205]
+              - button "Pin Authentication" [ref=f55e206]
+          - link "Storage" [ref=f55e208] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f55e209]: gmp_nav20_storage
+            - generic [ref=f55e211]:
+              - button "Hide Storage" [ref=f55e212]
+              - button "Pin Storage" [ref=f55e213]
+          - link "Firestore" [ref=f55e215] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f55e216]: gmp_firestore
+            - generic [ref=f55e218]:
+              - button "Hide Firestore" [ref=f55e219]
+              - button "Pin Firestore" [ref=f55e220]
+      - separator [ref=f55e221]
+      - generic [ref=f55e36]:
+        - generic [ref=f55e37]: Product categories
+        - menu "Product categories" [ref=f55e38]:
+          - menuitem "Databases & Storage" [ref=f55e39]:
+            - generic [ref=f55e40] [cursor=pointer]:
+              - generic [ref=f55e41]: Databases & Storage
+              - img [aria-hidden] [ref=f55e42]: chevron_right
+          - menuitem "Security" [ref=f55e43]:
+            - generic [ref=f55e44] [cursor=pointer]:
+              - generic [ref=f55e45]: Security
+              - img [aria-hidden] [ref=f55e46]: chevron_right
+          - menuitem "AI services" [ref=f55e47]:
+            - generic [ref=f55e48] [cursor=pointer]:
+              - generic [ref=f55e49]: AI services
+              - img [aria-hidden] [ref=f55e50]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f55e51]:
+            - generic [ref=f55e52] [cursor=pointer]:
+              - generic [ref=f55e53]: Hosting & Serverless
+              - img [aria-hidden] [ref=f55e54]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f55e55]:
+            - generic [ref=f55e56] [cursor=pointer]:
+              - generic [ref=f55e57]: DevOps & Engagement
+              - img [aria-hidden] [ref=f55e58]: chevron_right
+          - menuitem "Analytics" [ref=f55e59]:
+            - generic [ref=f55e60] [cursor=pointer]:
+              - generic [ref=f55e61]: Analytics
+              - img [aria-hidden] [ref=f55e62]: chevron_right
+    - generic [ref=f55e63]:
+      - separator [ref=f55e64]
+      - 'group "Billing plan: Spark" [ref=f55e222]':
+        - generic [ref=f55e223]:
+          - generic "Billing plan name" [ref=f55e224]:
+            - generic [ref=f55e225]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f55e226]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f55e228]:
+          - generic [ref=f55e229]:
+            - generic [ref=f55e230]: Upgrade
+            - generic [ref=f55e231]: New
+          - tooltip [aria-hidden] [ref=f55e236]
+      - separator [ref=f55e66]
+      - button "Toggle navigation sidebar" [expanded] [ref=f55e68] [cursor=pointer]:
+        - img [aria-hidden] [ref=f55e69]: chevron_left
+  - banner:
+    - button "TrueMotionqc (Open select project menu)" [ref=f55e241] [cursor=pointer]:
+      - text: TrueMotionqc
+      - img [aria-hidden] [ref=f55e242]: arrow_drop_down
+  - main [ref=f55e75]:
+    - generic [ref=f55e79]:
+      - region "Product header" [ref=f55e80]:
+        - generic [ref=f55e82]:
+          - heading "Project settings" [level=2] [ref=f55e86]
+          - tablist "Product features" [ref=f55e90]:
+            - generic [ref=f55e93]:
+              - tab "General" [ref=f55e94] [cursor=pointer]
+              - tab "Cloud Messaging" [ref=f55e243] [cursor=pointer]
+              - tab "Integrations" [ref=f55e100] [cursor=pointer]
+              - 'tab "Selected Tab: Service accounts" [selected] [ref=f55e249] [cursor=pointer]':
+                - generic [ref=f55e251]: Service accounts
+              - tab "Data privacy" [ref=f55e106] [cursor=pointer]
+              - tab "Users and permissions" [ref=f55e255] [cursor=pointer]
+              - tab "Alerts" [ref=f55e112] [cursor=pointer]
+      - generic [ref=f55e118]:
+        - link "Manage service account permissions (opens Google Cloud console in new tab)" [ref=f55e123] [cursor=pointer]:
+          - /url: https://console.cloud.google.com/iam-admin/serviceaccounts/project?authuser=0&project=truemotion-11de7&hl=en
+          - text: Manage service account permissions open_in_new
+        - generic [ref=f55e264]:
+          - navigation "Service accounts settings" [ref=f55e266]:
+            - tablist [ref=f55e267]:
+              - tab "Firebase Admin SDK" [active] [selected] [ref=f55e268] [cursor=pointer]:
+                - generic [ref=f55e269]:
+                  - img [aria-hidden] [ref=f55e271]: vpn_key
+                  - generic [ref=f55e272]: Firebase Admin SDK
+              - generic [ref=f55e274]: Legacy credentials
+              - tab "Database secrets" [ref=f55e275] [cursor=pointer]:
+                - generic [ref=f55e276]:
+                  - img [aria-hidden] [ref=f55e278]: gmp_database
+                  - generic [ref=f55e279]: Database secrets
+            - generic [ref=f55e281]: All service accounts
+            - link "4 service accounts. Go to Permissions page in Google Cloud console (opens in new tab)" [ref=f55e289] [cursor=pointer]:
+              - /url: https://console.cloud.google.com/iam-admin/iam?authuser=0&project=truemotion-11de7&hl=en
+              - text: 4 service accounts open_in_new
+          - tabpanel [ref=f55e290]:
+            - generic [ref=f55e292]:
+              - generic [ref=f55e293]:
+                - heading "Firebase Admin SDK" [level=2] [ref=f55e294]
+                - paragraph [ref=f55e295]:
+                  - text: Your Firebase service account can be used to authenticate multiple Firebase features, such as Database, Storage and Auth, programmatically via the unified Admin SDK.
+                  - link "Learn more about Admin SDK (opens in new tab)" [ref=f55e296] [cursor=pointer]:
+                    - /url: https://firebase.google.com/docs/admin/setup?hl=en&authuser=0
+                    - text: Learn more open_in_new
+                - generic [ref=f55e297]:
+                  - generic [ref=f55e298]: Firebase service account
+                  - generic [ref=f55e299]: firebase-adminsdk-fbsvc@truemotion-11de7.iam.gserviceaccount.com
+              - separator [ref=f55e300]
+              - generic [ref=f55e301]:
+                - generic [ref=f55e302]: Admin SDK configuration snippet
+                - radiogroup "Choose a snippet type" [ref=f55e303]:
+                  - generic [ref=f55e305] [cursor=pointer]:
+                    - radio "Configuration with Node.js" [checked] [ref=f55e308]
+                    - generic [ref=f55e312]: Node.js
+                  - generic [ref=f55e314] [cursor=pointer]:
+                    - radio "Configuration with Java" [ref=f55e317]
+                    - generic [ref=f55e320]: Java
+                  - generic [ref=f55e322] [cursor=pointer]:
+                    - radio "Configuration with Python" [ref=f55e325]
+                    - generic [ref=f55e328]: Python
+                  - generic [ref=f55e330] [cursor=pointer]:
+                    - radio "Configuration with Go" [ref=f55e333]
+                    - generic [ref=f55e336]: Go
+                - region "Code snippet for Node.js" [ref=f55e337]:
+                  - generic [ref=f55e341]:
+                    - generic [ref=f55e342]:
+                      - text: var admin = require("firebase-admin");var serviceAccount = require("path/to/serviceAccountKey.json");
+                      - generic [ref=f55e343]: admin
+                      - text: ".initializeApp({"
+                      - generic [ref=f55e344]: credential
+                      - text: ": admin.credential.cert(serviceAccount)});"
+                    - button "Copy Code snippet for Node.js" [ref=f55e345] [cursor=pointer]:
+                      - img [aria-hidden] [ref=f55e346]: content_copy
+              - button "Generate new private key" [ref=f55e350]
+  - generic "Gemini in Firebase" [ref=f55e143]:
+    - generic [ref=f55e144]:
+      - generic [ref=f55e145]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f55e153] [cursor=pointer]'
+        - button "Open alerts" [ref=f55e157] [cursor=pointer]:
+          - img [aria-hidden] [ref=f55e158]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f55e166] [cursor=pointer]:
+          - img [aria-hidden] [ref=f55e168]: spark
+        - button "Help" [ref=f55e171] [cursor=pointer]:
+          - img [aria-hidden] [ref=f55e172]: contact_support
+        - separator [ref=f55e175]
+        - button "Activate Cloud Shell" [ref=f55e176] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f55e182]
+        - button "Toggle Learn Panel" [ref=f55e185] [cursor=pointer]:
+          - img [aria-hidden] [ref=f55e186]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f55e190] [cursor=pointer]':
+        - img [aria-hidden] [ref=f55e191]: dark_mode

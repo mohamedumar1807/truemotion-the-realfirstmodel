@@ -1,0 +1,220 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Check role from token claims first (fast path), then fall back to Firestore user doc
+    function hasRole(role) {
+      return isSignedIn() && (
+        request.auth.token.role == role
+        || (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role
+        )
+      );
+    }
+
+    function isAdmin()       { return hasRole('admin'); }
+    function isSeller()      { return hasRole('seller'); }
+    function isCustomer()    { return hasRole('customer'); }
+    function isInvestigator(){ return hasRole('investigator'); }
+    function isAiAnalyst()   { return hasRole('ai_analyst'); }
+
+    // --- 1. USERS & PROFILES ---
+    match /users/{userId} {
+      // Owner reads their own profile; Admin can read (for moderation, not for snooping)
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+
+      // New signup: only customer/seller
+      allow create: if isSignedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role in ['customer', 'seller']
+        && request.resource.data.status == 'Active';
+
+      // Owner can update non-privileged fields; Admin can update status/role for moderation
+      allow update: if isSignedIn() && (
+        (
+          request.auth.uid == userId
+          && resource.data.role in ['customer', 'seller']
+          && request.resource.data.role in ['customer', 'seller']
+          && request.resource.data.status == resource.data.status
+        )
+        || isAdmin()
+      );
+      allow delete: if false;
+
+      // Private saved addresses: owner-only, Admin is blocked
+      match /addresses/{addressId} {
+        allow read, write: if isSignedIn() && request.auth.uid == userId;
+      }
+    }
+
+    // --- 2. SELLERS & PRIVATE KYC DOCUMENTS ---
+    match /sellers/{sellerId} {
+      // Seller reads own doc; Admin moderates; public sees verified sellers
+      allow read: if isSignedIn() && (
+        sellerId == request.auth.uid
+        || (resource != null && resource.data.userId == request.auth.uid)
+        || isAdmin()
+        || (resource != null && resource.data.verificationStatus == 'Verified')
+      );
+      // Any signed-in user can create their own seller profile (new signup path)
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      // Seller can update their own profile (but not verification status or kycState — Admin only for those)
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.verificationStatus == resource.data.verificationStatus
+        && request.resource.data.kycState == resource.data.kycState
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /seller_documents/{docId} {
+      allow read: if isAdmin() || isAiAnalyst() || (isSignedIn() && resource.data.uploadedBy == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.uploadedBy == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // --- 3. PRODUCTS, CATEGORIES & TRUST BADGES ---
+    match /products/{productId} {
+      allow read: if (resource != null && resource.data.status in ['Listed', 'Verified', 'Sold'])
+        || (isSignedIn() && (
+          (resource != null && resource.data.ownerUid == request.auth.uid)
+          || isAdmin() || isInvestigator() || isAiAnalyst()
+        ));
+      allow create: if isSignedIn() && (
+        isAdmin() || (
+          isSeller()
+          && request.resource.data.ownerUid == request.auth.uid
+          && exists(/databases/$(database)/documents/sellers/$(request.auth.uid))
+          && get(/databases/$(database)/documents/sellers/$(request.auth.uid)).data.verificationStatus == 'Verified'
+        )
+      );
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.trustBadges == resource.data.trustBadges
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /product_categories/{catId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /badge_definitions/{badgeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /badge_history/{historyId} {
+      allow read: if isAdmin() || isInvestigator();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // --- 4. CARTS, WISHLISTS & ORDERS ---
+    match /carts/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /wishlists/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && (
+        resource.data.customerUid == request.auth.uid
+        || resource.data.sellerUid == request.auth.uid
+        || isAdmin()
+        || isInvestigator()
+      );
+      allow create: if isSignedIn() && request.resource.data.customerUid == request.auth.uid;
+      allow update: if isAdmin() || (
+        isSignedIn() && (
+          resource.data.customerUid == request.auth.uid
+          || resource.data.sellerUid == request.auth.uid
+        )
+      );
+      allow delete: if false;
+    }
+
+    match /shipments/{shipmentId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() || isSeller();
+      allow delete: if false;
+    }
+
+    // --- 5. COMPLAINTS & EVIDENCE ---
+    match /complaints/{complaintId} {
+      allow read: if isSignedIn() && (
+        resource.data.customerUid == request.auth.uid
+        || resource.data.sellerUid == request.auth.uid
+        || isAdmin()
+        || isInvestigator()
+        || isAiAnalyst()
+      );
+      allow create: if isSignedIn() && request.resource.data.customerUid == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+
+    // --- 6. AI VERIFICATION RESULTS (Decision Support Only) ---
+    match /ai_verification_results/{resultId} {
+      allow read: if isAdmin() || isAiAnalyst() || isInvestigator();
+      allow create: if isAdmin() || isAiAnalyst();
+      allow update, delete: if false;
+    }
+
+    // --- 7. INVESTIGATION CASES ---
+    match /investigation_cases/{caseId} {
+      allow read: if isAdmin() || (isInvestigator() && resource.data.assignedInvestigatorId == request.auth.uid);
+      allow create: if isAdmin();
+      allow update: if isAdmin() || (
+        isInvestigator() && resource.data.assignedInvestigatorId == request.auth.uid
+      );
+      allow delete: if false;
+    }
+
+    // --- 8. PASSPORTS, CERTIFICATES, PROOF RECORDS ---
+    match /passports/{passportId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /certificates/{certId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /proof_records/{proofId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    // --- 9. NOTIFICATIONS & APPEND-ONLY AUDIT LOGS ---
+    match /notifications/{notifId} {
+      allow read, update: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn();
+      allow delete: if false;
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    match /platform_settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

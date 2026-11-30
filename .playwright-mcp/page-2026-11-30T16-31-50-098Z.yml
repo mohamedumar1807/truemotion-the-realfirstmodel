@@ -1,0 +1,50 @@
+- generic [ref=f19e2]:
+  - generic [ref=f19e3]:
+    - link "Skip to content" [ref=f19e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=f19e6]
+  - main [ref=f19e9]:
+    - generic [ref=f19e10]:
+      - generic [ref=f19e12]:
+        - img "Supabase logo" [ref=f19e14]
+        - paragraph [ref=f19e15]:
+          - text: Sign in to
+          - strong [ref=f19e16]: GitHub
+          - text: to continue to
+          - strong [ref=f19e17]: Supabase
+      - generic [ref=f19e18]:
+        - generic [ref=f19e21]:
+          - button "Dismiss this message" [active] [ref=f19e22] [cursor=pointer]
+          - alert [ref=f19e25]: This account does not support password sign-in, please try another sign-in method or account recovery.
+        - generic [ref=f19e27]:
+          - generic [ref=f19e28]:
+            - generic [ref=f19e29]: Username or email address
+            - textbox "Username or email address" [ref=f19e30]: mohamedumar0607@gmail.com
+          - generic [ref=f19e31]:
+            - generic [ref=f19e32]: Password
+            - textbox "Password" [ref=f19e33]
+            - link "Forgot password?" [ref=f19e34] [cursor=pointer]:
+              - /url: /password_reset
+          - button "Sign in" [ref=f19e36] [cursor=pointer]
+      - paragraph [ref=f19e39]:
+        - text: New to GitHub?
+        - link "Create an account" [ref=f19e40] [cursor=pointer]:
+          - /url: /join?return_to=%2Flogin%2Foauth%2Fauthorize%3Fclient_id%3D60b7a7e2418b90251417%26redirect_to%3Dhttps%253A%252F%252Fsupabase.com%252Fdashboard%252Fsign-in-mfa%253FreturnTo%253D%25252Forg%2526method%253Dgithub%26redirect_uri%3Dhttps%253A%252F%252Fauth.supabase.io%252Fauth%252Fv1%252Fcallback%26response_type%3Dcode%26scope%3Duser%253Aemail%26state%3D396ce771-a993-41fc-83b7-15284924d42f&source=oauth
+  - contentinfo [ref=f19e41]:
+    - list [ref=f19e42]:
+      - listitem [ref=f19e43]:
+        - link "Terms" [ref=f19e44] [cursor=pointer]:
+          - /url: https://docs.github.com/site-policy/github-terms/github-terms-of-service
+      - listitem [ref=f19e45]:
+        - link "Privacy" [ref=f19e46] [cursor=pointer]:
+          - /url: https://docs.github.com/site-policy/privacy-policies/github-privacy-statement
+      - listitem [ref=f19e47]:
+        - link "Docs" [ref=f19e48] [cursor=pointer]:
+          - /url: https://docs.github.com
+      - listitem [ref=f19e49]:
+        - link "Contact GitHub Support" [ref=f19e50] [cursor=pointer]:
+          - /url: https://support.github.com
+      - listitem [ref=f19e51]:
+        - button "Manage cookies" [ref=f19e53] [cursor=pointer]
+      - listitem [ref=f19e54]:
+        - button "Do not share my personal information" [ref=f19e56] [cursor=pointer]

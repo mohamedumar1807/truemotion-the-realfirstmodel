@@ -1,0 +1,27 @@
+- generic [ref=f48e4]:
+  - link "Skip to main content" [ref=f48e5] [cursor=pointer]:
+    - /url: "#main"
+  - banner:
+    - heading [level=1] [ref=f48e8]:
+      - link "Firebase Console" [ref=f48e9] [cursor=pointer]:
+        - /url: "#"
+        - img "Firebase logo" [ref=f48e12]
+  - main [ref=f48e14]:
+    - progressbar [ref=f48e18]
+  - generic "Gemini in Firebase" [ref=f48e33]:
+    - generic [ref=f48e34]:
+      - generic [ref=f48e35]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f48e43] [cursor=pointer]'
+        - button "Open alerts" [ref=f48e47] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e48]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f48e56] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e58]: spark
+        - button "Help" [ref=f48e61] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e62]: contact_support
+        - separator [ref=f48e65]
+        - button "Activate Cloud Shell" [ref=f48e66] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f48e72]
+        - button "Toggle Learn Panel" [ref=f48e75] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e76]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f48e80] [cursor=pointer]':
+        - img [aria-hidden] [ref=f48e81]: dark_mode

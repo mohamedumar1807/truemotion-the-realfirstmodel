@@ -24,26 +24,38 @@ import {
   ProofRecord,
   WatchInsurancePolicy,
   InsuranceCoverageTier,
+  SellerDocument,
+  AIVerificationResult,
+  InvestigationCase,
+  CustomerAddress,
+  TrustBadgeType,
 } from '../types';
-import { INITIAL_INSURANCE_POLICIES, bindInsurancePolicy } from '../utils/watchInsurance';
+import { bindInsurancePolicy } from '../utils/watchInsurance';
+import { subscribeToFirebaseAuth, logoutFirebaseUser } from '../services/firebaseAuthService';
 import {
-  INITIAL_USERS,
-  INITIAL_SELLERS,
-  INITIAL_CUSTOMERS,
-  INITIAL_WATCHES,
-  INITIAL_VERIFICATIONS,
-  INITIAL_CERTIFICATES,
-  INITIAL_PASSPORTS,
-  INITIAL_PROOF_RECORDS,
-  INITIAL_ORDERS,
-  INITIAL_PAYMENTS,
-  INITIAL_SHIPMENTS,
-  INITIAL_EVIDENCE,
-  INITIAL_CHAIN_EVENTS,
-  INITIAL_DISPUTES,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_AUDIT_LOGS,
-} from '../data/mockData';
+  fetchCollectionSafe,
+  fetchPublicProductsSafe,
+  fetchScopedCollectionSafe,
+  fetchUserDocListSafe,
+  fetchCustomerAddressesSafe,
+  saveProductToFirestore,
+  saveSellerToFirestore,
+  saveSellerDocToFirestore,
+  saveAiResultToFirestore,
+  saveInvestigationCaseToFirestore,
+  appendAuditLogToFirestore,
+  updateCartInFirestore,
+  updateWishlistInFirestore,
+  saveOrderToFirestore,
+  saveDisputeToFirestore,
+  savePassportToFirestore,
+  saveCertificateToFirestore,
+  saveProofRecordToFirestore,
+  saveShipmentToFirestore,
+  saveNotificationToFirestore,
+  saveCustomerAddressToFirestore,
+  saveVerificationRecordToFirestore,
+} from '../services/firestoreService';
 
 interface AppContextType {
   // Current user / active role & authentication
@@ -51,12 +63,44 @@ interface AppContextType {
   currentRole: UserRole;
   setCurrentRole: (role: UserRole) => void;
   isAuthenticated: boolean;
+  isAuthLoading: boolean;
   authPageActive: boolean;
-  activeAuthPortal: 'selection' | 'admin' | 'seller' | 'customer' | 'buyer' | 'merchant' | 'authority';
-  setActiveAuthPortal: (portal: 'selection' | 'admin' | 'seller' | 'customer' | 'buyer' | 'merchant' | 'authority') => void;
+  activeAuthPortal:
+    | 'selection'
+    | 'admin'
+    | 'seller'
+    | 'customer'
+    | 'buyer'
+    | 'merchant'
+    | 'authority'
+    | 'investigator'
+    | 'ai_analyst';
+  setActiveAuthPortal: (
+    portal:
+      | 'selection'
+      | 'admin'
+      | 'seller'
+      | 'customer'
+      | 'buyer'
+      | 'merchant'
+      | 'authority'
+      | 'investigator'
+      | 'ai_analyst'
+  ) => void;
   login: (role: UserRole, email?: string) => void;
   logout: () => void;
-  openAuthPage: (portal?: 'selection' | 'admin' | 'seller' | 'customer' | 'buyer' | 'merchant' | 'authority') => void;
+  openAuthPage: (
+    portal?:
+      | 'selection'
+      | 'admin'
+      | 'seller'
+      | 'customer'
+      | 'buyer'
+      | 'merchant'
+      | 'authority'
+      | 'investigator'
+      | 'ai_analyst'
+  ) => void;
   closeAuthPage: () => void;
 
   // Entities
@@ -217,45 +261,83 @@ interface AppContextType {
   googleDrivePreselectedWatchId: string | null;
   setGoogleDrivePreselectedWatchId: (id: string | null) => void;
   openGoogleDriveVault: (watchId?: string | null) => void;
+
+  // TrustMart Five-Portal Extensions
+  sellerDocuments: SellerDocument[];
+  uploadSellerDocument: (doc: Omit<SellerDocument, 'docId' | 'uploadedAt' | 'status'>) => void;
+  reviewSellerKyc: (
+    sellerId: string,
+    newState: 'Under Review' | 'Additional Information Requested' | 'Approved' | 'Rejected',
+    notes?: string
+  ) => void;
+  aiResults: AIVerificationResult[];
+  addAiResult: (result: Omit<AIVerificationResult, 'resultId' | 'createdAt'>) => AIVerificationResult;
+  investigationCases: InvestigationCase[];
+  assignInvestigationCase: (disputeId: string, investigatorId: string, priority?: InvestigationCase['priority']) => void;
+  updateInvestigationCase: (caseId: string, patch: Partial<InvestigationCase>) => void;
+  submitInvestigationReport: (
+    caseId: string,
+    findings: string,
+    recommendedOutcome: NonNullable<InvestigationCase['recommendedOutcome']>,
+    rationale: string
+  ) => void;
+  customerAddresses: CustomerAddress[];
+  addCustomerAddress: (addr: Omit<CustomerAddress, 'addressId'>) => void;
+  setDefaultAddress: (addressId: string) => void;
+  wishlistWatchIds: string[];
+  toggleWishlist: (watchId: string) => void;
+  cartWatchIds: string[];
+  addToCart: (watchId: string) => void;
+  removeFromCart: (watchId: string) => void;
+  clearCart: () => void;
+  manageProductBadge: (
+    watchId: string,
+    badgeType: TrustBadgeType,
+    action: 'grant' | 'revoke',
+    reason: string
+  ) => void;
+  warnOrSuspendSeller: (sellerId: string, action: 'warn' | 'suspend' | 'reinstate', reason: string) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const LOCAL_STORAGE_KEY = 'truemotion_qc_state_v1';
 
-function loadSavedArray<T>(key: string, fallback: T[]): T[] {
-  try {
-    const saved = localStorage.getItem(key);
-    if (!saved) return fallback;
-    const parsed = JSON.parse(saved);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : fallback;
-  } catch {
-    return fallback;
-  }
-}
+const GUEST_USER: User = {
+  userId: 'guest',
+  name: 'Guest Visitor',
+  email: '',
+  role: 'customer',
+  status: 'Active',
+};
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Load state from localStorage or fallback to initial synthetic seed data
-  const [users, setUsers] = useState<User[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_users', INITIAL_USERS));
-  const [currentRole, setCurrentRole] = useState<UserRole>('admin');
-  const [sellers, setSellers] = useState<Seller[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_sellers', INITIAL_SELLERS));
-  const [customers, setCustomers] = useState<Customer[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_customers', INITIAL_CUSTOMERS));
-  const [watches, setWatches] = useState<Watch[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_watches', INITIAL_WATCHES));
-  const [verifications, setVerifications] = useState<VerificationRecord[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_verifications', INITIAL_VERIFICATIONS));
-  const [certificates, setCertificates] = useState<VerificationCertificate[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_certificates', INITIAL_CERTIFICATES));
-  const [passports, setPassports] = useState<DigitalWatchPassport[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_passports', INITIAL_PASSPORTS));
-  const [proofRecords, setProofRecords] = useState<ProofRecord[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_proofs', INITIAL_PROOF_RECORDS));
-  const [orders, setOrders] = useState<Order[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_orders', INITIAL_ORDERS));
-  const [payments, setPayments] = useState<Payment[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_payments', INITIAL_PAYMENTS));
-  const [shipments, setShipments] = useState<Shipment[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_shipments', INITIAL_SHIPMENTS));
-  const [evidenceItems, setEvidenceItems] = useState<EvidenceItem[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_evidence', INITIAL_EVIDENCE));
-  const [chainEvents, setChainEvents] = useState<ChainOfCustodyEvent[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_chain', INITIAL_CHAIN_EVENTS));
-  const [disputes, setDisputes] = useState<Dispute[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_disputes', INITIAL_DISPUTES));
-  const [notifications, setNotifications] = useState<Notification[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_notifs', INITIAL_NOTIFICATIONS));
-  const [auditLogs, setAuditLogs] = useState<AuditLog[]>(() => loadSavedArray(LOCAL_STORAGE_KEY + '_logs', INITIAL_AUDIT_LOGS));
-  const [insurancePolicies, setInsurancePolicies] = useState<WatchInsurancePolicy[]>(() =>
-    loadSavedArray(LOCAL_STORAGE_KEY + '_insurance', INITIAL_INSURANCE_POLICIES)
-  );
+  // Live state hydrated from Cloud Firestore (no hardcoded mock data)
+  const [users, setUsers] = useState<User[]>([]);
+  const [currentRole, setCurrentRole] = useState<UserRole>('customer');
+  const [sellers, setSellers] = useState<Seller[]>([]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [watches, setWatches] = useState<Watch[]>([]);
+  const [verifications, setVerifications] = useState<VerificationRecord[]>([]);
+  const [certificates, setCertificates] = useState<VerificationCertificate[]>([]);
+  const [passports, setPassports] = useState<DigitalWatchPassport[]>([]);
+  const [proofRecords, setProofRecords] = useState<ProofRecord[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [payments, setPayments] = useState<Payment[]>([]);
+  const [shipments, setShipments] = useState<Shipment[]>([]);
+  const [evidenceItems, setEvidenceItems] = useState<EvidenceItem[]>([]);
+  const [chainEvents, setChainEvents] = useState<ChainOfCustodyEvent[]>([]);
+  const [disputes, setDisputes] = useState<Dispute[]>([]);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
+  const [insurancePolicies, setInsurancePolicies] = useState<WatchInsurancePolicy[]>([]);
+  const [sellerDocuments, setSellerDocuments] = useState<SellerDocument[]>([]);
+  const [aiResults, setAiResults] = useState<AIVerificationResult[]>([]);
+  const [investigationCases, setInvestigationCases] = useState<InvestigationCase[]>([]);
+  const [customerAddresses, setCustomerAddresses] = useState<CustomerAddress[]>([]);
+  const [wishlistWatchIds, setWishlistWatchIds] = useState<string[]>([]);
+  const [cartWatchIds, setCartWatchIds] = useState<string[]>([]);
+  const [isDataLoading, setIsDataLoading] = useState<boolean>(true);
 
   // Navigation & Modals
   const [selectedInsuranceWatch, setSelectedInsuranceWatch] = useState<Watch | null>(null);
@@ -333,6 +415,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Authentication & Separate Login Portals State
+  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(true);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     const saved = localStorage.getItem(LOCAL_STORAGE_KEY + '_auth');
     return saved !== null ? saved === 'true' : true;
@@ -342,7 +425,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return saved === 'false';
   });
   const [activeAuthPortal, setActiveAuthPortal] = useState<
-    'selection' | 'admin' | 'seller' | 'customer' | 'buyer' | 'merchant' | 'authority'
+    | 'selection'
+    | 'admin'
+    | 'seller'
+    | 'customer'
+    | 'buyer'
+    | 'merchant'
+    | 'authority'
+    | 'investigator'
+    | 'ai_analyst'
   >('selection');
 
   // When role changes, reset mobileNavTab to 'home'
@@ -350,45 +441,168 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setMobileNavTab('home');
   }, [currentRole]);
 
-  // Active current user mapped from role
-  const currentUser = users.find((u) => u.role === currentRole) || users[0];
+  // Active current user mapped from Firebase Auth (when signed in) or safe guest fallback
+  const [firebaseUserProfile, setFirebaseUserProfile] = useState<User | null>(null);
+  const currentUser =
+    (firebaseUserProfile &&
+    (firebaseUserProfile.role === 'admin' || firebaseUserProfile.role === currentRole)
+      ? firebaseUserProfile
+      : users.find((u) => u.role === currentRole) || users[0]) || GUEST_USER;
 
-  // Helper to persist state
   useEffect(() => {
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_watches', JSON.stringify(watches));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_verifications', JSON.stringify(verifications));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_certificates', JSON.stringify(certificates));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_passports', JSON.stringify(passports));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_proofs', JSON.stringify(proofRecords));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_orders', JSON.stringify(orders));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_payments', JSON.stringify(payments));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_shipments', JSON.stringify(shipments));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_evidence', JSON.stringify(evidenceItems));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_chain', JSON.stringify(chainEvents));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_disputes', JSON.stringify(disputes));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_notifs', JSON.stringify(notifications));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_logs', JSON.stringify(auditLogs));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_sellers', JSON.stringify(sellers));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_customers', JSON.stringify(customers));
-    localStorage.setItem(LOCAL_STORAGE_KEY + '_insurance', JSON.stringify(insurancePolicies));
-  }, [
-    watches,
-    verifications,
-    certificates,
-    passports,
-    proofRecords,
-    orders,
-    payments,
-    shipments,
-    evidenceItems,
-    chainEvents,
-    disputes,
-    notifications,
-    auditLogs,
-    sellers,
-    customers,
-    insurancePolicies,
-  ]);
+    const unsub = subscribeToFirebaseAuth((fbUser) => {
+      if (fbUser) {
+        setFirebaseUserProfile(fbUser);
+        setCurrentRole(fbUser.role);
+        setIsAuthenticated(true);
+        setAuthPageActive(false);
+        localStorage.setItem(LOCAL_STORAGE_KEY + '_auth', 'true');
+        if (typeof window !== 'undefined' && window.location.hash.toLowerCase().includes('login')) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } else {
+        setFirebaseUserProfile(null);
+        setIsAuthenticated(false);
+        localStorage.setItem(LOCAL_STORAGE_KEY + '_auth', 'false');
+      }
+      setIsAuthLoading(false);
+    });
+    return () => unsub();
+  }, []);
+
+  // Hydrate public collections from Cloud Firestore on mount
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const [fsProducts, fsPassports, fsCerts] = await Promise.all([
+          fetchPublicProductsSafe(100),
+          fetchCollectionSafe<DigitalWatchPassport>('passports', 100),
+          fetchCollectionSafe<VerificationCertificate>('certificates', 100),
+        ]);
+        if (!active) return;
+        if (fsProducts.length > 0) {
+          setWatches(fsProducts);
+        } else if (import.meta.env.VITE_SUPABASE_URL) {
+          try {
+            const supaRes = await fetch(
+              `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/platform-assets/seed/products.json`
+            );
+            if (supaRes.ok) {
+              const supaProducts = (await supaRes.json()) as Watch[];
+              if (active && Array.isArray(supaProducts) && supaProducts.length > 0) {
+                setWatches(supaProducts);
+              }
+            }
+          } catch {
+            // Supabase catalog fallback unavailable
+          }
+        }
+        setPassports(fsPassports);
+        setCertificates(fsCerts);
+      } finally {
+        if (active) setIsDataLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Hydrate role-scoped & user-scoped collections from Cloud Firestore whenever Firebase Auth resolves
+  useEffect(() => {
+    if (!firebaseUserProfile) return;
+    let active = true;
+    const uid = firebaseUserProfile.userId;
+    const role = firebaseUserProfile.role;
+
+    (async () => {
+      const [
+        fsProductsAll,
+        fsSellers,
+        fsShipments,
+        fsProofs,
+        fsCart,
+        fsWishlist,
+        fsAddresses,
+        fsNotifs,
+      ] = await Promise.all([
+        role === 'admin' || role === 'investigator' || role === 'ai_analyst'
+          ? fetchCollectionSafe<Watch>('products', 100)
+          : role === 'seller'
+          ? fetchScopedCollectionSafe<Watch>('products', 'ownerUid', uid, 100)
+          : fetchPublicProductsSafe(100),
+        // Scope seller fetches by role to avoid permission errors:
+        // Admin/AI sees all; seller sees own doc; customer sees verified sellers for marketplace display
+        role === 'admin' || role === 'ai_analyst'
+          ? fetchCollectionSafe<Seller>('sellers', 100)
+          : role === 'seller'
+          ? fetchScopedCollectionSafe<Seller>('sellers', 'userId', uid, 10)
+          : fetchScopedCollectionSafe<Seller>('sellers', 'verificationStatus', 'Verified', 100),
+        fetchCollectionSafe<Shipment>('shipments', 100),
+        fetchCollectionSafe<ProofRecord>('proof_records', 100),
+        fetchUserDocListSafe('carts', uid),
+        fetchUserDocListSafe('wishlists', uid),
+        fetchCustomerAddressesSafe(uid),
+        role === 'admin'
+          ? fetchCollectionSafe<Notification>('notifications', 100)
+          : fetchScopedCollectionSafe<Notification>('notifications', 'userId', uid, 50),
+      ]);
+
+      const [fsOrders, fsDisputes, fsSellerDocs, fsAi, fsCases, fsLogs, fsUsers] = await Promise.all([
+        role === 'admin' || role === 'investigator'
+          ? fetchCollectionSafe<Order>('orders', 100)
+          : role === 'seller'
+          ? fetchScopedCollectionSafe<Order>('orders', 'sellerUid', uid, 100)
+          : fetchScopedCollectionSafe<Order>('orders', 'customerUid', uid, 100),
+        role === 'admin' || role === 'investigator' || role === 'ai_analyst'
+          ? fetchCollectionSafe<Dispute>('complaints', 100)
+          : role === 'seller'
+          ? fetchScopedCollectionSafe<Dispute>('complaints', 'sellerUid', uid, 100)
+          : fetchScopedCollectionSafe<Dispute>('complaints', 'customerUid', uid, 100),
+        role === 'admin' || role === 'ai_analyst'
+          ? fetchCollectionSafe<SellerDocument>('seller_documents', 100)
+          : role === 'seller'
+          ? fetchScopedCollectionSafe<SellerDocument>('seller_documents', 'uploadedBy', uid, 50)
+          : Promise.resolve([]),
+        role === 'admin' || role === 'ai_analyst' || role === 'investigator'
+          ? fetchCollectionSafe<AIVerificationResult>('ai_verification_results', 100)
+          : Promise.resolve([]),
+        role === 'admin'
+          ? fetchCollectionSafe<InvestigationCase>('investigation_cases', 100)
+          : role === 'investigator'
+          ? fetchScopedCollectionSafe<InvestigationCase>('investigation_cases', 'assignedInvestigatorId', uid, 50)
+          : Promise.resolve([]),
+        role === 'admin'
+          ? fetchCollectionSafe<AuditLog>('audit_logs', 100, 'timestamp')
+          : Promise.resolve([]),
+        role === 'admin'
+          ? fetchCollectionSafe<User>('users', 100)
+          : Promise.resolve([firebaseUserProfile]),
+      ]);
+
+      if (!active) return;
+      if (fsProductsAll.length > 0) setWatches(fsProductsAll);
+      setSellers(fsSellers);
+      setShipments(fsShipments);
+      setProofRecords(fsProofs);
+      setCartWatchIds(fsCart);
+      setWishlistWatchIds(fsWishlist);
+      setCustomerAddresses(fsAddresses);
+      setNotifications(fsNotifs);
+      setOrders(fsOrders);
+      setDisputes(fsDisputes);
+      setSellerDocuments(fsSellerDocs);
+      setAiResults(fsAi);
+      setInvestigationCases(fsCases);
+      setAuditLogs(fsLogs);
+      setUsers(fsUsers);
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [firebaseUserProfile]);
 
   // Log an operational action
   const logAction = (action: string, entityType: string, entityId: string, details: string) => {
@@ -405,6 +619,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       details,
     };
     setAuditLogs((prev) => [newLog, ...prev]);
+    void appendAuditLogToFirestore(newLog).catch(() => {});
   };
 
   // Synchronize URL hash with active separate login page
@@ -420,6 +635,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setAuthPageActive(true);
       } else if (hash.includes('admin') || hash.includes('authority')) {
         setActiveAuthPortal('admin');
+        setAuthPageActive(true);
+      } else if (hash.includes('investigator')) {
+        setActiveAuthPortal('investigator');
+        setAuthPageActive(true);
+      } else if (hash.includes('ai')) {
+        setActiveAuthPortal('ai_analyst');
         setAuthPageActive(true);
       } else if (hash.includes('login')) {
         setActiveAuthPortal('customer');
@@ -442,23 +663,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
     }
     const matchedUser = users.find((u) => u.role === role) || users[0];
+    const resolvedUserId = matchedUser?.userId || firebaseUserProfile?.userId || 'session';
+    const resolvedEmail = email || matchedUser?.email || firebaseUserProfile?.email || 'user';
     const roleName =
       role === 'admin'
-        ? 'Authority QC Lead Horologist'
+        ? 'TrustMart Admin Portal'
         : role === 'seller'
-        ? 'Merchant Atelier'
-        : 'VIP Collector';
+        ? 'Seller Portal'
+        : role === 'investigator'
+        ? 'Investigation Team Portal'
+        : role === 'ai_analyst'
+        ? 'AI Verification & Intelligence Portal'
+        : 'Customer Marketplace Portal';
 
     logAction(
       'PORTAL_AUTHENTICATION',
       'USER_SESSION',
-      matchedUser.userId,
-      `User ${email || matchedUser.email} authenticated successfully into ${roleName} portal.`
+      resolvedUserId,
+      `User ${resolvedEmail} authenticated successfully into ${roleName} portal.`
     );
 
     const newNotif: Notification = {
       notificationId: `notif-${Date.now()}`,
-      userId: matchedUser.userId,
+      userId: resolvedUserId,
       targetRole: role,
       title: 'Portal Access Authenticated',
       message: `Welcome to the ${roleName} portal. Session cryptographically verified.`,
@@ -469,6 +696,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const logout = () => {
+    void logoutFirebaseUser().catch(() => {});
+    setFirebaseUserProfile(null);
     setIsAuthenticated(false);
     setAuthPageActive(true);
     localStorage.setItem(LOCAL_STORAGE_KEY + '_auth', 'false');
@@ -486,15 +715,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const openAuthPage = (
-    portal?: 'selection' | 'admin' | 'seller' | 'customer' | 'buyer' | 'merchant' | 'authority'
+    portal?:
+      | 'selection'
+      | 'admin'
+      | 'seller'
+      | 'customer'
+      | 'buyer'
+      | 'merchant'
+      | 'authority'
+      | 'investigator'
+      | 'ai_analyst'
   ) => {
-    const normalized: 'customer' | 'seller' | 'admin' | 'selection' =
+    const normalized: 'customer' | 'seller' | 'admin' | 'investigator' | 'ai_analyst' | 'selection' =
       portal === 'merchant' || portal === 'seller'
         ? 'seller'
         : portal === 'authority' || portal === 'admin'
         ? 'admin'
         : portal === 'buyer' || portal === 'customer'
         ? 'customer'
+        : portal === 'investigator'
+        ? 'investigator'
+        : portal === 'ai_analyst'
+        ? 'ai_analyst'
         : portal || 'customer';
 
     setActiveAuthPortal(normalized);
@@ -534,6 +776,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     setWatches((prev) => [newWatch, ...prev]);
+    void saveProductToFirestore(newWatch, currentUser.userId).catch(() => {});
 
     // Add initial evidence for upload
     const evId = `ev-sub-${Date.now()}`;
@@ -1045,6 +1288,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           inspectionFindings: params.sellerNotes || params.aiReport.inspection_summary || params.aiReport.analysis_summary || 'Submitted with 6-step real camera optical evidence, continuous video verification, and Gemini AI inspection.',
         };
         setWatches((prev) => prev.map((w) => (w.watchId === targetWatch.watchId ? targetWatch : w)));
+        void saveProductToFirestore(targetWatch, currentUser.userId).catch((err) => {
+          console.error('Failed to save watch verification to Firestore:', err);
+        });
       } else {
         targetWatch = addWatch(params.watchData!);
       }
@@ -1075,6 +1321,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         status: 'Under Verification',
       };
       setWatches((prev) => prev.map((w) => (w.watchId === targetWatch.watchId ? targetWatch : w)));
+      void saveProductToFirestore(targetWatch, currentUser.userId).catch((err) => {
+        console.error('Failed to save new watch verification to Firestore:', err);
+      });
     } else {
       throw new Error('Neither watchId nor watchData was provided');
     }
@@ -1193,7 +1442,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       orderId,
       watchId,
       tmqcWatchId: watch.tmqcWatchId,
-      customerId: 'cust-001',
+      customerId: currentUser.userId,
       sellerId: watch.sellerId,
       amount: watch.price,
       paymentStatus: 'Payment Authorized/Received',
@@ -1205,6 +1454,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       packingVerified: false,
     };
     setOrders((prev) => [newOrder, ...prev]);
+    void saveOrderToFirestore(newOrder, currentUser.userId, watch.sellerId).catch(() => {});
 
     // Create Payment (Escrow simulation)
     const newPayment: Payment = {
@@ -1519,6 +1769,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     setDisputes((prev) => [newDispute, ...prev]);
+    void saveDisputeToFirestore(newDispute, order.customerId, order.sellerId).catch(() => {});
 
     // Update order dispute status
     setOrders((prev) =>
@@ -1690,23 +1941,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const resetToDemoData = () => {
-    localStorage.clear();
-    setUsers(INITIAL_USERS);
-    setSellers(INITIAL_SELLERS);
-    setCustomers(INITIAL_CUSTOMERS);
-    setWatches(INITIAL_WATCHES);
-    setVerifications(INITIAL_VERIFICATIONS);
-    setCertificates(INITIAL_CERTIFICATES);
-    setPassports(INITIAL_PASSPORTS);
-    setOrders(INITIAL_ORDERS);
-    setPayments(INITIAL_PAYMENTS);
-    setShipments(INITIAL_SHIPMENTS);
-    setEvidenceItems(INITIAL_EVIDENCE);
-    setChainEvents(INITIAL_CHAIN_EVENTS);
-    setDisputes(INITIAL_DISPUTES);
-    setNotifications(INITIAL_NOTIFICATIONS);
-    setAuditLogs(INITIAL_AUDIT_LOGS);
-    logAction('RESET_PROTOTYPE', 'System', 'ALL', 'Reset prototype data to initial seed.');
+    void (async () => {
+      const [fsProducts, fsSellers, fsPassports, fsCerts] = await Promise.all([
+        fetchPublicProductsSafe(100),
+        fetchCollectionSafe<Seller>('sellers', 100),
+        fetchCollectionSafe<DigitalWatchPassport>('passports', 100),
+        fetchCollectionSafe<VerificationCertificate>('certificates', 100),
+      ]);
+      setWatches(fsProducts);
+      setSellers(fsSellers);
+      setPassports(fsPassports);
+      setCertificates(fsCerts);
+      logAction('RELOAD_FIRESTORE', 'System', 'ALL', 'Reloaded live data from Cloud Firestore.');
+    })();
   };
 
   const createOrder = (data: {
@@ -1744,16 +1991,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const nowIso = new Date().toISOString();
 
     setOrders((prev) =>
-      prev.map((o) =>
-        o.orderId === orderId
-          ? {
-              ...o,
-              isConfirmed: true,
-              confirmedAt: nowIso,
-              confirmedBy: currentUser.name,
-            }
-          : o
-      )
+      prev.map((o) => {
+        if (o.orderId !== orderId) return o;
+        const updated = {
+          ...o,
+          isConfirmed: true,
+          confirmedAt: nowIso,
+          confirmedBy: currentUser.name,
+        };
+        void saveOrderToFirestore(updated, updated.customerId, updated.sellerId).catch(() => {});
+        return updated;
+      })
     );
 
     const chain: ChainOfCustodyEvent = {
@@ -2009,6 +2257,278 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   });
 
+  // ===========================================================================
+  // TRUSTMART FIVE-PORTAL EXTENSIONS (KYC, AI, INVESTIGATION, BADGES, CART)
+  // ===========================================================================
+
+  const uploadSellerDocument = (doc: Omit<SellerDocument, 'docId' | 'uploadedAt' | 'status'>) => {
+    const newDoc: SellerDocument = {
+      ...doc,
+      docId: `doc-${Date.now()}`,
+      uploadedAt: new Date().toISOString(),
+      status: 'Pending',
+    };
+    setSellerDocuments((prev) => [newDoc, ...prev]);
+    void saveSellerDocToFirestore(newDoc, currentUser.userId).catch(() => {});
+    setSellers((prev) =>
+      prev.map((s) =>
+        s.sellerId === doc.sellerId
+          ? {
+              ...s,
+              kycState: s.kycState === 'Additional Information Requested' ? 'Under Review' : s.kycState || 'Submitted',
+              kycClockPaused: false,
+              kycClockPausedReason: undefined,
+            }
+          : s
+      )
+    );
+    logAction('SELLER_DOC_UPLOADED', 'SellerDocument', newDoc.docId, `Uploaded ${doc.type}: ${doc.fileName}`);
+  };
+
+  const reviewSellerKyc = (
+    sellerId: string,
+    newState: 'Under Review' | 'Additional Information Requested' | 'Approved' | 'Rejected',
+    notes?: string
+  ) => {
+    if (currentUser.role !== 'admin' && currentRole !== 'admin') return;
+    setSellers((prev) =>
+      prev.map((s) => {
+        if (s.sellerId !== sellerId) return s;
+        const updated: Seller = {
+          ...s,
+          kycState: newState,
+          verificationStatus:
+            newState === 'Approved' ? 'Verified' : newState === 'Rejected' ? 'Rejected' : 'Pending',
+          kycClockPaused: newState === 'Additional Information Requested',
+        };
+        if (newState === 'Additional Information Requested') {
+          updated.kycClockPausedReason = notes || 'Additional business or identity documentation requested.';
+        } else {
+          delete updated.kycClockPausedReason;
+        }
+        void saveSellerToFirestore(updated).catch((err) => {
+          console.error('Failed to persist seller KYC review to Firestore:', err);
+        });
+        return updated;
+      })
+    );
+    logAction('SELLER_KYC_REVIEW', 'Seller', sellerId, `Seller KYC transitioned to ${newState}. ${notes || ''}`);
+  };
+
+  const addAiResult = (result: Omit<AIVerificationResult, 'resultId' | 'createdAt'>): AIVerificationResult => {
+    const newResult: AIVerificationResult = {
+      ...result,
+      resultId: `ai-res-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    setAiResults((prev) => [newResult, ...prev]);
+    void saveAiResultToFirestore(newResult).catch(() => {});
+    logAction('AI_ANALYSIS_RECORDED', result.entityType, result.entityId, `AI risk: ${result.riskCategory} (${result.modelVersion})`);
+    return newResult;
+  };
+
+  const assignInvestigationCase = (
+    disputeId: string,
+    investigatorId: string,
+    priority: InvestigationCase['priority'] = 'High'
+  ) => {
+    if (currentRole !== 'admin') return;
+    const dispute = disputes.find((d) => d.disputeId === disputeId);
+    const investigator = users.find((u) => u.userId === investigatorId) || users.find((u) => u.role === 'investigator');
+    if (!dispute || !investigator) return;
+
+    const existing = investigationCases.find((c) => c.disputeId === disputeId);
+    if (existing) {
+      setInvestigationCases((prev) =>
+        prev.map((c) =>
+          c.caseId === existing.caseId
+            ? { ...c, assignedInvestigatorId: investigator.userId, assignedInvestigatorName: investigator.name, priority }
+            : c
+        )
+      );
+      logAction('INVESTIGATION_REASSIGNED', 'InvestigationCase', existing.caseId, `Reassigned to ${investigator.name}`);
+      return;
+    }
+
+    const due = new Date(Date.now() + 3 * 86400_000).toISOString().split('T')[0];
+    const newCase: InvestigationCase = {
+      caseId: `INV-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+      disputeId: dispute.disputeId,
+      orderId: dispute.orderId,
+      watchId: dispute.watchId,
+      tmqcWatchId: dispute.tmqcWatchId,
+      sellerId: dispute.sellerId,
+      customerId: dispute.customerId,
+      customerName: dispute.customerName,
+      assignedInvestigatorId: investigator.userId,
+      assignedInvestigatorName: investigator.name,
+      priority,
+      dueDate: due,
+      status: 'Assigned',
+      checklist: [
+        { id: 'chk-1', label: 'Verify SHA-256 hashes of seller original & packing media', checked: false },
+        { id: 'chk-2', label: 'Compare customer unboxing photos against pre-shipment seal', checked: false },
+        { id: 'chk-3', label: 'Cross-check serial number & declared specifications', checked: false },
+        { id: 'chk-4', label: 'Review courier delivery & weight logs', checked: false },
+      ],
+      privateNotes: '',
+      evidenceHashes: [
+        { label: 'Seller Original Evidence', sha256: 'e3b0c44298fc1c149afbf4c8996fb924', verified: true },
+        { label: 'Customer Complaint Upload', sha256: '8c6976e5b5410415bde908bd4dee15df', verified: true },
+      ],
+    };
+    setInvestigationCases((prev) => [newCase, ...prev]);
+    void saveInvestigationCaseToFirestore(newCase).catch(() => {});
+    setDisputes((prev) =>
+      prev.map((d) => (d.disputeId === disputeId ? { ...d, status: 'Evidence Comparison' } : d))
+    );
+    logAction('INVESTIGATOR_ASSIGNED', 'InvestigationCase', newCase.caseId, `Assigned ${disputeId} to ${investigator.name}`);
+  };
+
+  const updateInvestigationCase = (caseId: string, patch: Partial<InvestigationCase>) => {
+    setInvestigationCases((prev) => prev.map((c) => (c.caseId === caseId ? { ...c, ...patch } : c)));
+  };
+
+  const submitInvestigationReport = (
+    caseId: string,
+    findings: string,
+    recommendedOutcome: NonNullable<InvestigationCase['recommendedOutcome']>,
+    rationale: string
+  ) => {
+    setInvestigationCases((prev) =>
+      prev.map((c) => {
+        if (c.caseId !== caseId) return c;
+        const updated: InvestigationCase = {
+          ...c,
+          status: 'Report Submitted',
+          findings,
+          recommendedOutcome,
+          recommendationRationale: rationale,
+          reportSubmittedAt: new Date().toISOString(),
+        };
+        void saveInvestigationCaseToFirestore(updated).catch(() => {});
+        return updated;
+      })
+    );
+    logAction(
+      'INVESTIGATION_REPORT_SUBMITTED',
+      'InvestigationCase',
+      caseId,
+      `Investigator recommended "${recommendedOutcome}" (Awaiting Admin final decision).`
+    );
+  };
+
+  const addCustomerAddress = (addr: Omit<CustomerAddress, 'addressId'>) => {
+    const newAddr: CustomerAddress = { ...addr, addressId: `addr-${Date.now()}` };
+    setCustomerAddresses((prev) =>
+      addr.isDefault ? [newAddr, ...prev.map((a) => ({ ...a, isDefault: false }))] : [...prev, newAddr]
+    );
+    void saveCustomerAddressToFirestore(currentUser.userId, newAddr).catch(() => {});
+  };
+
+  const setDefaultAddress = (addressId: string) => {
+    setCustomerAddresses((prev) => prev.map((a) => ({ ...a, isDefault: a.addressId === addressId })));
+  };
+
+  const toggleWishlist = (watchId: string) => {
+    setWishlistWatchIds((prev) => {
+      const next = prev.includes(watchId) ? prev.filter((id) => id !== watchId) : [...prev, watchId];
+      void updateWishlistInFirestore(currentUser.userId, next).catch(() => {});
+      return next;
+    });
+  };
+
+  const addToCart = (watchId: string) => {
+    setCartWatchIds((prev) => {
+      if (prev.includes(watchId)) return prev;
+      const next = [...prev, watchId];
+      void updateCartInFirestore(currentUser.userId, next).catch(() => {});
+      return next;
+    });
+  };
+
+  const removeFromCart = (watchId: string) => {
+    setCartWatchIds((prev) => {
+      const next = prev.filter((id) => id !== watchId);
+      void updateCartInFirestore(currentUser.userId, next).catch(() => {});
+      return next;
+    });
+  };
+
+  const clearCart = () => {
+    setCartWatchIds([]);
+    void updateCartInFirestore(currentUser.userId, []).catch(() => {});
+  };
+
+  const manageProductBadge = (
+    watchId: string,
+    badgeType: TrustBadgeType,
+    action: 'grant' | 'revoke',
+    reason: string
+  ) => {
+    if (currentRole !== 'admin') return;
+    setWatches((prev) =>
+      prev.map((w) => {
+        if (w.watchId !== watchId) return w;
+        const currentBadges = w.trustBadges || [];
+        if (action === 'grant') {
+          const filtered = currentBadges.filter((b) => b.type !== badgeType);
+          return {
+            ...w,
+            trustBadges: [
+              ...filtered,
+              {
+                badgeId: `bdg-${Date.now()}`,
+                type: badgeType,
+                status: 'Active',
+                meaning: `${badgeType} approved by Admin`,
+                eligibilityCondition: 'Admin verification complete',
+                approvedBy: currentUser.name,
+                approvedAt: new Date().toISOString(),
+                reasonForChange: reason,
+              },
+            ],
+          };
+        }
+        return {
+          ...w,
+          trustBadges: currentBadges.map((b) =>
+            b.type === badgeType ? { ...b, status: 'Revoked', reasonForChange: reason } : b
+          ),
+        };
+      })
+    );
+    logAction(
+      action === 'grant' ? 'BADGE_GRANTED' : 'BADGE_REVOKED',
+      'Watch',
+      watchId,
+      `${badgeType} ${action}ed by Admin. Reason: ${reason}`
+    );
+  };
+
+  const warnOrSuspendSeller = (sellerId: string, action: 'warn' | 'suspend' | 'reinstate', reason: string) => {
+    if (currentUser.role !== 'admin' && currentRole !== 'admin') return;
+    setSellers((prev) =>
+      prev.map((s) => {
+        if (s.sellerId !== sellerId) return s;
+        let updated: Seller;
+        if (action === 'warn') {
+          updated = { ...s, warningCount: (s.warningCount || 0) + 1 };
+        } else if (action === 'suspend') {
+          updated = { ...s, verificationStatus: 'Suspended', suspensionReason: reason };
+        } else {
+          updated = { ...s, verificationStatus: 'Verified' };
+          delete updated.suspensionReason;
+        }
+        void saveSellerToFirestore(updated).catch((err) => {
+          console.error('Failed to persist seller status update to Firestore:', err);
+        });
+        return updated;
+      })
+    );
+    logAction(`SELLER_${action.toUpperCase()}`, 'Seller', sellerId, reason);
+  };
+
   const openInsuranceQuote = (watch: Watch, orderId?: string) => {
     setSelectedInsuranceWatch(watch);
     setInsuranceOrderId(orderId || null);
@@ -2078,7 +2598,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         getPolicyForWatch,
         currentUser,
         currentRole,
-        setCurrentRole,
+        setCurrentRole: (role: UserRole) => {
+          // Admin can switch to any portal; non-admin stays on their own role
+          if (firebaseUserProfile && firebaseUserProfile.role !== 'admin') {
+            // Non-admin users can only use their own role
+            setCurrentRole(firebaseUserProfile.role);
+            return;
+          }
+          if (!firebaseUserProfile && role !== 'customer') {
+            openAuthPage(role === 'seller' || role === 'admin' ? role : 'customer');
+            return;
+          }
+          setCurrentRole(role);
+        },
         users,
         sellers,
         customers,
@@ -2167,6 +2699,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openSellerAICameraVerification,
         submitWatchAICameraVerification,
         isAuthenticated,
+        isAuthLoading,
         authPageActive,
         activeAuthPortal,
         setActiveAuthPortal,
@@ -2179,6 +2712,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         googleDrivePreselectedWatchId,
         setGoogleDrivePreselectedWatchId,
         openGoogleDriveVault,
+        sellerDocuments,
+        uploadSellerDocument,
+        reviewSellerKyc,
+        aiResults,
+        addAiResult,
+        investigationCases,
+        assignInvestigationCase,
+        updateInvestigationCase,
+        submitInvestigationReport,
+        customerAddresses,
+        addCustomerAddress,
+        setDefaultAddress,
+        wishlistWatchIds,
+        toggleWishlist,
+        cartWatchIds,
+        addToCart,
+        removeFromCart,
+        clearCart,
+        manageProductBadge,
+        warnOrSuspendSeller,
       }}
     >
       {children}

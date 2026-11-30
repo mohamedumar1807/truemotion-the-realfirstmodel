@@ -1,0 +1,48 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [aria-hidden] [ref=f6e6]:
+        - generic [ref=f6e7]: Loading
+        - progressbar [aria-hidden] [ref=f6e8]
+      - main [ref=f6e218]:
+        - generic [ref=f6e223]:
+          - heading "2-Step Verification" [level=1] [ref=f6e224]
+          - generic [ref=f6e225]: To help keep your account safe, Google wants to make sure it’s really you trying to sign in
+          - link "mohamedumar0607@gmail.com selected. Switch account" [ref=f6e227] [cursor=pointer]:
+            - generic [ref=f6e232]: mohamedumar0607@gmail.com
+        - generic [ref=f6e243]:
+          - generic [ref=f6e244]:
+            - figure [ref=f6e246]
+            - generic [ref=f6e302]:
+              - heading "Check your Oppo K13 Turbo Pro 5G" [level=2] [ref=f6e304]
+              - generic [ref=f6e308]:
+                - text: Google sent a notification to your Oppo K13 Turbo Pro 5G. Tap
+                - strong [ref=f6e309]: "Yes"
+                - text: on the notification to verify it’s you.
+          - generic [ref=f6e313]:
+            - checkbox "Don’t ask again on this device" [checked] [ref=f6e317] [cursor=pointer]
+            - generic [ref=f6e318]: Don’t ask again on this device
+        - generic [ref=f6e321]:
+          - timer [ref=f6e323]:
+            - generic [ref=f6e324]: Resend it
+          - button "Try another way" [ref=f6e330]
+        - button "Scroll down" [ref=f6e337]
+    - contentinfo [ref=f6e66]:
+      - combobox "Change language English (United States)" [ref=f6e70] [cursor=pointer]:
+        - generic [aria-hidden]:
+          - generic: English (United States)
+      - list [ref=f6e72]:
+        - listitem [ref=f6e73]:
+          - link "Open Google Account Help Center (external, opens in a new window)" [ref=f6e74] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=en-US&p=account_iph
+            - text: Help
+        - listitem [ref=f6e75]:
+          - link "Privacy Policy (external, opens in a new window)" [ref=f6e76] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US&privacy=true
+            - text: Privacy
+        - listitem [ref=f6e77]:
+          - link "Google Terms of Service (external, opens in a new window)" [ref=f6e78] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US
+            - text: Terms
+  - iframe [ref=f6e79]
+  - generic [ref=f6e150]: 2-Step Verification To help keep your account safe, Google wants to make sure it’s really you trying to sign in

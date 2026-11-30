@@ -1,0 +1,205 @@
+- generic [ref=f48e4]:
+  - link "Skip to main content" [ref=f48e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f48e88]:
+    - generic [ref=f48e89]:
+      - navigation "Firebase Console products" [ref=f48e91]:
+        - heading [level=2] [ref=f48e92]:
+          - link "Firebase console (Go to project list)" [ref=f48e93] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f48e96]
+        - generic [ref=f48e100]:
+          - img [aria-hidden] [ref=f48e101]: search
+          - combobox "Search products and features" [ref=f48e102]
+        - link "Project Overview" [ref=f48e104] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f48e105]: gmp_nav20_overview
+        - menu [ref=f48e107]:
+          - menuitem "Settings" [ref=f48e108]:
+            - generic [ref=f48e109] [cursor=pointer]:
+              - img [aria-hidden] [ref=f48e110]: settings
+              - generic [ref=f48e111]: Settings
+              - img [aria-hidden] [ref=f48e112]: chevron_right
+      - separator [ref=f48e113]
+      - generic [ref=f48e114]:
+        - generic [ref=f48e115]: Project shortcuts
+        - group "Project shortcuts" [ref=f48e116]:
+          - link "Authentication" [ref=f48e118] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e119]: gmp_nav20_auth
+            - generic [ref=f48e121]:
+              - button "Hide Authentication" [ref=f48e122]
+              - button "Pin Authentication" [ref=f48e123]
+          - link "Storage" [ref=f48e125] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e126]: gmp_nav20_storage
+            - generic [ref=f48e128]:
+              - button "Hide Storage" [ref=f48e129]
+              - button "Pin Storage" [ref=f48e130]
+          - link "Firestore" [ref=f48e132] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e133]: gmp_firestore
+            - generic [ref=f48e135]:
+              - button "Hide Firestore" [ref=f48e136]
+              - button "Pin Firestore" [ref=f48e137]
+      - separator [ref=f48e138]
+      - generic [ref=f48e139]:
+        - generic [ref=f48e140]: Product categories
+        - menu "Product categories" [ref=f48e141]:
+          - menuitem "Databases & Storage" [ref=f48e142]:
+            - generic [ref=f48e143] [cursor=pointer]:
+              - generic [ref=f48e144]: Databases & Storage
+              - img [aria-hidden] [ref=f48e145]: chevron_right
+          - menuitem "Security" [ref=f48e146]:
+            - generic [ref=f48e147] [cursor=pointer]:
+              - generic [ref=f48e148]: Security
+              - img [aria-hidden] [ref=f48e149]: chevron_right
+          - menuitem "AI services" [ref=f48e150]:
+            - generic [ref=f48e151] [cursor=pointer]:
+              - generic [ref=f48e152]: AI services
+              - img [aria-hidden] [ref=f48e153]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f48e154]:
+            - generic [ref=f48e155] [cursor=pointer]:
+              - generic [ref=f48e156]: Hosting & Serverless
+              - img [aria-hidden] [ref=f48e157]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f48e158]:
+            - generic [ref=f48e159] [cursor=pointer]:
+              - generic [ref=f48e160]: DevOps & Engagement
+              - img [aria-hidden] [ref=f48e161]: chevron_right
+          - menuitem "Analytics" [ref=f48e162]:
+            - generic [ref=f48e163] [cursor=pointer]:
+              - generic [ref=f48e164]: Analytics
+              - img [aria-hidden] [ref=f48e165]: chevron_right
+    - generic [ref=f48e166]:
+      - separator [ref=f48e167]
+      - 'group "Billing plan: Spark" [ref=f48e168]':
+        - generic [ref=f48e169]:
+          - generic "Billing plan name" [ref=f48e170]:
+            - generic [ref=f48e171]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f48e172]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f48e174]:
+          - generic [ref=f48e175]:
+            - generic [ref=f48e176]: Upgrade
+            - generic [ref=f48e177]: New
+          - tooltip [aria-hidden] [ref=f48e182]
+      - separator [ref=f48e185]
+      - button "Toggle navigation sidebar" [expanded] [ref=f48e187] [cursor=pointer]:
+        - img [aria-hidden] [ref=f48e188]: chevron_left
+  - banner:
+    - button "TrueMotionqc (Open select project menu)" [ref=f48e192] [cursor=pointer]:
+      - text: TrueMotionqc
+      - img [aria-hidden] [ref=f48e193]: arrow_drop_down
+  - main [ref=f48e14]:
+    - generic [ref=f48e198]:
+      - generic [ref=f48e209]:
+        - heading "Authentication" [level=1] [ref=f48e211]
+        - generic [ref=f48e212]: Authenticate and manage users from a variety of providers without server-side code
+        - generic [ref=f48e213]:
+          - button [disabled]:
+            - generic:
+              - generic:
+                - progressbar
+          - button [ref=f48e219]:
+            - generic [ref=f48e221]:
+              - img [aria-hidden] [ref=f48e222]: spark
+              - text: Ask Gemini
+        - generic [ref=f48e230]:
+          - img [aria-hidden] [ref=f48e231]: bolt
+          - generic [ref=f48e232]: Save time setting up your app with our AI agent.
+          - button "Try it" [ref=f48e234]
+      - generic [ref=f48e239]:
+        - generic [ref=f48e240]:
+          - heading "Learn more" [level=2] [ref=f48e242]
+          - generic [ref=f48e244]:
+            - link "settingsHow do I get started? View the docs (opens Firebase documentation in new tab)" [ref=f48e246] [cursor=pointer]:
+              - /url: //firebase.google.com/docs/auth?hl=en&authuser=0
+              - generic [ref=f48e247]:
+                - img [aria-hidden] [ref=f48e248]:
+                  - img [aria-hidden] [ref=f48e249]: settings
+                - generic [ref=f48e250]:
+                  - generic [ref=f48e251]: How do I get started?
+                  - generic [ref=f48e252]: View the docs
+            - link "infoHow does Authentication work? View the docs (opens Firebase documentation in new tab)" [ref=f48e254] [cursor=pointer]:
+              - /url: //firebase.google.com/docs/auth?hl=en&authuser=0#how_does_it_work
+              - generic [ref=f48e255]:
+                - img [aria-hidden] [ref=f48e256]:
+                  - img [aria-hidden] [ref=f48e257]: info
+                - generic [ref=f48e258]:
+                  - generic [ref=f48e259]: How does Authentication work?
+                  - generic [ref=f48e261]: View the docs
+            - link "sentiment_satisfied_altWhat can Authentication do for me? Learn more (opens Firebase documentation in new tab)" [ref=f48e263] [cursor=pointer]:
+              - /url: //firebase.google.com/products/auth?hl=en&authuser=0
+              - generic [ref=f48e264]:
+                - img [aria-hidden] [ref=f48e265]:
+                  - img [aria-hidden] [ref=f48e266]: sentiment_satisfied_alt
+                - generic [ref=f48e267]:
+                  - generic [ref=f48e268]: What can Authentication do for me?
+                  - generic [ref=f48e269]: Learn more
+          - iframe [ref=f48e272]:
+            - generic [ref=f52e1]:
+              - generic "YouTube Video Player" [ref=f52e3]
+              - generic [ref=f52e5]:
+                - generic:
+                  - generic:
+                    - generic [ref=f52e6] [cursor=pointer]
+                    - button "Play video" [ref=f52e10] [cursor=pointer]
+                    - button "Hide player controls" [ref=f52e14] [cursor=pointer]
+                    - generic [ref=f52e16]:
+                      - generic [ref=f52e23]:
+                        - generic [ref=f52e24]:
+                          - link "Introducing Firebase Authentication" [ref=f52e25] [cursor=pointer]:
+                            - /url: https://www.youtube.com/watch?v=8sGY55yxicA
+                          - link "Firebase" [ref=f52e26] [cursor=pointer]:
+                            - /url: /channel/UCP4bf6IHJJQehibu6ai__cg
+                        - generic [ref=f52e28]:
+                          - button [ref=f52e29] [cursor=pointer]:
+                            - img "thumbnail-image" [ref=f52e30]
+                          - generic [ref=f52e32]:
+                            - generic: Firebase
+                            - generic: 418K subscribers
+                      - generic [ref=f52e33]:
+                        - button "Share" [ref=f52e36] [cursor=pointer]
+                        - link "Watch on YouTube" [ref=f52e47] [cursor=pointer]:
+                          - /url: https://www.youtube.com/watch?v=8sGY55yxicA
+                          - generic [ref=f52e48]: Watch on
+        - generic [ref=f48e273]:
+          - separator [ref=f48e275]
+          - generic [ref=f48e276]:
+            - heading "More products for developers" [level=2] [ref=f48e277]
+            - generic [ref=f48e278]:
+              - link "Cloud Firestore Realtime updates, powerful queries, and automatic scaling" [ref=f48e279] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=f48e283]:
+                  - generic [ref=f48e284]: Cloud Firestore
+                  - generic [ref=f48e285]: Realtime updates, powerful queries, and automatic scaling
+              - link "Storage Store & retrieve user generated content" [ref=f48e286] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=f48e290]:
+                  - generic [ref=f48e291]: Storage
+                  - generic [ref=f48e292]: Store & retrieve user generated content
+              - link "Hosting Deploy web apps in seconds" [ref=f48e293] [cursor=pointer]:
+                - /url: "#"
+                - generic [ref=f48e297]:
+                  - generic [ref=f48e298]: Hosting
+                  - generic [ref=f48e299]: Deploy web apps in seconds
+            - link "See more related products (opens Firebase documentation in new tab)" [ref=f48e301] [cursor=pointer]:
+              - /url: https://firebase.google.com/docs/build?hl=en&authuser=0
+              - text: See more related products open_in_new
+  - generic "Gemini in Firebase" [ref=f48e33]:
+    - generic [ref=f48e34]:
+      - generic [ref=f48e35]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f48e43] [cursor=pointer]'
+        - button "Open alerts" [ref=f48e47] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e48]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f48e56] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e58]: spark
+        - button "Help" [ref=f48e61] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e62]: contact_support
+        - separator [ref=f48e65]
+        - button "Activate Cloud Shell" [ref=f48e66] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f48e72]
+        - button "Toggle Learn Panel" [ref=f48e75] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e76]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f48e80] [cursor=pointer]':
+        - img [aria-hidden] [ref=f48e81]: dark_mode

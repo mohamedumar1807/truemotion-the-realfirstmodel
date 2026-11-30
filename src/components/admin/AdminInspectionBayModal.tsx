@@ -496,33 +496,44 @@ export const AdminInspectionBayModal: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      /* Video Player / Turntable Simulation */
+                      /* Video Player (Supabase URL) or Fallback */
                       <div className="rounded-xl overflow-hidden border border-[#C5A059]/20 bg-[#02050A] p-4 text-center space-y-3">
-                        <div className="aspect-video w-full rounded-lg bg-[#050B12] border border-white/10 flex flex-col items-center justify-center p-6 relative">
-                          <div className="w-14 h-14 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#E6CA65] shadow-lg mb-2">
-                            <Video className="w-7 h-7" />
+                        {watch.videoEvidence ? (
+                          <div className="space-y-2">
+                            <video
+                              src={watch.videoEvidence}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="aspect-video w-full rounded-lg bg-black border border-white/10 object-contain"
+                            />
+                            <div className="flex items-center justify-between text-[10px] text-[#A69B82] px-1">
+                              <span className="text-[#34D399] font-mono-code font-bold">
+                                SUPABASE VIDEO STREAM {watch.videoDuration ? `· ${watch.videoDuration}s` : ''}
+                              </span>
+                              <a
+                                href={watch.videoEvidence}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#D4AF37] hover:underline font-mono-code"
+                              >
+                                Open Video URL ↗
+                              </a>
+                            </div>
                           </div>
-                          <span className="text-white font-semibold text-xs">
-                            Seller 360° Inspection Video Stream
-                          </span>
-                          <span className="text-[11px] text-[#A69B82] mt-0.5">
-                            Duration: 0:42 • 4K Resolution • Light reflection & balance wheel motion verified
-                          </span>
-
-                          <div className="mt-4 flex items-center gap-2">
-                            <span className="text-[9px] px-2 py-0.5 rounded bg-[#10B981]/20 text-[#34D399] border border-[#10B981]/30 font-mono-code font-bold">
-                              VIDEO RECORDED & SEALED
+                        ) : (
+                          <div className="aspect-video w-full rounded-lg bg-[#050B12] border border-white/10 flex flex-col items-center justify-center p-6 relative">
+                            <div className="w-14 h-14 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#E6CA65] shadow-lg mb-2">
+                              <Video className="w-7 h-7" />
+                            </div>
+                            <span className="text-white font-semibold text-xs">
+                              No Video Evidence Uploaded
                             </span>
-                            <span className="text-[9px] font-mono-code text-[#888888]">
-                              Hash: sha256:7f92a01...88c
+                            <span className="text-[11px] text-[#A69B82] mt-0.5">
+                              Seller has not attached a continuous 360° video for this submission.
                             </span>
                           </div>
-                        </div>
-
-                        <div className="text-left p-3 rounded-lg bg-[#040810] border border-white/5 text-[11px] text-[#A69B82]">
-                          <span className="text-white font-medium block">Video Verification Notes:</span>
-                          The seller has recorded continuous footage under natural studio light. Sweep movement verified without stutter. Bezel clicks audibly registered.
-                        </div>
+                        )}
                       </div>
                     )}
 

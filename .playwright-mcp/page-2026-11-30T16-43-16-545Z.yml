@@ -1,0 +1,238 @@
+- generic [ref=f35e1]:
+  - generic [ref=f35e360]:
+    - link "Skip to content" [ref=f35e362] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f35e365]:
+      - generic [ref=f35e366]:
+        - generic [ref=f35e367]:
+          - link "Supabase Back to organization home" [ref=f35e368] [cursor=pointer]:
+            - /url: /dashboard/org/qljktyqngxutkeviudgr
+            - img "Supabase" [ref=f35e369]
+            - generic [ref=f35e370]: Back to organization home
+          - generic [ref=f35e371]:
+            - generic [ref=f35e375]:
+              - link "mohamedumar1807's Org" [ref=f35e376] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr
+              - link "Upgrade from the Free plan" [ref=f35e388] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                - generic [ref=f35e389]: Free
+              - button "Show organizations" [ref=f35e390] [cursor=pointer]
+            - generic [ref=f35e395]:
+              - generic [ref=f35e399]:
+                - link "mohamedumar1807's Project" [ref=f35e400] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv
+                - button "Show organization projects" [ref=f35e405] [cursor=pointer]
+              - generic [ref=f35e923]:
+                - link "main Production" [ref=f35e924] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv
+                  - generic "main" [ref=f35e925]
+                  - generic [ref=f35e926]: Production
+                - button "Show project branches" [ref=f35e927] [cursor=pointer]
+          - button "Connect" [ref=f35e415] [cursor=pointer]
+        - generic [ref=f35e420]:
+          - button "Feedback" [ref=f35e421] [cursor=pointer]
+          - generic [ref=f35e423]:
+            - button [ref=f35e424] [cursor=pointer]:
+              - paragraph [ref=f35e429]: Search...
+              - generic [ref=f35e431]: Ctrl K
+            - button "Help" [ref=f35e432] [cursor=pointer]
+            - button "Advisor Center" [ref=f35e439] [cursor=pointer]
+            - button "SQL Editor" [ref=f35e444] [cursor=pointer]
+            - button "AI Assistant" [ref=f35e449] [cursor=pointer]
+          - button [ref=f35e457] [cursor=pointer]:
+            - img "mohamedumar1807" [ref=f35e459]
+    - generic [ref=f35e460]:
+      - generic [ref=f35e464]:
+        - navigation [ref=f35e466]:
+          - list [ref=f35e468]:
+            - listitem [ref=f35e469]:
+              - link "Project Overview" [ref=f35e470] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv
+            - listitem [ref=f35e473]:
+              - link "Table Editor" [ref=f35e474] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+            - listitem [ref=f35e477]:
+              - link "SQL Editor" [ref=f35e478] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+          - list [ref=f35e482]:
+            - listitem [ref=f35e483]:
+              - link "Database" [ref=f35e484] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+            - listitem [ref=f35e489]:
+              - link "Authentication" [ref=f35e490] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+            - listitem [ref=f35e493]:
+              - link "Storage" [active] [ref=f35e494] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+            - listitem [ref=f35e497]:
+              - link "Edge Functions" [ref=f35e498] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+            - listitem [ref=f35e504]:
+              - link "Compute New" [ref=f35e505] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                - generic [ref=f35e508]: Compute
+                - generic [ref=f35e509]: New
+            - listitem [ref=f35e510]:
+              - link "Realtime" [ref=f35e511] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+          - list [ref=f35e515]:
+            - listitem [ref=f35e516]:
+              - link "Advisors" [ref=f35e517] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+            - listitem [ref=f35e521]:
+              - link "Observability" [ref=f35e522] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+            - listitem [ref=f35e531]:
+              - link "Logs" [ref=f35e532] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+            - listitem [ref=f35e534]:
+              - link "Integrations" [ref=f35e535] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+          - list [ref=f35e540]:
+            - listitem [ref=f35e541]:
+              - link "Project Settings" [ref=f35e542] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+        - button "Sidebar control" [ref=f35e548] [cursor=pointer]
+      - main [ref=f35e555]:
+        - generic [ref=f35e2909]:
+          - generic [ref=f35e2913]:
+            - heading "Storage" [level=4] [ref=f35e2915]
+            - menu "Sidebar" [ref=f35e2917]:
+              - list [ref=f35e2918]:
+                - generic [ref=f35e2919]:
+                  - generic [ref=f35e2920]:
+                    - generic [ref=f35e2921]: Manage
+                    - link [ref=f35e2924] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                      - menuitem [ref=f35e2925]:
+                        - paragraph [ref=f35e2928]: Files
+                    - link [ref=f35e2930] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/analytics
+                      - menuitem [ref=f35e2931]:
+                        - paragraph [ref=f35e2934]: Analytics
+                    - link [ref=f35e2936] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/vectors
+                      - menuitem [ref=f35e2937]:
+                        - paragraph [ref=f35e2940]: Vectors
+                  - generic [ref=f35e2942]:
+                    - generic [ref=f35e2943]: Configuration
+                    - link [ref=f35e2945] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/s3
+                      - menuitem [ref=f35e2946]:
+                        - paragraph [ref=f35e2948]: S3
+                    - link [ref=f35e2949] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/signing-keys
+                      - menuitem [ref=f35e2950]:
+                        - paragraph [ref=f35e2952]: URL signing keys
+          - separator [disabled] [ref=f35e2953]
+          - main [ref=f35e2964]:
+            - generic [ref=f35e2965]:
+              - generic [ref=f35e2967]:
+                - generic [ref=f35e2968]:
+                  - heading "Files" [level=1] [ref=f35e2969]
+                  - generic [ref=f35e2970]: General file storage for most types of digital content
+                - link "Docs" [ref=f35e2972] [cursor=pointer]:
+                  - /url: https://supabase.com/docs/guides/storage/buckets/fundamentals
+              - navigation [ref=f35e2979]:
+                - menu [ref=f35e2980]:
+                  - listitem [ref=f35e2981]:
+                    - link "Buckets" [ref=f35e2982] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                  - listitem [ref=f35e2983]:
+                    - link "Settings" [ref=f35e2984] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files/settings
+                  - listitem [ref=f35e2985]:
+                    - link "Policies" [ref=f35e2986] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files/policies
+            - generic [ref=f35e2989]:
+              - generic [ref=f35e2990]:
+                - generic [ref=f35e2991]:
+                  - group [ref=f35e2992]:
+                    - textbox "Search for a bucket" [ref=f35e2993]
+                    - group [ref=f35e2994]
+                  - button "Sorted by created at" [ref=f35e2998] [cursor=pointer]
+                  - button "Refresh" [ref=f35e3003] [cursor=pointer]
+                - button "New bucket" [ref=f35e3011] [cursor=pointer]
+              - table [ref=f35e3018]:
+                - rowgroup [ref=f35e3019]:
+                  - row [ref=f35e3020]:
+                    - columnheader "Icon" [ref=f35e3021]
+                    - columnheader "Name" [ref=f35e3023]
+                    - columnheader "Policies" [ref=f35e3024]
+                    - columnheader "File size limit" [ref=f35e3025]
+                    - columnheader "Allowed MIME types" [ref=f35e3026]
+                    - columnheader "Actions" [ref=f35e3027]
+                - rowgroup [ref=f35e3029]:
+                  - row [ref=f35e3030] [cursor=pointer]:
+                    - cell [ref=f35e3031]:
+                      - img "bucket icon" [ref=f35e3032]
+                    - cell "platform-assets Public" [ref=f35e3034]:
+                      - generic [ref=f35e3035]:
+                        - paragraph [ref=f35e3036]: platform-assets
+                        - generic [ref=f35e3037]: Public
+                    - cell [ref=f35e3038]:
+                      - paragraph [ref=f35e3039]: "0"
+                    - cell [ref=f35e3040]:
+                      - paragraph [ref=f35e3041]: 10 MB
+                    - cell [ref=f35e3042]:
+                      - paragraph [ref=f35e3043]: image/jpeg, image/png, image/webp, image/svg+xml
+                    - cell [ref=f35e3044]:
+                      - button "Go to bucket details" [ref=f35e3048]
+                  - row [ref=f35e3049] [cursor=pointer]:
+                    - cell [ref=f35e3050]:
+                      - img "bucket icon" [ref=f35e3051]
+                    - cell [ref=f35e3053]:
+                      - paragraph [ref=f35e3055]: investigation-attachments
+                    - cell [ref=f35e3056]:
+                      - paragraph [ref=f35e3057]: "0"
+                    - cell [ref=f35e3058]:
+                      - paragraph [ref=f35e3059]: 25 MB
+                    - cell [ref=f35e3060]:
+                      - paragraph [ref=f35e3061]: image/jpeg, image/png, image/webp, video/mp4, application/pdf
+                    - cell [ref=f35e3062]:
+                      - button "Go to bucket details" [ref=f35e3066]
+                  - row [ref=f35e3067] [cursor=pointer]:
+                    - cell [ref=f35e3068]:
+                      - img "bucket icon" [ref=f35e3069]
+                    - cell [ref=f35e3071]:
+                      - paragraph [ref=f35e3073]: complaint-evidence
+                    - cell [ref=f35e3074]:
+                      - paragraph [ref=f35e3075]: "0"
+                    - cell [ref=f35e3076]:
+                      - paragraph [ref=f35e3077]: 25 MB
+                    - cell [ref=f35e3078]:
+                      - paragraph [ref=f35e3079]: image/jpeg, image/png, image/webp, video/mp4, video/webm, application/pdf
+                    - cell [ref=f35e3080]:
+                      - button "Go to bucket details" [ref=f35e3084]
+                  - row [ref=f35e3085] [cursor=pointer]:
+                    - cell [ref=f35e3086]:
+                      - img "bucket icon" [ref=f35e3087]
+                    - cell "product-media Public" [ref=f35e3089]:
+                      - generic [ref=f35e3090]:
+                        - paragraph [ref=f35e3091]: product-media
+                        - generic [ref=f35e3092]: Public
+                    - cell [ref=f35e3093]:
+                      - paragraph [ref=f35e3094]: "0"
+                    - cell [ref=f35e3095]:
+                      - paragraph [ref=f35e3096]: 25 MB
+                    - cell [ref=f35e3097]:
+                      - paragraph [ref=f35e3098]: image/jpeg, image/png, image/webp, video/mp4, video/webm
+                    - cell [ref=f35e3099]:
+                      - button "Go to bucket details" [ref=f35e3103]
+                  - row [ref=f35e3104] [cursor=pointer]:
+                    - cell [ref=f35e3105]:
+                      - img "bucket icon" [ref=f35e3106]
+                    - cell [ref=f35e3108]:
+                      - paragraph [ref=f35e3110]: seller-documents
+                    - cell [ref=f35e3111]:
+                      - paragraph [ref=f35e3112]: "0"
+                    - cell [ref=f35e3113]:
+                      - paragraph [ref=f35e3114]: 25 MB
+                    - cell [ref=f35e3115]:
+                      - paragraph [ref=f35e3116]: image/jpeg, image/png, image/webp, application/pdf
+                    - cell [ref=f35e3117]:
+                      - button "Go to bucket details" [ref=f35e3121]
+  - region "Notifications alt+T"
+  - generic [ref=f35e2795]:
+    - alert
+    - alert

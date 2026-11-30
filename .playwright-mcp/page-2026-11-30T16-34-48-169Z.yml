@@ -1,0 +1,247 @@
+- generic [ref=f35e1]:
+  - generic [ref=f35e359]:
+    - generic [ref=f35e360]:
+      - link "Skip to content" [ref=f35e362] [cursor=pointer]:
+        - /url: "#main"
+      - banner [ref=f35e365]:
+        - generic [ref=f35e366]:
+          - generic [ref=f35e367]:
+            - link "Supabase Back to organization home" [ref=f35e368] [cursor=pointer]:
+              - /url: /dashboard/org/qljktyqngxutkeviudgr
+              - img "Supabase" [ref=f35e369]
+              - generic [ref=f35e370]: Back to organization home
+            - generic [ref=f35e371]:
+              - generic [ref=f35e375]:
+                - link "mohamedumar1807's Org" [ref=f35e376] [cursor=pointer]:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr
+                - link "Upgrade from the Free plan" [ref=f35e388] [cursor=pointer]:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                  - generic [ref=f35e389]: Free
+                - button "Show organizations" [ref=f35e390] [cursor=pointer]
+              - generic [ref=f35e395]:
+                - generic [ref=f35e399]:
+                  - link "mohamedumar1807's Project" [ref=f35e400] [cursor=pointer]:
+                    - /url: /dashboard/project/iafudpohsfiwszqivftv
+                  - button "Show organization projects" [ref=f35e405] [cursor=pointer]
+                - generic [ref=f35e923]:
+                  - link "main Production" [ref=f35e924] [cursor=pointer]:
+                    - /url: /dashboard/project/iafudpohsfiwszqivftv
+                    - generic "main" [ref=f35e925]
+                    - generic [ref=f35e926]: Production
+                  - button "Show project branches" [ref=f35e927] [cursor=pointer]
+            - button "Connect" [ref=f35e415] [cursor=pointer]
+          - generic [ref=f35e420]:
+            - button "Feedback" [ref=f35e421] [cursor=pointer]
+            - generic [ref=f35e423]:
+              - button [ref=f35e424] [cursor=pointer]:
+                - paragraph [ref=f35e429]: Search...
+                - generic [ref=f35e431]: Ctrl K
+              - button "Help" [ref=f35e432] [cursor=pointer]
+              - button "Advisor Center" [ref=f35e439] [cursor=pointer]
+              - button "SQL Editor" [ref=f35e444] [cursor=pointer]
+              - button "AI Assistant" [ref=f35e449] [cursor=pointer]
+            - button [ref=f35e457] [cursor=pointer]:
+              - img "mohamedumar1807" [ref=f35e459]
+      - generic [ref=f35e460]:
+        - generic [ref=f35e464]:
+          - navigation [ref=f35e466]:
+            - list [ref=f35e468]:
+              - listitem [ref=f35e469]:
+                - link "Project Overview" [ref=f35e470] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv
+              - listitem [ref=f35e473]:
+                - link "Table Editor" [ref=f35e474] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+              - listitem [ref=f35e477]:
+                - link "SQL Editor" [ref=f35e478] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+            - list [ref=f35e482]:
+              - listitem [ref=f35e483]:
+                - link "Database" [ref=f35e484] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+              - listitem [ref=f35e489]:
+                - link "Authentication" [ref=f35e490] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+              - listitem [ref=f35e493]:
+                - link "Storage" [ref=f35e494] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+              - listitem [ref=f35e497]:
+                - link "Edge Functions" [ref=f35e498] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+              - listitem [ref=f35e504]:
+                - link "Compute New" [ref=f35e505] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                  - generic [ref=f35e508]: Compute
+                  - generic [ref=f35e509]: New
+              - listitem [ref=f35e510]:
+                - link "Realtime" [ref=f35e511] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+            - list [ref=f35e515]:
+              - listitem [ref=f35e516]:
+                - link "Advisors" [ref=f35e517] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+              - listitem [ref=f35e521]:
+                - link "Observability" [ref=f35e522] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+              - listitem [ref=f35e531]:
+                - link "Logs" [ref=f35e532] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+              - listitem [ref=f35e534]:
+                - link "Integrations" [ref=f35e535] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+            - list [ref=f35e540]:
+              - listitem [ref=f35e541]:
+                - link "Project Settings" [active] [ref=f35e542] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+          - button "Sidebar control" [ref=f35e548] [cursor=pointer]
+        - main [ref=f35e555]:
+          - generic [ref=f35e1129]:
+            - generic [ref=f35e1133]:
+              - heading "Settings" [level=4] [ref=f35e1135]
+              - menu "Sidebar" [ref=f35e1138]:
+                - list [ref=f35e1139]:
+                  - generic [ref=f35e1142]:
+                    - generic [ref=f35e1143]: Configuration
+                    - generic [ref=f35e1147]:
+                      - link [ref=f35e1148] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+                        - menuitem "General" [ref=f35e1149]
+                      - link [ref=f35e1154] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/infrastructure
+                        - menuitem "Infrastructure" [ref=f35e1155]
+                      - link [ref=f35e1160] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/integrations
+                        - menuitem "Integrations" [ref=f35e1161]
+                      - link [ref=f35e1166] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/api-keys
+                        - menuitem "API Keys" [ref=f35e1167]
+                      - link [ref=f35e1172] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/jwt
+                        - menuitem "JWT Keys" [ref=f35e1173]
+                      - link [ref=f35e1178] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/log-drains
+                        - menuitem "Log Drains" [ref=f35e1179]
+                      - link [ref=f35e1184] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/addons
+                        - menuitem "Add-ons" [ref=f35e1185]
+                  - generic [ref=f35e1193]:
+                    - generic [ref=f35e1194]: Integrations
+                    - generic [ref=f35e1198]:
+                      - link [ref=f35e1199] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations/data_api/overview
+                        - menuitem "Data API" [ref=f35e1200]:
+                          - generic "Data API" [ref=f35e1203]
+                      - link [ref=f35e1209] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations/vault/overview
+                        - menuitem "Vault Beta" [ref=f35e1210]:
+                          - generic "Vault" [ref=f35e1213]: Beta
+                  - generic [ref=f35e1223]:
+                    - generic [ref=f35e1224]: Billing
+                    - generic [ref=f35e1228]:
+                      - link [ref=f35e1229] [cursor=pointer]:
+                        - /url: /dashboard/org/qljktyqngxutkeviudgr/billing
+                        - menuitem "Subscription" [ref=f35e1230]:
+                          - generic "Subscription" [ref=f35e1233]
+                      - link [ref=f35e1239] [cursor=pointer]:
+                        - /url: /dashboard/org/qljktyqngxutkeviudgr/usage?projectRef=iafudpohsfiwszqivftv
+                        - menuitem "Usage" [ref=f35e1240]:
+                          - generic "Usage" [ref=f35e1243]
+            - separator [disabled] [ref=f35e1249]
+            - main [ref=f35e1260]:
+              - generic [ref=f35e1264]:
+                - heading "Project Settings" [level=1] [ref=f35e1265]
+                - generic [ref=f35e1266]: General configuration, domains, ownership, and lifecycle
+              - generic [ref=f35e1267]:
+                - generic [ref=f35e1268]:
+                  - heading "General settings" [level=2] [ref=f35e1272]
+                  - generic [ref=f35e1275]:
+                    - generic [ref=f35e1278]:
+                      - textbox "Project name" [ref=f35e1280]: mohamedumar1807's Project
+                      - generic [ref=f35e1281]:
+                        - generic [ref=f35e1282]: Project name
+                        - generic [ref=f35e1284]: Displayed throughout the dashboard.
+                    - generic [ref=f35e1287]:
+                      - group [ref=f35e1289]:
+                        - textbox "Project ID" [ref=f35e1290]: iafudpohsfiwszqivftv
+                        - group [ref=f35e1291]:
+                          - button "Copy" [ref=f35e1292] [cursor=pointer]
+                      - generic [ref=f35e1298]:
+                        - generic [ref=f35e1299]: Project ID
+                        - generic [ref=f35e1301]: Reference used in APIs and URLs.
+                    - generic [ref=f35e1304]:
+                      - group [ref=f35e1306]:
+                        - textbox "Project region" [ref=f35e1307]: ap-southeast-2
+                        - group [ref=f35e1308]:
+                          - button "Copy" [ref=f35e1309] [cursor=pointer]
+                      - generic [ref=f35e1315]:
+                        - generic [ref=f35e1316]: Project region
+                        - generic [ref=f35e1318]: Oceania (Sydney)
+                    - generic [ref=f35e1319]:
+                      - button "Save changes" [disabled]
+                - heading "Project access" [level=2] [ref=f35e1324]
+                - generic [ref=f35e1332]:
+                  - generic [ref=f35e1335]:
+                    - heading "Project availability" [level=2] [ref=f35e1336]
+                    - generic [ref=f35e1337]: Restart or pause your project when performing maintenance.
+                  - generic [ref=f35e1339]:
+                    - generic [ref=f35e1341]:
+                      - generic [ref=f35e1342]:
+                        - paragraph [ref=f35e1343]: Restart project
+                        - paragraph [ref=f35e1345]: Your project will not be available for a few minutes.
+                      - group [ref=f35e1346]:
+                        - button "Restart project" [ref=f35e1347] [cursor=pointer]
+                        - button "Choose restart type" [ref=f35e1349] [cursor=pointer]
+                    - generic [ref=f35e1354]:
+                      - generic [ref=f35e1355]:
+                        - paragraph [ref=f35e1356]: Pause project
+                        - paragraph [ref=f35e1358]: Your project will not be accessible while it is paused.
+                      - button "Pause project" [ref=f35e1359] [cursor=pointer]
+                - generic [ref=f35e1367]:
+                  - heading "Service versions" [level=2] [ref=f35e1368]
+                  - generic [ref=f35e1369]: Service versions and upgrade eligibility for your provisioned instance.
+                - generic [ref=f35e1377]:
+                  - generic [ref=f35e1380]:
+                    - heading "Custom domains" [level=2] [ref=f35e1381]
+                    - generic [ref=f35e1382]: Present a branded experience to your users.
+                  - alert "Note" [ref=f35e1384]:
+                    - generic [ref=f35e1389]:
+                      - generic [ref=f35e1390]:
+                        - paragraph [ref=f35e1391]: Custom domains are a Pro Plan add-on
+                        - paragraph [ref=f35e1393]: Paid Plans come with free vanity subdomains or Custom Domains for an additional $10/month per domain.
+                      - link "Upgrade to Pro" [ref=f35e1396] [cursor=pointer]:
+                        - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=customDomain
+                - generic [ref=f35e1398]:
+                  - heading "Transfer project" [level=2] [ref=f35e1402]
+                  - generic [ref=f35e1406]:
+                    - generic [ref=f35e1413]:
+                      - paragraph [ref=f35e1414]: Transfer project to another organization
+                      - paragraph [ref=f35e1415]: To transfer projects, the owner must be a member of both the source and target organizations.
+                    - button "Transfer project" [ref=f35e1417] [cursor=pointer]
+                - generic [ref=f35e1419]:
+                  - generic [ref=f35e1422]:
+                    - heading "Delete project" [level=2] [ref=f35e1423]
+                    - generic [ref=f35e1424]: Permanently remove your project and its database.
+                  - alert "Danger" [ref=f35e1426]:
+                    - generic [ref=f35e1431]:
+                      - generic [ref=f35e1432]:
+                        - paragraph [ref=f35e1433]: Deleting this project will also remove your database
+                        - paragraph [ref=f35e1435]: Make sure you have made a backup if you want to keep your data.
+                      - button "Delete project" [ref=f35e1438] [cursor=pointer]
+    - generic [ref=f35e1102]:
+      - button "Close banner" [ref=f35e1104] [cursor=pointer]
+      - generic [ref=f35e1109]:
+        - generic [ref=f35e1110]:
+          - generic [ref=f35e1111]: Preview
+          - generic [ref=f35e1112]:
+            - generic [ref=f35e1113]:
+              - paragraph [ref=f35e1114]: User growth
+              - paragraph [ref=f35e1115]: Track how your user base is trending.
+            - paragraph [ref=f35e1118]:
+              - generic [ref=f35e1119]: select
+              - generic [ref=f35e1120]: date_trunc('week', last_sign_in_at) as week,
+              - generic [ref=f35e1121]: count(distinct id) as active_users
+        - generic [ref=f35e1122]:
+          - paragraph [ref=f35e1123]: Explorer & Notebooks
+          - paragraph [ref=f35e1124]: New unified workspace for querying data and chatting with Assistant.
+        - button "Enable Explorer" [ref=f35e1126] [cursor=pointer]
+  - region "Notifications alt+T"

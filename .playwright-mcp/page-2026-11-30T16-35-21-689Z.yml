@@ -1,0 +1,242 @@
+- generic [ref=f35e1]:
+  - generic [ref=f35e359]:
+    - generic [ref=f35e360]:
+      - link "Skip to content" [ref=f35e362] [cursor=pointer]:
+        - /url: "#main"
+      - banner [ref=f35e365]:
+        - generic [ref=f35e366]:
+          - generic [ref=f35e367]:
+            - link "Supabase Back to organization home" [ref=f35e368] [cursor=pointer]:
+              - /url: /dashboard/org/qljktyqngxutkeviudgr
+              - img "Supabase" [ref=f35e369]
+              - generic [ref=f35e370]: Back to organization home
+            - generic [ref=f35e371]:
+              - generic [ref=f35e375]:
+                - link "mohamedumar1807's Org" [ref=f35e376] [cursor=pointer]:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr
+                - link "Upgrade from the Free plan" [ref=f35e388] [cursor=pointer]:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                  - generic [ref=f35e389]: Free
+                - button "Show organizations" [ref=f35e390] [cursor=pointer]
+              - generic [ref=f35e395]:
+                - generic [ref=f35e399]:
+                  - link "mohamedumar1807's Project" [ref=f35e400] [cursor=pointer]:
+                    - /url: /dashboard/project/iafudpohsfiwszqivftv
+                  - button "Show organization projects" [ref=f35e405] [cursor=pointer]
+                - generic [ref=f35e923]:
+                  - link "main Production" [ref=f35e924] [cursor=pointer]:
+                    - /url: /dashboard/project/iafudpohsfiwszqivftv
+                    - generic "main" [ref=f35e925]
+                    - generic [ref=f35e926]: Production
+                  - button "Show project branches" [ref=f35e927] [cursor=pointer]
+            - button "Connect" [ref=f35e415] [cursor=pointer]
+          - generic [ref=f35e420]:
+            - button "Feedback" [ref=f35e421] [cursor=pointer]
+            - generic [ref=f35e423]:
+              - button [ref=f35e424] [cursor=pointer]:
+                - paragraph [ref=f35e429]: Search...
+                - generic [ref=f35e431]: Ctrl K
+              - button "Help" [ref=f35e432] [cursor=pointer]
+              - button "Advisor Center" [ref=f35e439] [cursor=pointer]
+              - button "SQL Editor" [ref=f35e444] [cursor=pointer]
+              - button "AI Assistant" [ref=f35e449] [cursor=pointer]
+            - button [ref=f35e457] [cursor=pointer]:
+              - img "mohamedumar1807" [ref=f35e459]
+      - generic [ref=f35e460]:
+        - generic [ref=f35e464]:
+          - navigation [ref=f35e466]:
+            - list [ref=f35e468]:
+              - listitem [ref=f35e469]:
+                - link "Project Overview" [ref=f35e470] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv
+              - listitem [ref=f35e473]:
+                - link "Table Editor" [ref=f35e474] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+              - listitem [ref=f35e477]:
+                - link "SQL Editor" [ref=f35e478] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+            - list [ref=f35e482]:
+              - listitem [ref=f35e483]:
+                - link "Database" [ref=f35e484] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+              - listitem [ref=f35e489]:
+                - link "Authentication" [ref=f35e490] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+              - listitem [ref=f35e493]:
+                - link "Storage" [ref=f35e494] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+              - listitem [ref=f35e497]:
+                - link "Edge Functions" [ref=f35e498] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+              - listitem [ref=f35e504]:
+                - link "Compute New" [ref=f35e505] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                  - generic [ref=f35e508]: Compute
+                  - generic [ref=f35e509]: New
+              - listitem [ref=f35e510]:
+                - link "Realtime" [ref=f35e511] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+            - list [ref=f35e515]:
+              - listitem [ref=f35e516]:
+                - link "Advisors" [ref=f35e517] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+              - listitem [ref=f35e521]:
+                - link "Observability" [ref=f35e522] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+              - listitem [ref=f35e531]:
+                - link "Logs" [ref=f35e532] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+              - listitem [ref=f35e534]:
+                - link "Integrations" [ref=f35e535] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+            - list [ref=f35e540]:
+              - listitem [ref=f35e541]:
+                - link "Project Settings" [ref=f35e542] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+          - button "Sidebar control" [ref=f35e548] [cursor=pointer]
+        - main [ref=f35e555]:
+          - generic [ref=f35e1129]:
+            - generic [ref=f35e1133]:
+              - heading "Settings" [level=4] [ref=f35e1135]
+              - menu "Sidebar" [ref=f35e1138]:
+                - list [ref=f35e1139]:
+                  - generic [ref=f35e1142]:
+                    - generic [ref=f35e1143]: Configuration
+                    - generic [ref=f35e1147]:
+                      - link [ref=f35e1148] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+                        - menuitem "General" [ref=f35e1149]
+                      - link [ref=f35e1154] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/infrastructure
+                        - menuitem "Infrastructure" [ref=f35e1155]
+                      - link [ref=f35e1160] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/integrations
+                        - menuitem "Integrations" [ref=f35e1161]
+                      - link [active] [ref=f35e1166] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/api-keys
+                        - menuitem "API Keys" [ref=f35e1167]
+                      - link [ref=f35e1172] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/jwt
+                        - menuitem "JWT Keys" [ref=f35e1173]
+                      - link [ref=f35e1178] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/log-drains
+                        - menuitem "Log Drains" [ref=f35e1179]
+                      - link [ref=f35e1184] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/addons
+                        - menuitem "Add-ons" [ref=f35e1185]
+                  - generic [ref=f35e1193]:
+                    - generic [ref=f35e1194]: Integrations
+                    - generic [ref=f35e1198]:
+                      - link [ref=f35e1199] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations/data_api/overview
+                        - menuitem "Data API" [ref=f35e1200]:
+                          - generic "Data API" [ref=f35e1203]
+                      - link [ref=f35e1209] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations/vault/overview
+                        - menuitem "Vault Beta" [ref=f35e1210]:
+                          - generic "Vault" [ref=f35e1213]: Beta
+                  - generic [ref=f35e1223]:
+                    - generic [ref=f35e1224]: Billing
+                    - generic [ref=f35e1228]:
+                      - link [ref=f35e1229] [cursor=pointer]:
+                        - /url: /dashboard/org/qljktyqngxutkeviudgr/billing
+                        - menuitem "Subscription" [ref=f35e1230]:
+                          - generic "Subscription" [ref=f35e1233]
+                      - link [ref=f35e1239] [cursor=pointer]:
+                        - /url: /dashboard/org/qljktyqngxutkeviudgr/usage?projectRef=iafudpohsfiwszqivftv
+                        - menuitem "Usage" [ref=f35e1240]:
+                          - generic "Usage" [ref=f35e1243]
+            - separator [disabled] [ref=f35e1249]
+            - main [ref=f35e1260]:
+              - generic [ref=f35e1493]:
+                - generic [ref=f35e1494]:
+                  - heading "API Keys" [level=1] [ref=f35e1495]
+                  - generic [ref=f35e1496]: Configure API keys to securely control access to your project
+                - link "Docs" [ref=f35e1498] [cursor=pointer]:
+                  - /url: https://supabase.com/docs/guides/api/api-keys
+              - generic [ref=f35e1503]:
+                - alert "Note" [ref=f35e1504]:
+                  - generic [ref=f35e1509]:
+                    - generic [ref=f35e1510]:
+                      - paragraph [ref=f35e1511]: Legacy API keys will be retired in early 2027
+                      - paragraph [ref=f35e1513]: Migrate to publishable and secret API keys to avoid disruption.
+                    - generic [ref=f35e1514]:
+                      - link "View legacy API keys" [ref=f35e1516] [cursor=pointer]:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/api-keys/legacy
+                      - link "Migrating to new API keys documentation (opens in new tab)" [ref=f35e1519] [cursor=pointer]:
+                        - /url: https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys
+                        - generic [ref=f35e1523]: Migration guide
+                - generic [ref=f35e1524]:
+                  - generic [ref=f35e1525]:
+                    - generic [ref=f35e1526]:
+                      - generic [ref=f35e1527]:
+                        - heading "Publishable key" [level=3] [ref=f35e1528]
+                        - paragraph [ref=f35e1529]: This key is safe to use in a browser if you have enabled Row Level Security (RLS) for your tables and configured policies.
+                      - button "New publishable key" [ref=f35e1531] [cursor=pointer]
+                    - table [ref=f35e1538]:
+                      - rowgroup [ref=f35e1539]:
+                        - row [ref=f35e1540]:
+                          - columnheader "Name" [ref=f35e1541]
+                          - columnheader "API Key" [ref=f35e1542]
+                          - columnheader [ref=f35e1543]
+                      - rowgroup [ref=f35e1544]:
+                        - row [ref=f35e1545]:
+                          - cell "default No description" [ref=f35e1546]:
+                            - generic [ref=f35e1547]:
+                              - generic [ref=f35e1548]: default
+                              - generic [ref=f35e1549]: No description
+                          - cell "sb_publishable_Al68Q4VeJGb280_rliEoJw_WGVfUPYT Copy API key" [ref=f35e1550]:
+                            - generic [ref=f35e1551]:
+                              - generic "sb_publishable_Al68Q4VeJGb280_rliEoJw_WGVfUPYT" [ref=f35e1553]
+                              - button "Copy API key" [ref=f35e1554] [cursor=pointer]
+                          - cell [ref=f35e1559]:
+                            - button "More actions for API key default" [ref=f35e1561] [cursor=pointer]
+                      - rowgroup [ref=f35e1567]:
+                        - row [ref=f35e1568]:
+                          - cell [ref=f35e1569]:
+                            - paragraph [ref=f35e1570]: Publishable keys can be safely shared publicly
+                  - generic [ref=f35e1571]:
+                    - generic [ref=f35e1572]:
+                      - generic [ref=f35e1573]:
+                        - heading "Secret keys" [level=3] [ref=f35e1574]
+                        - paragraph [ref=f35e1575]: These API keys allow privileged access to your project's APIs. Use in servers, functions, workers or other backend components of your application.
+                      - button "New secret key" [ref=f35e1577] [cursor=pointer]
+                    - table [ref=f35e1584]:
+                      - rowgroup [ref=f35e1585]:
+                        - row [ref=f35e1586]:
+                          - columnheader "Name" [ref=f35e1587]
+                          - columnheader "API Key" [ref=f35e1588]
+                          - columnheader [ref=f35e1589]
+                      - rowgroup [ref=f35e1590]:
+                        - row [ref=f35e1591]:
+                          - cell "default No description" [ref=f35e1592]:
+                            - generic [ref=f35e1593]:
+                              - generic [ref=f35e1594]: default
+                              - generic [ref=f35e1595]: No description
+                          - cell "sb_secret_ZeoiM •••••••••••••••• Reveal API key Copy API key" [ref=f35e1596]:
+                            - generic [ref=f35e1597]:
+                              - generic [ref=f35e1598]:
+                                - generic [ref=f35e1599]: sb_secret_ZeoiM
+                                - generic [ref=f35e1600]: ••••••••••••••••
+                              - button "Reveal API key" [ref=f35e1601] [cursor=pointer]
+                              - button "Copy API key" [ref=f35e1606] [cursor=pointer]
+                          - cell [ref=f35e1611]:
+                            - button "More actions for API key default" [ref=f35e1613] [cursor=pointer]
+    - generic [ref=f35e1102]:
+      - button "Close banner" [ref=f35e1104] [cursor=pointer]
+      - generic [ref=f35e1109]:
+        - generic [ref=f35e1110]:
+          - generic [ref=f35e1111]: Preview
+          - generic [ref=f35e1112]:
+            - generic [ref=f35e1113]:
+              - paragraph [ref=f35e1114]: User growth
+              - paragraph [ref=f35e1115]: Track how your user base is trending.
+            - paragraph [ref=f35e1118]:
+              - generic [ref=f35e1119]: select
+              - generic [ref=f35e1120]: date_trunc('week', last_sign_in_at) as week,
+              - generic [ref=f35e1121]: count(distinct id) as active_users
+        - generic [ref=f35e1122]:
+          - paragraph [ref=f35e1123]: Explorer & Notebooks
+          - paragraph [ref=f35e1124]: New unified workspace for querying data and chatting with Assistant.
+        - button "Enable Explorer" [ref=f35e1126] [cursor=pointer]
+  - region "Notifications alt+T"

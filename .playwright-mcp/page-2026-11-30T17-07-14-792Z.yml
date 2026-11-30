@@ -1,0 +1,158 @@
+- generic [ref=f60e4]:
+  - link "Skip to main content" [ref=f60e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f60e7]:
+    - generic [ref=f60e8]:
+      - navigation "Firebase Console products" [ref=f60e10]:
+        - heading [level=2] [ref=f60e11]:
+          - link "Firebase console (Go to project list)" [ref=f60e12] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f60e15]
+        - generic [ref=f60e19]:
+          - img [aria-hidden] [ref=f60e20]: search
+          - combobox "Search products and features" [ref=f60e21]
+        - link "Project Overview" [ref=f60e23] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f60e24]: gmp_nav20_overview
+        - menu [ref=f60e26]:
+          - menuitem "Settings" [ref=f60e27]:
+            - generic [ref=f60e28] [cursor=pointer]:
+              - img [aria-hidden] [ref=f60e29]: settings
+              - generic [ref=f60e30]: Settings
+              - img [aria-hidden] [ref=f60e31]: chevron_right
+      - separator [ref=f60e32]
+      - generic [ref=f60e142]:
+        - generic [ref=f60e143]: Project shortcuts
+        - group "Project shortcuts" [ref=f60e144]:
+          - link "Authentication" [ref=f60e146] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f60e147]: gmp_nav20_auth
+            - generic [ref=f60e149]:
+              - button "Hide Authentication" [ref=f60e150]
+              - button "Pin Authentication" [ref=f60e151]
+          - link "Storage" [ref=f60e153] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f60e154]: gmp_nav20_storage
+            - generic [ref=f60e156]:
+              - button "Hide Storage" [ref=f60e157]
+              - button "Pin Storage" [ref=f60e158]
+          - link "Firestore" [ref=f60e160] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f60e161]: gmp_firestore
+            - generic [ref=f60e163]:
+              - button "Hide Firestore" [ref=f60e164]
+              - button "Pin Firestore" [ref=f60e165]
+      - separator [ref=f60e166]
+      - generic [ref=f60e33]:
+        - generic [ref=f60e34]: Product categories
+        - menu "Product categories" [ref=f60e35]:
+          - menuitem "Databases & Storage" [ref=f60e36]:
+            - generic [ref=f60e37] [cursor=pointer]:
+              - generic [ref=f60e38]: Databases & Storage
+              - img [aria-hidden] [ref=f60e39]: chevron_right
+          - menuitem "Security" [ref=f60e40]:
+            - generic [ref=f60e41] [cursor=pointer]:
+              - generic [ref=f60e42]: Security
+              - img [aria-hidden] [ref=f60e43]: chevron_right
+          - menuitem "AI services" [ref=f60e44]:
+            - generic [ref=f60e45] [cursor=pointer]:
+              - generic [ref=f60e46]: AI services
+              - img [aria-hidden] [ref=f60e47]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f60e48]:
+            - generic [ref=f60e49] [cursor=pointer]:
+              - generic [ref=f60e50]: Hosting & Serverless
+              - img [aria-hidden] [ref=f60e51]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f60e52]:
+            - generic [ref=f60e53] [cursor=pointer]:
+              - generic [ref=f60e54]: DevOps & Engagement
+              - img [aria-hidden] [ref=f60e55]: chevron_right
+          - menuitem "Analytics" [ref=f60e56]:
+            - generic [ref=f60e57] [cursor=pointer]:
+              - generic [ref=f60e58]: Analytics
+              - img [aria-hidden] [ref=f60e59]: chevron_right
+    - generic [ref=f60e60]:
+      - separator [ref=f60e61]
+      - 'group "Billing plan: Spark" [ref=f60e167]':
+        - generic [ref=f60e168]:
+          - generic "Billing plan name" [ref=f60e169]:
+            - generic [ref=f60e170]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f60e171]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f60e173]:
+          - generic [ref=f60e174]:
+            - generic [ref=f60e175]: Upgrade
+            - generic [ref=f60e176]: New
+          - tooltip [aria-hidden] [ref=f60e181]
+      - separator [ref=f60e63]
+      - button "Toggle navigation sidebar" [expanded] [ref=f60e65] [cursor=pointer]:
+        - img [aria-hidden] [ref=f60e66]: chevron_left
+  - banner:
+    - button "TrueMotionqc (Open select project menu)" [ref=f60e186] [cursor=pointer]:
+      - text: TrueMotionqc
+      - img [aria-hidden] [ref=f60e187]: arrow_drop_down
+  - main [ref=f60e71]:
+    - generic [ref=f60e191]:
+      - region "Product header" [ref=f60e192]:
+        - generic [ref=f60e193]:
+          - navigation "Breadcrumbs" [ref=f60e195]:
+            - generic [ref=f60e196] [cursor=pointer]:
+              - link "Cloud Firestore" [ref=f60e197]
+              - text: chevron_right
+          - generic [ref=f60e198]:
+            - generic [ref=f60e199]:
+              - heading "Database" [level=2] [ref=f60e202]
+              - generic [ref=f60e203]:
+                - button "Undefined parameter - DATABASE_ID select a database" [ref=f60e206] [cursor=pointer]:
+                  - generic [ref=f60e207]: (default)
+                  - img [aria-hidden] [ref=f60e208]: arrow_drop_down
+                - button [ref=f60e210]:
+                  - generic [ref=f60e212]:
+                    - img [aria-hidden] [ref=f60e213]: spark
+                    - text: Ask Gemini about the core concepts to use Firestore
+            - tablist "Product features" [ref=f60e219]:
+              - generic [ref=f60e222]:
+                - tab "Data" [ref=f60e355] [cursor=pointer]
+                - tab "Rules" [ref=f60e605] [cursor=pointer]
+                - 'tab "Selected Tab: Indexes" [active] [selected] [ref=f60e606] [cursor=pointer]':
+                  - generic [ref=f60e237]: Indexes
+                - tab "Disaster Recovery" [ref=f60e241] [cursor=pointer]
+                - tab "Usage" [ref=f60e247] [cursor=pointer]
+                - tab "Query Insights" [ref=f60e253] [cursor=pointer]
+      - generic [ref=f60e608]:
+        - radiogroup [ref=f60e613]:
+          - radio "Manual" [checked] [ref=f60e614] [cursor=pointer]
+          - radio "Automatic" [ref=f60e616] [cursor=pointer]
+          - alert [ref=f60e618]:
+            - button "Dismiss" [ref=f60e619] [cursor=pointer]:
+              - img [aria-hidden] [ref=f60e620]: close
+            - generic [ref=f60e624]:
+              - img [aria-hidden] [ref=f60e625]: gmp_firestore
+              - generic [ref=f60e626]:
+                - generic [ref=f60e627]: Index tab names have changed
+                - generic [ref=f60e628]: We've updated tab names to more accurately reflect index categories. The 'Composite' tab is now 'Manual' and the 'Single field' tab is now 'Automatic'.
+        - generic "Build the indexes you need to power your compound queries Run your desired query in your app code to get a link to generate the required index, or create one here View the docs (opens Firebase documentation in new tab) Create index" [ref=f60e633]:
+          - generic [ref=f60e639]:
+            - generic [ref=f60e642]:
+              - generic [ref=f60e643]: Build the indexes you need to power your compound queries
+              - generic [ref=f60e644]: Run your desired query in your app code to get a link to generate the required index, or create one here
+              - link "View the docs (opens Firebase documentation in new tab)" [ref=f60e648] [cursor=pointer]:
+                - /url: https://firebase.google.com/docs/firestore/query-data/indexing?hl=en&authuser=0
+                - text: subject View the docs
+            - button "Create index" [ref=f60e653]
+  - generic "Gemini in Firebase" [ref=f60e88]:
+    - generic [ref=f60e89]:
+      - generic [ref=f60e90]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f60e98] [cursor=pointer]'
+        - button "Open alerts" [ref=f60e102] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e103]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f60e111] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e113]: spark
+        - button "Help" [ref=f60e116] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e117]: contact_support
+        - separator [ref=f60e120]
+        - button "Activate Cloud Shell" [ref=f60e121] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f60e127]
+        - button "Toggle Learn Panel" [ref=f60e130] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e131]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f60e135] [cursor=pointer]':
+        - img [aria-hidden] [ref=f60e136]: dark_mode

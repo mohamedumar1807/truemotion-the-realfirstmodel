@@ -1,0 +1,44 @@
+- generic [active] [ref=f6e1]:
+  - generic [ref=f6e3]:
+    - generic [ref=f6e4]:
+      - generic [aria-hidden] [ref=f6e6]:
+        - generic [ref=f6e7]: Loading
+        - progressbar [aria-hidden] [ref=f6e8]
+      - main [ref=f6e153]:
+        - generic [ref=f6e158]:
+          - heading "Get a code to sign in" [level=1] [ref=f6e159]
+          - generic [ref=f6e160]: This extra step helps make sure it‘s really you signing in
+          - link "mohamedumar0607@gmail.com selected. Switch account" [ref=f6e162] [cursor=pointer]:
+            - generic [ref=f6e167]: mohamedumar0607@gmail.com
+        - generic [ref=f6e178]:
+          - text: To get your security code, go to
+          - strong [ref=f6e179]: g.co/sc
+          - text: in a new browser window
+          - generic [ref=f6e184]:
+            - textbox "Enter security code" [ref=f6e185]
+            - generic [aria-hidden]: Enter security code
+          - generic [ref=f6e191]:
+            - checkbox "Don’t ask again on this device" [checked] [ref=f6e195] [cursor=pointer]
+            - generic [ref=f6e196]: Don’t ask again on this device
+        - generic [ref=f6e200]:
+          - button "Next" [ref=f6e204] [cursor=pointer]
+          - button "Try another way" [ref=f6e211]
+    - contentinfo [ref=f6e66]:
+      - combobox "Change language English (United States)" [ref=f6e70] [cursor=pointer]:
+        - generic [aria-hidden]:
+          - generic: English (United States)
+      - list [ref=f6e72]:
+        - listitem [ref=f6e73]:
+          - link "Open Google Account Help Center (external, opens in a new window)" [ref=f6e74] [cursor=pointer]:
+            - /url: https://support.google.com/accounts?hl=en-US&p=account_iph
+            - text: Help
+        - listitem [ref=f6e75]:
+          - link "Privacy Policy (external, opens in a new window)" [ref=f6e76] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US&privacy=true
+            - text: Privacy
+        - listitem [ref=f6e77]:
+          - link "Google Terms of Service (external, opens in a new window)" [ref=f6e78] [cursor=pointer]:
+            - /url: https://accounts.google.com/TOS?loc=IN&hl=en-US
+            - text: Terms
+  - iframe [ref=f6e79]
+  - generic [ref=f6e150]: Get a code to sign in This extra step helps make sure it‘s really you signing in

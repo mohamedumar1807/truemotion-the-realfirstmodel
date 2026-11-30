@@ -1,0 +1,294 @@
+- generic:
+  - generic [aria-hidden]:
+    - generic:
+      - generic:
+        - generic:
+          - link:
+            - /url: "#main"
+            - generic: Skip to content
+        - generic:
+          - banner:
+            - generic:
+              - generic:
+                - link:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr
+                  - generic: Back to organization home
+                - generic:
+                  - generic:
+                    - link:
+                      - /url: /dashboard/org/qljktyqngxutkeviudgr
+                      - generic: mohamedumar1807's Org
+                    - link:
+                      - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                      - generic: Free
+                    - button
+                  - generic:
+                    - generic:
+                      - link:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - generic: mohamedumar1807's Project
+                      - button
+                    - generic:
+                      - link:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - generic: main
+                        - generic: Production
+                      - button
+                - generic:
+                  - button:
+                    - generic: Connect
+              - generic:
+                - button:
+                  - generic: Feedback
+                - generic:
+                  - button:
+                    - generic:
+                      - paragraph: Search...
+                    - generic [aria-hidden]:
+                      - generic: Ctrl K
+                  - button:
+                    - generic: Help
+                  - generic:
+                    - button:
+                      - generic: Advisor Center
+                  - button:
+                    - generic: SQL Editor
+                  - button:
+                    - generic: AI Assistant
+                - button
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - navigation:
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                            - generic: Compute
+                            - generic: New
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+                            - generic: Advisors
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+                - generic:
+                  - generic:
+                    - button
+          - generic:
+            - generic:
+              - generic:
+                - main:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - heading [level=4]: Storage
+                              - generic:
+                                - menu:
+                                  - list:
+                                    - generic:
+                                      - generic:
+                                        - generic: Manage
+                                        - generic:
+                                          - link:
+                                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                                            - menuitem:
+                                              - generic:
+                                                - generic:
+                                                  - paragraph: Files
+                                        - generic:
+                                          - link:
+                                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/analytics
+                                            - menuitem:
+                                              - generic:
+                                                - generic:
+                                                  - paragraph: Analytics
+                                        - generic:
+                                          - link:
+                                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/vectors
+                                            - menuitem:
+                                              - generic:
+                                                - generic:
+                                                  - paragraph: Vectors
+                                      - generic:
+                                        - generic: Configuration
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/s3
+                                          - menuitem:
+                                            - generic:
+                                              - paragraph: S3
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/signing-keys
+                                          - menuitem:
+                                            - generic:
+                                              - paragraph: URL signing keys
+                      - separator [disabled]
+                      - generic:
+                        - generic:
+                          - main:
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - heading [level=1]: Files
+                                    - generic: General file storage for most types of digital content
+                                  - generic:
+                                    - link:
+                                      - /url: https://supabase.com/docs/guides/storage/buckets/fundamentals
+                                      - generic: Docs
+                              - generic:
+                                - generic:
+                                  - navigation:
+                                    - menu:
+                                      - listitem:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                                          - text: Buckets
+                                      - listitem:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files/settings
+                                          - text: Settings
+                                      - listitem:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files/policies
+                                          - text: Policies
+                            - generic:
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - group:
+                                        - textbox:
+                                          - /placeholder: Search for a bucket
+                                        - group
+                                      - button:
+                                        - generic: Sorted by created at
+                                      - button:
+                                        - generic: Refresh
+                                    - button:
+                                      - generic: New bucket
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - table:
+                                          - rowgroup:
+                                            - row:
+                                              - columnheader:
+                                                - generic: Icon
+                                              - columnheader: Name
+                                              - columnheader: Policies
+                                              - columnheader: File size limit
+                                              - columnheader: Allowed MIME types
+                                              - columnheader:
+                                                - generic: Actions
+                                          - rowgroup:
+                                            - row:
+                                              - cell
+                                              - cell:
+                                                - generic:
+                                                  - paragraph: seller-documents
+                                              - cell:
+                                                - paragraph: "0"
+                                              - cell:
+                                                - paragraph: 25 MB
+                                              - cell:
+                                                - paragraph: image/jpeg, image/png, image/webp, application/pdf
+                                              - cell:
+                                                - button: Go to bucket details
+  - region "Notifications alt+T"
+  - dialog "Create file bucket" [active] [ref=f35e1947]:
+    - heading "Create file bucket" [level=2] [ref=f35e1949]
+    - generic [ref=f35e1951]:
+      - generic [ref=f35e1954]:
+        - generic [ref=f35e1955]:
+          - generic [ref=f35e1956]: Bucket name
+          - generic [ref=f35e1958]: Cannot be changed after creation
+        - textbox "Bucket name" [ref=f35e1961]:
+          - /placeholder: Enter bucket name
+          - text: product-media
+      - generic [ref=f35e1963]:
+        - generic [ref=f35e1965]:
+          - generic [ref=f35e1966]:
+            - switch "Public bucket" [checked] [ref=f35e1967] [cursor=pointer]
+            - checkbox [checked] [aria-hidden] [ref=f35e1968]
+          - generic [ref=f35e1969]:
+            - generic [ref=f35e1970] [cursor=pointer]: Public bucket
+            - generic [ref=f35e1972]: Allow anyone to read objects without authorization
+        - alert "Warning" [ref=f35e2017]:
+          - generic [ref=f35e2023]:
+            - paragraph [ref=f35e2024]: Public buckets are not protected
+            - paragraph [ref=f35e2026]: Users can read objects in public buckets without any authorization. Row level security (RLS) policies are still required for other operations such as object uploads and deletes.
+      - generic [ref=f35e1976]:
+        - generic [ref=f35e1977]:
+          - switch "Restrict file size" [ref=f35e1978] [cursor=pointer]
+          - checkbox [aria-hidden] [ref=f35e1979]
+        - generic [ref=f35e1980]:
+          - generic [ref=f35e1981] [cursor=pointer]: Restrict file size
+          - generic [ref=f35e1983]: Prevent uploading of files larger than a specified limit
+      - generic [ref=f35e1985]:
+        - generic [ref=f35e1987]:
+          - generic [ref=f35e1988]:
+            - switch "Restrict MIME types" [checked] [ref=f35e1989] [cursor=pointer]
+            - checkbox [checked] [aria-hidden] [ref=f35e1990]
+          - generic [ref=f35e1991]:
+            - generic [ref=f35e1992] [cursor=pointer]: Restrict MIME types
+            - generic [ref=f35e1994]: Allow only certain types of files to be uploaded
+        - generic [ref=f35e1996]:
+          - generic [ref=f35e1997]:
+            - generic [ref=f35e1998]: Allowed MIME types
+            - generic [ref=f35e2000]: Comma separated values
+          - generic [ref=f35e2001]:
+            - textbox "Allowed MIME types" [ref=f35e2003]:
+              - /placeholder: e.g image/jpeg, image/png, audio/mpeg, video/mp4, etc
+            - generic [ref=f35e2004]: Wildcards are allowed, e.g. image/*.
+    - generic [ref=f35e2005]:
+      - button "Cancel" [ref=f35e2006] [cursor=pointer]
+      - button "Create" [ref=f35e2008] [cursor=pointer]
+    - button "Close" [ref=f35e2010]

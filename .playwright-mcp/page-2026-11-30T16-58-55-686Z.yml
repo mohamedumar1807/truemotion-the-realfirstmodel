@@ -1,0 +1,202 @@
+- generic [ref=f48e4]:
+  - link "Skip to main content" [ref=f48e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f48e88]:
+    - generic [ref=f48e89]:
+      - navigation "Firebase Console products" [ref=f48e91]:
+        - heading [level=2] [ref=f48e92]:
+          - link "Firebase console (Go to project list)" [ref=f48e93] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f48e96]
+        - generic [ref=f48e100]:
+          - img [aria-hidden] [ref=f48e101]: search
+          - combobox "Search products and features" [ref=f48e102]
+        - link "Project Overview" [ref=f48e104] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f48e105]: gmp_nav20_overview
+        - menu [ref=f48e107]:
+          - menuitem "Settings" [ref=f48e108]:
+            - generic [ref=f48e109] [cursor=pointer]:
+              - img [aria-hidden] [ref=f48e110]: settings
+              - generic [ref=f48e111]: Settings
+              - img [aria-hidden] [ref=f48e112]: chevron_right
+      - separator [ref=f48e113]
+      - generic [ref=f48e114]:
+        - generic [ref=f48e115]: Project shortcuts
+        - group "Project shortcuts" [ref=f48e116]:
+          - link "Authentication" [ref=f48e118] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e119]: gmp_nav20_auth
+            - generic [ref=f48e121]:
+              - button "Hide Authentication" [ref=f48e122]
+              - button "Pin Authentication" [ref=f48e123]
+          - link "Storage" [ref=f48e125] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e126]: gmp_nav20_storage
+            - generic [ref=f48e128]:
+              - button "Hide Storage" [ref=f48e129]
+              - button "Pin Storage" [ref=f48e130]
+          - link "Firestore" [ref=f48e132] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e133]: gmp_firestore
+            - generic [ref=f48e135]:
+              - button "Hide Firestore" [ref=f48e136]
+              - button "Pin Firestore" [ref=f48e137]
+      - separator [ref=f48e138]
+      - generic [ref=f48e139]:
+        - generic [ref=f48e140]: Product categories
+        - menu "Product categories" [ref=f48e141]:
+          - menuitem "Databases & Storage" [ref=f48e142]:
+            - generic [ref=f48e143] [cursor=pointer]:
+              - generic [ref=f48e144]: Databases & Storage
+              - img [aria-hidden] [ref=f48e145]: chevron_right
+          - menuitem "Security" [ref=f48e146]:
+            - generic [ref=f48e147] [cursor=pointer]:
+              - generic [ref=f48e148]: Security
+              - img [aria-hidden] [ref=f48e149]: chevron_right
+          - menuitem "AI services" [ref=f48e150]:
+            - generic [ref=f48e151] [cursor=pointer]:
+              - generic [ref=f48e152]: AI services
+              - img [aria-hidden] [ref=f48e153]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f48e154]:
+            - generic [ref=f48e155] [cursor=pointer]:
+              - generic [ref=f48e156]: Hosting & Serverless
+              - img [aria-hidden] [ref=f48e157]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f48e158]:
+            - generic [ref=f48e159] [cursor=pointer]:
+              - generic [ref=f48e160]: DevOps & Engagement
+              - img [aria-hidden] [ref=f48e161]: chevron_right
+          - menuitem "Analytics" [ref=f48e162]:
+            - generic [ref=f48e163] [cursor=pointer]:
+              - generic [ref=f48e164]: Analytics
+              - img [aria-hidden] [ref=f48e165]: chevron_right
+    - generic [ref=f48e166]:
+      - separator [ref=f48e167]
+      - 'group "Billing plan: Spark" [ref=f48e168]':
+        - generic [ref=f48e169]:
+          - generic "Billing plan name" [ref=f48e170]:
+            - generic [ref=f48e171]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f48e172]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f48e174]:
+          - generic [ref=f48e175]:
+            - generic [ref=f48e176]: Upgrade
+            - generic [ref=f48e177]: New
+          - tooltip [aria-hidden] [ref=f48e182]
+      - separator [ref=f48e185]
+      - button "Toggle navigation sidebar" [expanded] [ref=f48e187] [cursor=pointer]:
+        - img [aria-hidden] [ref=f48e188]: chevron_left
+  - banner:
+    - generic [ref=f48e6]:
+      - button "TrueMotionqc (Open select project menu)" [ref=f48e192] [cursor=pointer]:
+        - text: TrueMotionqc
+        - img [aria-hidden] [ref=f48e193]: arrow_drop_down
+      - link "Authentication" [ref=f48e762] [cursor=pointer]:
+        - /url: "#"
+  - main [ref=f48e14]:
+    - generic [ref=f48e196]:
+      - region "Product header" [ref=f48e305]:
+        - generic [ref=f48e307]:
+          - heading "Authentication" [level=2] [ref=f48e311]
+          - tablist "Authentication features" [ref=f48e315]:
+            - generic [ref=f48e318]:
+              - tab "Users" [ref=f48e319] [cursor=pointer]
+              - tab "Sign-in method" [ref=f48e614] [cursor=pointer]
+              - 'tab "Selected Tab: Templates" [selected] [ref=f48e861] [cursor=pointer]':
+                - generic [ref=f48e333]: Templates
+              - tab "Usage" [ref=f48e337] [cursor=pointer]
+              - tab "Settings" [ref=f48e862] [cursor=pointer]
+      - generic [ref=f48e865]:
+        - generic [ref=f48e866]:
+          - heading "Templates" [level=2] [ref=f48e870]
+          - button "document to learn more about email templates" [ref=f48e872]:
+            - img [aria-hidden] [ref=f48e873]: help
+        - generic [ref=f48e878]:
+          - navigation "Template settings" [ref=f48e880]:
+            - tablist "Email" [ref=f48e881]:
+              - tab "Email address verification" [ref=f48e884] [cursor=pointer]:
+                - generic [ref=f48e885]:
+                  - img [aria-hidden] [ref=f48e887]: email
+                  - generic [ref=f48e888]: Email address verification
+              - tab "Password reset" [active] [selected] [ref=f48e890] [cursor=pointer]:
+                - generic [ref=f48e891]:
+                  - img [aria-hidden] [ref=f48e893]: email
+                  - generic [ref=f48e894]: Password reset
+              - tab "Email address change" [ref=f48e896] [cursor=pointer]:
+                - generic [ref=f48e897]:
+                  - img [aria-hidden] [ref=f48e899]: email
+                  - generic [ref=f48e900]: Email address change
+              - tab "Multi-factor enrollment notification" [ref=f48e902] [cursor=pointer]:
+                - generic [ref=f48e903]:
+                  - img [aria-hidden] [ref=f48e905]: email
+                  - generic [ref=f48e906]: Multi-factor enrollment notification
+              - tab "SMTP settings" [ref=f48e908] [cursor=pointer]:
+                - generic [ref=f48e909]:
+                  - img [aria-hidden] [ref=f48e911]: settings
+                  - generic [ref=f48e912]: SMTP settings
+            - tablist "SMS Settings" [ref=f48e914]:
+              - generic [ref=f48e915]: SMS
+              - tab "SMS verification" [ref=f48e917] [cursor=pointer]:
+                - generic [ref=f48e918]:
+                  - img [aria-hidden] [ref=f48e920]: phone_android
+                  - generic [ref=f48e921]: SMS verification
+            - generic [ref=f48e924]:
+              - generic [ref=f48e925]:
+                - generic [ref=f48e926]: Template language
+                - generic [ref=f48e927]: English
+              - button "Select language" [ref=f48e928] [cursor=pointer]:
+                - img [aria-hidden] [ref=f48e929]: edit
+          - tabpanel [ref=f48e932]:
+            - article [ref=f48e933]:
+              - generic [ref=f48e969]:
+                - generic [ref=f48e970]:
+                  - heading "Password reset" [level=3] [ref=f48e971]
+                  - paragraph [ref=f48e972]:
+                    - text: When a user forgets their password, a password reset email is sent to help them set up a new one.
+                    - link "Learn more about template customization (opens in new tab)" [ref=f48e973] [cursor=pointer]:
+                      - /url: https://support.google.com/firebase/answer/7000714
+                      - text: Learn more open_in_new
+                - generic [ref=f48e975]:
+                  - button "Edit template" [ref=f48e976] [cursor=pointer]:
+                    - img [aria-hidden] [ref=f48e977]: edit
+                  - generic [ref=f48e980]:
+                    - generic [ref=f48e981]:
+                      - generic [ref=f48e982]: Sender name
+                      - generic [ref=f48e983]: not provided
+                    - generic [ref=f48e984]:
+                      - generic [ref=f48e985]: From
+                      - generic [ref=f48e986]: noreply@truemotion-11de7.firebaseapp.com
+                  - generic [ref=f48e987]:
+                    - generic [ref=f48e988]: Reply to
+                    - generic [ref=f48e989]: noreply
+                  - generic [ref=f48e990]:
+                    - generic [ref=f48e991]: Subject
+                    - generic [ref=f48e992]: Reset your password for %APP_NAME%
+                  - generic [ref=f48e993]:
+                    - generic [ref=f48e994]: Message
+                    - generic [ref=f48e995]:
+                      - paragraph [ref=f48e996]: Hello,
+                      - paragraph [ref=f48e997]: Follow this link to reset your %APP_NAME% password for your %EMAIL% account.
+                      - paragraph [ref=f48e998]:
+                        - link "https://truemotion-11de7.firebaseapp.com/__/auth/action?mode=action&oobCode=code" [ref=f48e999] [cursor=pointer]:
+                          - /url: https://truemotion-11de7.firebaseapp.com/__/auth/action?mode=action&oobCode=code
+                      - paragraph [ref=f48e1000]: If you didn’t ask to reset your password, you can ignore this email.
+                      - paragraph [ref=f48e1001]: Thanks,
+                      - paragraph [ref=f48e1002]: Your %APP_NAME% team
+  - generic "Gemini in Firebase" [ref=f48e33]:
+    - generic [ref=f48e34]:
+      - generic [ref=f48e35]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f48e43] [cursor=pointer]'
+        - button "Open alerts" [ref=f48e47] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e48]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f48e56] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e58]: spark
+        - button "Help" [ref=f48e61] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e62]: contact_support
+        - separator [ref=f48e65]
+        - button "Activate Cloud Shell" [ref=f48e66] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f48e72]
+        - button "Toggle Learn Panel" [ref=f48e75] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e76]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f48e80] [cursor=pointer]':
+        - img [aria-hidden] [ref=f48e81]: dark_mode

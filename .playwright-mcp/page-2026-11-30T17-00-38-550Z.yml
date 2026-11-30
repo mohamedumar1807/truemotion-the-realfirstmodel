@@ -1,0 +1,168 @@
+- generic [ref=f48e1]:
+  - generic [ref=f48e4]:
+    - link "Skip to main content" [ref=f48e5] [cursor=pointer]:
+      - /url: "#main"
+    - generic [ref=f48e88]:
+      - generic [ref=f48e89]:
+        - navigation "Firebase Console products" [ref=f48e91]:
+          - heading [level=2] [ref=f48e92]:
+            - link "Firebase console (Go to project list)" [ref=f48e93] [cursor=pointer]:
+              - /url: "#"
+              - img "Firebase logo" [ref=f48e96]
+          - generic [ref=f48e100]:
+            - img [aria-hidden] [ref=f48e101]: search
+            - combobox "Search products and features" [ref=f48e102]
+          - link "Project Overview" [ref=f48e104] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e105]: gmp_nav20_overview
+          - menu [ref=f48e107]:
+            - menuitem "Settings" [ref=f48e108]:
+              - generic [ref=f48e109] [cursor=pointer]:
+                - img [aria-hidden] [ref=f48e110]: settings
+                - generic [ref=f48e111]: Settings
+                - img [aria-hidden] [ref=f48e112]: chevron_right
+        - separator [ref=f48e113]
+        - generic [ref=f48e114]:
+          - generic [ref=f48e115]: Project shortcuts
+          - group "Project shortcuts" [ref=f48e116]:
+            - link "Authentication" [ref=f48e118] [cursor=pointer]:
+              - /url: "#"
+              - img [aria-hidden] [ref=f48e119]: gmp_nav20_auth
+              - generic [ref=f48e121]:
+                - button "Hide Authentication" [ref=f48e122]
+                - button "Pin Authentication" [ref=f48e123]
+            - link "Storage" [ref=f48e125] [cursor=pointer]:
+              - /url: "#"
+              - img [aria-hidden] [ref=f48e126]: gmp_nav20_storage
+              - generic [ref=f48e128]:
+                - button "Hide Storage" [ref=f48e129]
+                - button "Pin Storage" [ref=f48e130]
+            - link "Firestore" [ref=f48e132] [cursor=pointer]:
+              - /url: "#"
+              - img [aria-hidden] [ref=f48e133]: gmp_firestore
+              - generic [ref=f48e135]:
+                - button "Hide Firestore" [ref=f48e136]
+                - button "Pin Firestore" [ref=f48e137]
+        - separator [ref=f48e138]
+        - generic [ref=f48e139]:
+          - generic [ref=f48e140]: Product categories
+          - menu "Product categories" [ref=f48e141]:
+            - menuitem "Databases & Storage" [ref=f48e142]:
+              - generic [ref=f48e143] [cursor=pointer]:
+                - generic [ref=f48e144]: Databases & Storage
+                - img [aria-hidden] [ref=f48e145]: chevron_right
+            - menuitem "Security" [ref=f48e146]:
+              - generic [ref=f48e147] [cursor=pointer]:
+                - generic [ref=f48e148]: Security
+                - img [aria-hidden] [ref=f48e149]: chevron_right
+            - menuitem "AI services" [ref=f48e150]:
+              - generic [ref=f48e151] [cursor=pointer]:
+                - generic [ref=f48e152]: AI services
+                - img [aria-hidden] [ref=f48e153]: chevron_right
+            - menuitem "Hosting & Serverless" [ref=f48e154]:
+              - generic [ref=f48e155] [cursor=pointer]:
+                - generic [ref=f48e156]: Hosting & Serverless
+                - img [aria-hidden] [ref=f48e157]: chevron_right
+            - menuitem "DevOps & Engagement" [ref=f48e158]:
+              - generic [ref=f48e159] [cursor=pointer]:
+                - generic [ref=f48e160]: DevOps & Engagement
+                - img [aria-hidden] [ref=f48e161]: chevron_right
+            - menuitem "Analytics" [ref=f48e162]:
+              - generic [ref=f48e163] [cursor=pointer]:
+                - generic [ref=f48e164]: Analytics
+                - img [aria-hidden] [ref=f48e165]: chevron_right
+      - generic [ref=f48e166]:
+        - separator [ref=f48e167]
+        - 'group "Billing plan: Spark" [ref=f48e168]':
+          - generic [ref=f48e169]:
+            - generic "Billing plan name" [ref=f48e170]:
+              - generic [ref=f48e171]: "Billing plan:"
+              - text: Spark
+            - generic "Billing plan description" [ref=f48e172]: No-cost ($0/month)
+          - button "Upgrade billing plan" [ref=f48e174]:
+            - generic [ref=f48e175]:
+              - generic [ref=f48e176]: Upgrade
+              - generic [ref=f48e177]: New
+            - tooltip [aria-hidden] [ref=f48e182]
+        - separator [ref=f48e185]
+        - button "Toggle navigation sidebar" [expanded] [ref=f48e187] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e188]: chevron_left
+    - banner:
+      - button "TrueMotionqc (Open select project menu)" [ref=f48e192] [cursor=pointer]:
+        - text: TrueMotionqc
+        - img [aria-hidden] [ref=f48e193]: arrow_drop_down
+    - main [ref=f48e14]:
+      - generic [ref=f48e196]:
+        - region "Product header" [ref=f48e305]:
+          - generic [ref=f48e307]:
+            - heading "Authentication" [level=2] [ref=f48e311]
+            - tablist "Authentication features" [ref=f48e315]:
+              - generic [ref=f48e318]:
+                - 'tab "Selected Tab: Users" [active] [selected] [ref=f48e1371] [cursor=pointer]':
+                  - generic [ref=f48e321]: Users
+                - tab "Sign-in method" [ref=f48e1372] [cursor=pointer]
+                - tab "Templates" [ref=f48e1004] [cursor=pointer]
+                - tab "Usage" [ref=f48e337] [cursor=pointer]
+                - tab "Settings" [ref=f48e862] [cursor=pointer]
+        - generic [ref=f48e1375]:
+          - status [ref=f48e1379]:
+            - img [aria-hidden] [ref=f48e1380]: info
+            - generic [ref=f48e1381]: "note:"
+            - generic [ref=f48e1382]:
+              - heading [level=3] [ref=f48e1383]:
+                - 'button "The following Authentication features will stop working when Firebase Dynamic Links shuts down soon: email link authentication for mobile apps, as well as Cordova OAuth support for web apps." [ref=f48e1384] [cursor=pointer]':
+                  - img [aria-hidden] [ref=f48e1388]: keyboard_arrow_up
+              - 'region "The following Authentication features will stop working when Firebase Dynamic Links shuts down soon: email link authentication for mobile apps, as well as Cordova OAuth support for web apps."'
+          - heading "Users list" [level=2] [ref=f48e1389]
+          - generic [ref=f48e1390]:
+            - generic [ref=f48e1394]:
+              - button "Add user" [disabled] [ref=f48e1396]:
+                - tooltip [aria-hidden] [ref=f48e1400]: enable Email/Password
+              - button "Reload" [ref=f48e1403] [cursor=pointer]:
+                - img [aria-hidden] [ref=f48e1404]: refresh
+              - button "Open menu" [ref=f48e1408] [cursor=pointer]:
+                - img [aria-hidden] [ref=f48e1409]: more_vert
+            - generic [ref=f48e1412]:
+              - grid "Users" [ref=f48e1415]:
+                - rowgroup [ref=f48e1416]:
+                  - row [ref=f48e1417]:
+                    - columnheader "Identifier" [ref=f48e1418] [cursor=pointer]:
+                      - button "Identifier" [ref=f48e1419]
+                    - columnheader "Providers" [ref=f48e1425]
+                    - columnheader "Created" [ref=f48e1427] [cursor=pointer]:
+                      - button "Created" [ref=f48e1428]
+                    - columnheader "Signed In" [ref=f48e1434] [cursor=pointer]:
+                      - button "Signed In" [ref=f48e1435]
+                    - columnheader "User UID" [ref=f48e1441] [cursor=pointer]:
+                      - button "User UID" [ref=f48e1442]
+                    - columnheader "Actions" [ref=f48e1448]
+                - rowgroup
+              - generic [ref=f48e1454]:
+                - generic [ref=f48e1457]:
+                  - generic [ref=f48e1458]: Authenticate and manage users from a variety of providers without server-side code
+                  - generic [ref=f48e1461]:
+                    - link "Learn more (opens Firebase documentation in new tab)" [ref=f48e1462] [cursor=pointer]:
+                      - /url: https://firebase.google.com/products/auth/?hl=en&authuser=0
+                      - text: lightbulb Learn more
+                    - link "View the docs (opens Firebase documentation in new tab)" [ref=f48e1463] [cursor=pointer]:
+                      - /url: https://firebase.google.com/docs/auth/?hl=en&authuser=0
+                      - text: subject View the docs
+                - button "Set up sign-in method" [ref=f48e1466]
+    - generic "Gemini in Firebase" [ref=f48e33]:
+      - generic [ref=f48e34]:
+        - generic [ref=f48e35]:
+          - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f48e43] [cursor=pointer]'
+          - button "Open alerts" [ref=f48e47] [cursor=pointer]:
+            - img [aria-hidden] [ref=f48e48]: notifications
+          - button "Chat with Gemini (Alt+G)" [ref=f48e56] [cursor=pointer]:
+            - img [aria-hidden] [ref=f48e58]: spark
+          - button "Help" [ref=f48e61] [cursor=pointer]:
+            - img [aria-hidden] [ref=f48e62]: contact_support
+          - separator [ref=f48e65]
+          - button "Activate Cloud Shell" [ref=f48e66] [cursor=pointer]:
+            - tooltip [aria-hidden] [ref=f48e72]
+          - button "Toggle Learn Panel" [ref=f48e75] [cursor=pointer]:
+            - img [aria-hidden] [ref=f48e76]: school
+        - 'button "Current theme: Light, adjust theme" [ref=f48e80] [cursor=pointer]':
+          - img [aria-hidden] [ref=f48e81]: dark_mode
+  - generic [ref=f48e1472]: "note: The following Authentication features will stop working when Firebase Dynamic Links shuts down soon: email link authentication for mobile apps, as well as Cordova OAuth support for web apps."

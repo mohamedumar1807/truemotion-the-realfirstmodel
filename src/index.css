@@ -1,195 +1,191 @@
 @import "tailwindcss";
 
 @theme {
-  --color-slate-950: #050505;
-  --color-slate-900: #0f0f0f;
-  --color-slate-850: #141414;
-  --color-slate-800: #1a1a1a;
-  --color-slate-750: #222222;
-  --color-slate-700: #282828;
-  --color-slate-600: #333333;
-  --color-slate-500: #555555;
-  --color-slate-400: #888888;
-  --color-slate-300: #aaaaaa;
-  --color-slate-200: #cccccc;
-  --color-slate-100: #e0e0e0;
-  --color-slate-50: #ffffff;
+  /* TrustMart Warm Paper & Forest Design Tokens */
+  --color-tm-linen: #F7F3EC;
+  --color-tm-paper: #FAF7F2;
+  --color-tm-sand: #EFE8DC;
+  --color-tm-sand-border: #E2D9C8;
+  --color-tm-forest: #162C22;
+  --color-tm-forest-light: #1E3B2E;
+  --color-tm-terracotta: #C2561A;
+  --color-tm-terracotta-hover: #A84712;
+  --color-tm-ink: #1A231E;
+  --color-tm-muted: #5C6660;
+  --color-tm-sage: #E6F2EB;
+  --color-tm-sage-text: #1B5E3A;
+  --color-tm-amber-bg: #FEF5E7;
+  --color-tm-amber-text: #8A5300;
+  --color-tm-red-bg: #FEECEC;
+  --color-tm-red-text: #9E2A2B;
 
-  --color-amber-300: #d6b876;
-  --color-amber-400: #C5A059;
-  --color-amber-500: #C5A059;
-  --color-amber-600: #b38d43;
-  --color-amber-700: #967330;
-  --color-amber-800: #6e5421;
-  --color-amber-900: #3d2f13;
-  --color-amber-950: #1a1408;
-
-  --color-gold: #C5A059;
-  --color-gold-hover: #b8934b;
-  --color-gold-muted: rgba(197, 160, 89, 0.2);
-
-  --font-serif: 'Cinzel', Georgia, serif;
-  --font-luxury: 'Cinzel', Georgia, serif;
-  --font-mono-code: 'JetBrains Mono', 'Space Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-script: 'Caveat', cursive;
+  --font-mono-code: 'JetBrains Mono', monospace;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #080D1A;
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-      radial-gradient(circle at 100% 40%, rgba(15, 23, 42, 0.4) 0%, transparent 50%),
-      radial-gradient(circle at 0% 80%, rgba(197, 160, 89, 0.03) 0%, transparent 40%);
-    background-attachment: fixed;
-    color: #F8FAFC;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #F7F3EC;
+    color: #1A231E;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   }
 
-  .font-luxury {
-    font-family: 'Cinzel', Georgia, serif;
-    letter-spacing: 0.04em;
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
   }
 
-  .font-serif-watch {
-    font-family: 'Cinzel', Georgia, serif;
+  .font-script {
+    font-family: 'Caveat', cursive;
   }
 
   .font-mono-code {
-    font-family: 'JetBrains Mono', 'Space Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Accessible visible focus rings */
+  :focus-visible {
+    outline: 2px solid #C2561A;
+    outline-offset: 2px;
   }
 }
 
-/* Verification Emerald Glows & Tech Styles */
-.glow-emerald-subtle {
-  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.25);
+/* TrustMart Surface & Button Utilities */
+.tm-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5DEC9;
+  border-radius: 1rem;
+  box-shadow: 0 2px 10px rgba(22, 44, 34, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.glow-emerald-border {
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+.tm-card:hover {
+  border-color: #CFC4AC;
+  box-shadow: 0 8px 24px rgba(22, 44, 34, 0.08);
 }
 
-.glow-emerald-pulse {
-  animation: emeraldPulse 2.5s infinite ease-in-out;
+.tm-card-warm {
+  background-color: #FAF7F2;
+  border: 1px solid #E5DEC9;
+  border-radius: 1rem;
 }
 
-@keyframes emeraldPulse {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
-  }
+.tm-btn-primary {
+  background-color: #C2561A;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-/* Royal Gold & Luxury Horological Accents */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #F9F2DB 0%, #E8D28A 25%, #D4AF37 55%, #AA7C11 85%, #DFBF77 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.tm-btn-primary:hover {
+  background-color: #A84712;
 }
 
-.text-gold-subtle {
-  background: linear-gradient(180deg, #FFFFFF 0%, #E8D39E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.tm-btn-forest {
+  background-color: #162C22;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
 }
 
-.text-platinum {
-  background: linear-gradient(180deg, #FFFFFF 0%, #D4D6DE 70%, #A4A7B8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.tm-btn-forest:hover {
+  background-color: #1E3B2E;
 }
 
-.bg-gold-gradient {
-  background: linear-gradient(135deg, #D4AF37 0%, #F5E6B8 35%, #D4AF37 60%, #9B772E 100%);
+.tm-btn-outline {
+  background-color: #FFFFFF;
+  color: #1A231E;
+  border: 1px solid #D6CCB8;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.btn-royal-gold {
-  background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 35%, #C5A059 70%, #A67D28 100%);
-  color: #0A0B0E;
-  font-weight: 700;
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.tm-btn-outline:hover {
+  background-color: #FAF7F2;
+  border-color: #162C22;
 }
 
-.btn-royal-gold:hover {
-  filter: brightness(1.12);
-  box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.7);
-  transform: translateY(-1px);
+/* Subtle paper grain overlay */
+.tm-paper-bg {
+  background-color: #F7F3EC;
+  background-image: radial-gradient(rgba(22, 44, 34, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
-.btn-royal-gold:active {
-  transform: translateY(0);
-  filter: brightness(0.95);
-}
-
-.btn-royal-outline {
-  background: rgba(14, 16, 24, 0.8);
-  border: 1px solid rgba(212, 175, 55, 0.4);
-  color: #E6CA65;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 175, 55, 0.15);
-  transition: all 0.25s ease;
-}
-
-.btn-royal-outline:hover {
-  border-color: rgba(212, 175, 55, 0.8);
-  background: rgba(26, 22, 13, 0.9);
-  color: #FFF;
-  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
-}
-
-.bg-royal-card {
-  background: linear-gradient(180deg, rgba(16, 18, 26, 0.96) 0%, rgba(9, 10, 15, 0.98) 100%);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.08), inset 0 0 12px rgba(212, 175, 55, 0.03);
-}
-
-.bg-royal-card:hover {
-  border-color: rgba(212, 175, 55, 0.45);
-  box-shadow: 0 16px 45px -8px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.12);
-}
-
-.royal-glass {
-  background: rgba(12, 14, 20, 0.88);
-  backdrop-filter: blur(24px);
-  border: 1px solid rgba(212, 175, 55, 0.25);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
-}
-
-.royal-gold-border {
-  border: 1px solid rgba(212, 175, 55, 0.35);
-}
-
-.royal-gold-glow {
-  box-shadow: 0 0 30px rgba(212, 175, 55, 0.22);
-}
-
-/* Guilloché / Horological Micro-Pattern */
-.guilloche-pattern {
-  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Subtle hairline divider */
-.border-hairline {
-  border-color: rgba(212, 175, 55, 0.2);
-}
-
-/* Custom scrollbars for data tables and logs */
+/* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #07080B;
+  background: #F2ECE1;
 }
 ::-webkit-scrollbar-thumb {
-  background: #252219;
+  background: #CFC4AC;
   border-radius: 9999px;
-  border: 1px solid #3d3521;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C5A059;
+  background: #9E9278;
+}
+
+/* ============================================================================
+   WHITE DIALOG BOX THEME (Unifies all modal dialogs to crisp white & TrustMart)
+============================================================================ */
+.fixed.inset-0.z-50 {
+  background-color: rgba(22, 44, 34, 0.52) !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  color: #1A231E !important;
+  border-color: #E2D9C8 !important;
+  box-shadow: 0 24px 60px rgba(22, 44, 34, 0.22) !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full [class*="bg-[#0"],
+.fixed.inset-0.z-50 > div.w-full [class*="bg-[#1"],
+.fixed.inset-0.z-50 > div.w-full [class*="bg-black"],
+.fixed.inset-0.z-50 > div.w-full [class*="bg-gradient-to-"] {
+  background: #FAF7F2 !important;
+  background-image: none !important;
+  border-color: #E2D9C8 !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full .tm-btn-primary {
+  background: #C2561A !important;
+  color: #FFFFFF !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full .tm-btn-forest {
+  background: #162C22 !important;
+  color: #FFFFFF !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full [class*="text-white"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#D8D4CA]"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#E5E5E7]"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#FAF7EE]"] {
+  color: #162C22 !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#8"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#6"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#A69B82]"] {
+  color: #5C6660 !important;
+}
+
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#D4AF37]"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#C5A059]"],
+.fixed.inset-0.z-50 > div.w-full [class*="text-[#E6CA65]"],
+.fixed.inset-0.z-50 > div.w-full .text-gold-gradient {
+  color: #C2561A !important;
+  -webkit-text-fill-color: #C2561A !important;
+  background: none !important;
 }

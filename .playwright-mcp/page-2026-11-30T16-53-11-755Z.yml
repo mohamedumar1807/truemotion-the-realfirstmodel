@@ -1,0 +1,194 @@
+- generic [ref=f38e4]:
+  - link "Skip to main content" [ref=f38e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f38e7]:
+    - generic [ref=f38e8]:
+      - navigation "Firebase Console products" [ref=f38e10]:
+        - heading [level=2] [ref=f38e11]:
+          - link "Firebase console (Go to project list)" [ref=f38e12] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f38e15]
+        - generic [ref=f38e19]:
+          - img [aria-hidden] [ref=f38e20]: search
+          - combobox "Search products and features" [ref=f38e21]
+        - link "Project Overview" [ref=f38e23] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f38e24]: gmp_nav20_overview
+        - menu [ref=f38e26]:
+          - menuitem "Settings" [expanded] [active] [ref=f38e27]:
+            - generic [ref=f38e28] [cursor=pointer]:
+              - img [aria-hidden] [ref=f38e29]: settings
+              - generic [ref=f38e30]: Settings
+              - img [aria-hidden] [ref=f38e31]: chevron_right
+            - menu [ref=f38e314]:
+              - menuitem [ref=f38e315]:
+                - link "General" [ref=f38e316] [cursor=pointer]:
+                  - /url: "#"
+              - menuitem [ref=f38e318]:
+                - link "Usage and billing" [ref=f38e319] [cursor=pointer]:
+                  - /url: "#"
+              - menuitem [ref=f38e321]:
+                - link "Integrations" [ref=f38e322] [cursor=pointer]:
+                  - /url: "#"
+              - menuitem [ref=f38e324]:
+                - link "Service accounts" [ref=f38e325] [cursor=pointer]:
+                  - /url: "#"
+              - menuitem [ref=f38e327]:
+                - link "Data privacy" [ref=f38e328] [cursor=pointer]:
+                  - /url: "#"
+              - menuitem [ref=f38e330]:
+                - link "Users and permissions" [ref=f38e331] [cursor=pointer]:
+                  - /url: "#"
+              - menuitem [ref=f38e333]:
+                - link "Alerts" [ref=f38e334] [cursor=pointer]:
+                  - /url: "#"
+      - separator [ref=f38e32]
+      - generic [ref=f38e33]:
+        - generic [ref=f38e34]: Project shortcuts
+        - group "Project shortcuts" [ref=f38e35]:
+          - link "App Check" [ref=f38e37] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f38e38]: gmp_app_check
+            - generic [ref=f38e40]:
+              - button "Hide App Check" [ref=f38e41]
+              - button "Pin App Check" [ref=f38e42]
+          - link "Firestore" [ref=f38e44] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f38e45]: gmp_firestore
+            - generic [ref=f38e47]:
+              - button "Hide Firestore" [ref=f38e48]
+              - button "Pin Firestore" [ref=f38e49]
+          - link "Authentication" [ref=f38e51] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f38e52]: gmp_nav20_auth
+            - generic [ref=f38e54]:
+              - button "Hide Authentication" [ref=f38e55]
+              - button "Pin Authentication" [ref=f38e56]
+      - separator [ref=f38e57]
+      - generic [ref=f38e58]:
+        - generic [ref=f38e59]: Product categories
+        - menu "Product categories" [ref=f38e60]:
+          - menuitem "Databases & Storage" [ref=f38e61]:
+            - generic [ref=f38e62] [cursor=pointer]:
+              - generic [ref=f38e63]: Databases & Storage
+              - img [aria-hidden] [ref=f38e64]: chevron_right
+          - menuitem "Security" [ref=f38e65]:
+            - generic [ref=f38e66] [cursor=pointer]:
+              - generic [ref=f38e67]: Security
+              - img [aria-hidden] [ref=f38e68]: chevron_right
+          - menuitem "AI services" [ref=f38e69]:
+            - generic [ref=f38e70] [cursor=pointer]:
+              - generic [ref=f38e71]: AI services
+              - img [aria-hidden] [ref=f38e72]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f38e73]:
+            - generic [ref=f38e74] [cursor=pointer]:
+              - generic [ref=f38e75]: Hosting & Serverless
+              - img [aria-hidden] [ref=f38e76]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f38e77]:
+            - generic [ref=f38e78] [cursor=pointer]:
+              - generic [ref=f38e79]: DevOps & Engagement
+              - img [aria-hidden] [ref=f38e80]: chevron_right
+          - menuitem "Analytics" [ref=f38e81]:
+            - generic [ref=f38e82] [cursor=pointer]:
+              - generic [ref=f38e83]: Analytics
+              - img [aria-hidden] [ref=f38e84]: chevron_right
+    - generic [ref=f38e85]:
+      - separator [ref=f38e86]
+      - 'group "Billing plan: Spark" [ref=f38e87]':
+        - generic [ref=f38e88]:
+          - generic "Billing plan name" [ref=f38e89]:
+            - generic [ref=f38e90]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f38e91]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f38e93]:
+          - generic [ref=f38e94]:
+            - generic [ref=f38e95]: Upgrade
+            - generic [ref=f38e96]: New
+          - tooltip [aria-hidden] [ref=f38e101]
+      - separator [ref=f38e104]
+      - button "Toggle navigation sidebar" [expanded] [ref=f38e106] [cursor=pointer]:
+        - img [aria-hidden] [ref=f38e107]: chevron_left
+  - banner:
+    - button "businesss model 1 (Open select project menu)" [ref=f38e113] [cursor=pointer]:
+      - text: businesss model 1
+      - img [aria-hidden] [ref=f38e114]: arrow_drop_down
+  - main [ref=f38e117]:
+    - generic [ref=f38e120]:
+      - region "Product header" [ref=f38e122]:
+        - generic [ref=f38e124]:
+          - heading "Authentication with Identity Platform Popover explaining Firebase and Identity platform partnership Ask Gemini to help integrate and use Authentication" [level=2] [ref=f38e128]:
+            - generic [ref=f38e129]:
+              - generic [ref=f38e130]: Authentication
+              - generic [ref=f38e131]:
+                - generic [ref=f38e132]: with Identity Platform
+                - button "Popover explaining Firebase and Identity platform partnership" [ref=f38e140]:
+                  - img [aria-hidden] [ref=f38e141]: help
+                - button [ref=f38e144]:
+                  - generic [ref=f38e146]:
+                    - img [aria-hidden] [ref=f38e147]: spark
+                    - text: Ask Gemini to help integrate and use Authentication
+          - tablist "Authentication features" [ref=f38e153]:
+            - generic [ref=f38e156]:
+              - tab "Users" [ref=f38e157] [cursor=pointer]
+              - 'tab "Selected Tab: Sign-in method" [selected] [ref=f38e163] [cursor=pointer]':
+                - generic [ref=f38e165]: Sign-in method
+              - tab "Templates" [ref=f38e169] [cursor=pointer]
+              - tab "Usage" [ref=f38e175] [cursor=pointer]
+              - tab "Settings" [ref=f38e181] [cursor=pointer]
+      - generic [ref=f38e189]:
+        - heading "Sign-in providers" [level=3] [ref=f38e194]
+        - generic [ref=f38e197]:
+          - button "Add new provider" [ref=f38e200]
+          - table "Sign-in providers" [ref=f38e204]:
+            - rowgroup [ref=f38e205]:
+              - row [ref=f38e206]:
+                - columnheader "Provider" [ref=f38e207]
+                - columnheader "Status" [ref=f38e208]
+                - columnheader [aria-hidden] [ref=f38e209]:
+                  - generic [ref=f38e210]: Edit
+            - rowgroup [ref=f38e211]:
+              - row "Edit email and password provider configuration" [ref=f38e212]:
+                - cell "Email/Password" [ref=f38e213]
+                - cell [ref=f38e218]:
+                  - generic [ref=f38e219]:
+                    - img [aria-hidden] [ref=f38e220]: check_circle
+                    - text: Enabled
+                - cell [aria-hidden] [ref=f38e221]:
+                  - img [aria-hidden] [ref=f38e222]: edit
+              - row "Edit google provider configuration" [ref=f38e223]:
+                - cell "Google" [ref=f38e224]
+                - cell [ref=f38e232]:
+                  - generic [ref=f38e233]:
+                    - img [aria-hidden] [ref=f38e234]: check_circle
+                    - text: Enabled
+                - cell [aria-hidden] [ref=f38e235]:
+                  - img [aria-hidden] [ref=f38e236]: edit
+        - heading "Advanced" [level=3] [ref=f38e241]
+        - generic [ref=f38e243]:
+          - generic [ref=f38e244]:
+            - heading "SMS Multi-factor Authentication" [level=4] [ref=f38e245]
+            - paragraph [ref=f38e247]: "Status: Disabled"
+            - paragraph [ref=f38e248]:
+              - text: Allow your users to add an extra layer of security to their account. Once enabled, integrated and configured, users can sign in to their account in two steps, using SMS.
+              - link "Learn more about SMS multi-factor authentication (opens in new tab)" [ref=f38e249] [cursor=pointer]:
+                - /url: https://firebase.google.com/docs/auth?hl=en&authuser=0#multi-factor
+                - text: Learn more open_in_new
+          - button "change sms multi-factor authentication setting" [ref=f38e251]:
+            - generic [ref=f38e252]: Change
+  - generic "Gemini in Firebase" [ref=f38e255]:
+    - generic [ref=f38e256]:
+      - generic [ref=f38e257]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f38e265] [cursor=pointer]'
+        - button "Open alerts" [ref=f38e269] [cursor=pointer]:
+          - img [aria-hidden] [ref=f38e270]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f38e278] [cursor=pointer]:
+          - img [aria-hidden] [ref=f38e280]: spark
+        - button "Help" [ref=f38e283] [cursor=pointer]:
+          - img [aria-hidden] [ref=f38e284]: contact_support
+        - separator [ref=f38e287]
+        - button "Activate Cloud Shell" [ref=f38e288] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f38e294]
+        - button "Toggle Learn Panel" [ref=f38e297] [cursor=pointer]:
+          - img [aria-hidden] [ref=f38e298]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f38e302] [cursor=pointer]':
+        - img [aria-hidden] [ref=f38e303]: dark_mode

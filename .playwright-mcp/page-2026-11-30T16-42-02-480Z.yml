@@ -1,0 +1,233 @@
+- generic:
+  - generic:
+    - generic:
+      - generic:
+        - generic [aria-hidden]:
+          - link:
+            - /url: "#main"
+            - generic: Skip to content
+        - generic [aria-hidden]:
+          - banner:
+            - generic:
+              - generic:
+                - link:
+                  - /url: /dashboard/org/qljktyqngxutkeviudgr
+                  - generic: Back to organization home
+                - generic:
+                  - generic:
+                    - link:
+                      - /url: /dashboard/org/qljktyqngxutkeviudgr
+                      - generic: mohamedumar1807's Org
+                    - link:
+                      - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                      - generic: Free
+                    - button
+                  - generic:
+                    - generic:
+                      - link:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - generic: mohamedumar1807's Project
+                      - button
+                    - generic:
+                      - link:
+                        - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - generic: main
+                        - generic: Production
+                      - button
+                - generic:
+                  - button:
+                    - generic: Connect
+              - generic:
+                - button:
+                  - generic: Feedback
+                - generic:
+                  - button:
+                    - generic:
+                      - paragraph: Search...
+                    - generic [aria-hidden]:
+                      - generic: Ctrl K
+                  - button:
+                    - generic: Help
+                  - generic:
+                    - button:
+                      - generic: Advisor Center
+                  - button:
+                    - generic: SQL Editor
+                  - button:
+                    - generic: AI Assistant
+                - button
+        - generic:
+          - generic [aria-hidden]:
+            - generic:
+              - generic:
+                - generic:
+                  - navigation:
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                            - generic: Compute
+                            - generic: New
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+                            - generic: Advisors
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+                    - generic:
+                      - list:
+                        - listitem:
+                          - link:
+                            - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+                - generic:
+                  - generic:
+                    - button
+          - generic:
+            - generic:
+              - generic:
+                - main:
+                  - generic:
+                    - generic:
+                      - generic [aria-hidden]:
+                        - generic:
+                          - generic:
+                            - generic:
+                              - generic:
+                                - heading [level=4]: SQL Editor
+                              - generic:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - generic: Search queries
+                                          - textbox:
+                                            - /placeholder: Search queries...
+                                          - button
+                                      - button
+                                    - generic:
+                                      - button:
+                                        - generic: Shared
+                                    - generic:
+                                      - button:
+                                        - generic: Favorites
+                                    - generic:
+                                      - button [expanded]:
+                                        - generic: PRIVATE
+                                    - generic:
+                                      - button:
+                                        - generic: Logs
+                                    - generic:
+                                      - button [expanded]:
+                                        - generic: Reference
+                                      - generic:
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/sql/templates
+                                          - text: templates
+                                        - link:
+                                          - /url: /dashboard/project/iafudpohsfiwszqivftv/sql/examples
+                                          - text: examples
+                                  - generic:
+                                    - link:
+                                      - /url: /dashboard/project/iafudpohsfiwszqivftv/observability/connections
+                                      - generic: View running queries
+                      - separator [aria-hidden]
+                      - generic:
+                        - generic:
+                          - main:
+                            - generic:
+                              - generic:
+                                - generic [aria-hidden]:
+                                  - button:
+                                    - generic: Collapse sidebar
+                                  - tablist:
+                                    - generic:
+                                      - generic:
+                                        - tab [selected]:
+                                          - generic: New
+                                        - button
+                                - status
+                              - generic [aria-hidden]:
+                                - generic:
+                                  - generic:
+                                    - generic:
+                                      - button
+                                      - button
+                                      - button
+                                    - generic:
+                                      - button:
+                                        - generic: Database
+                                      - generic:
+                                        - button [disabled]:
+                                          - generic: Save
+                                          - generic [aria-hidden]:
+                                            - generic: Ctrl S
+                                        - button:
+                                          - generic: Run
+                                          - generic [aria-hidden]:
+                                            - generic: Ctrl ↵
+                                  - generic:
+                                    - separator
+                                    - generic:
+                                      - generic:
+                                        - generic:
+                                          - tablist:
+                                            - generic:
+                                              - tab [selected]:
+                                                - generic: Results
+                                              - tab:
+                                                - generic: Chart
+                                          - generic:
+                                            - paragraph:
+                                              - text: Click
+                                              - code: Run
+                                              - text: to execute your query
+  - region "Notifications alt+T"
+  - dialog "Snippets no longer save automatically" [ref=f35e2592]:
+    - generic [ref=f35e2593]:
+      - heading "Snippets no longer save automatically" [level=2] [ref=f35e2594]
+      - paragraph [ref=f35e2595]: The SQL Editor now saves your snippets only when you save them.
+    - list [ref=f35e2598]:
+      - listitem [ref=f35e2599]:
+        - text: Save with the Save button next to Run, or with
+        - generic [ref=f35e2600]: Ctrl S
+      - listitem [ref=f35e2601]: Tabs with unsaved edits show a dot
+      - listitem [ref=f35e2602]: Closing a tab with unsaved edits discards them
+    - button "Understood" [active] [ref=f35e2604] [cursor=pointer]
+    - button "Close" [ref=f35e2606]

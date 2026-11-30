@@ -1,0 +1,197 @@
+- generic [ref=f35e1]:
+  - generic [ref=f35e360]:
+    - link "Skip to content" [ref=f35e362] [cursor=pointer]:
+      - /url: "#main"
+    - banner [ref=f35e365]:
+      - generic [ref=f35e366]:
+        - generic [ref=f35e367]:
+          - link "Supabase Back to organization home" [ref=f35e368] [cursor=pointer]:
+            - /url: /dashboard/org/qljktyqngxutkeviudgr
+            - img "Supabase" [ref=f35e369]
+            - generic [ref=f35e370]: Back to organization home
+          - generic [ref=f35e371]:
+            - generic [ref=f35e375]:
+              - link "mohamedumar1807's Org" [ref=f35e376] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr
+              - link "Upgrade from the Free plan" [ref=f35e388] [cursor=pointer]:
+                - /url: /dashboard/org/qljktyqngxutkeviudgr/billing?panel=subscriptionPlan&source=org_plan_badge
+                - generic [ref=f35e389]: Free
+              - button "Show organizations" [ref=f35e390] [cursor=pointer]
+            - generic [ref=f35e395]:
+              - generic [ref=f35e399]:
+                - link "mohamedumar1807's Project" [ref=f35e400] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv
+                - button "Show organization projects" [ref=f35e405] [cursor=pointer]
+              - generic [ref=f35e923]:
+                - link "main Production" [ref=f35e924] [cursor=pointer]:
+                  - /url: /dashboard/project/iafudpohsfiwszqivftv
+                  - generic "main" [ref=f35e925]
+                  - generic [ref=f35e926]: Production
+                - button "Show project branches" [ref=f35e927] [cursor=pointer]
+          - button "Connect" [ref=f35e415] [cursor=pointer]
+        - generic [ref=f35e420]:
+          - button "Feedback" [ref=f35e421] [cursor=pointer]
+          - generic [ref=f35e423]:
+            - button [ref=f35e424] [cursor=pointer]:
+              - paragraph [ref=f35e429]: Search...
+              - generic [ref=f35e431]: Ctrl K
+            - button "Help" [ref=f35e432] [cursor=pointer]
+            - button "Advisor Center" [ref=f35e439] [cursor=pointer]
+            - button "SQL Editor" [ref=f35e444] [cursor=pointer]
+            - button "AI Assistant" [ref=f35e449] [cursor=pointer]
+          - button [ref=f35e457] [cursor=pointer]:
+            - img "mohamedumar1807" [ref=f35e459]
+    - generic [ref=f35e460]:
+      - generic [ref=f35e464]:
+        - navigation [ref=f35e466]:
+          - list [ref=f35e468]:
+            - listitem [ref=f35e469]:
+              - link "Project Overview" [ref=f35e470] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv
+            - listitem [ref=f35e473]:
+              - link "Table Editor" [ref=f35e474] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/editor
+            - listitem [ref=f35e477]:
+              - link "SQL Editor" [ref=f35e478] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/sql
+          - list [ref=f35e482]:
+            - listitem [ref=f35e483]:
+              - link "Database" [ref=f35e484] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/database/schemas
+            - listitem [ref=f35e489]:
+              - link "Authentication" [ref=f35e490] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/auth/users
+            - listitem [ref=f35e493]:
+              - link "Storage" [ref=f35e494] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/storage/files
+            - listitem [ref=f35e497]:
+              - link "Edge Functions" [ref=f35e498] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/functions
+            - listitem [ref=f35e504]:
+              - link "Compute New" [ref=f35e505] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/compute
+                - generic [ref=f35e508]: Compute
+                - generic [ref=f35e509]: New
+            - listitem [ref=f35e510]:
+              - link "Realtime" [ref=f35e511] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/realtime/inspector
+          - list [ref=f35e515]:
+            - listitem [ref=f35e516]:
+              - link "Advisors" [ref=f35e517] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/advisors/health
+            - listitem [ref=f35e521]:
+              - link "Observability" [ref=f35e522] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/observability
+            - listitem [ref=f35e531]:
+              - link "Logs" [ref=f35e532] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/logs
+            - listitem [ref=f35e534]:
+              - link "Integrations" [ref=f35e535] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/integrations
+          - list [ref=f35e540]:
+            - listitem [ref=f35e541]:
+              - link "Project Settings" [ref=f35e542] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/settings/general
+        - button "Sidebar control" [ref=f35e548] [cursor=pointer]
+      - main [ref=f35e555]:
+        - generic [ref=f35e2612]:
+          - generic [ref=f35e2616]:
+            - heading "SQL Editor" [level=4] [ref=f35e2618]
+            - generic [ref=f35e2620]:
+              - generic [ref=f35e2621]:
+                - generic [ref=f35e2622]:
+                  - generic [ref=f35e2624]:
+                    - generic [ref=f35e2625]: Search queries
+                    - textbox "Search queries..." [ref=f35e2626]
+                    - button [ref=f35e2627]
+                  - button "Create a new query" [ref=f35e2634] [cursor=pointer]
+                - button "Shared" [ref=f35e2639]
+                - button "Favorites" [ref=f35e2645]
+                - generic [ref=f35e2650]:
+                  - button "PRIVATE" [expanded] [ref=f35e2651]
+                  - tree "private-snippets" [ref=f35e2796]:
+                    - generic "Untitled query" [ref=f35e2797] [cursor=pointer]
+                - button "Logs" [ref=f35e2662]
+                - generic [ref=f35e2667]:
+                  - button "Reference" [expanded] [ref=f35e2668]
+                  - generic [ref=f35e2672]:
+                    - link "templates" [ref=f35e2673] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/sql/templates
+                    - link "examples" [ref=f35e2676] [cursor=pointer]:
+                      - /url: /dashboard/project/iafudpohsfiwszqivftv/sql/examples
+              - link "View running queries" [ref=f35e2681] [cursor=pointer]:
+                - /url: /dashboard/project/iafudpohsfiwszqivftv/observability/connections
+          - separator [ref=f35e2683]
+          - main [ref=f35e2694]:
+            - generic [ref=f35e2695]:
+              - generic [ref=f35e2696]:
+                - generic [ref=f35e2697]:
+                  - button "Collapse sidebar" [ref=f35e2698]
+                  - tablist [ref=f35e2703]:
+                    - generic [ref=f35e2704]:
+                      - generic [ref=f35e2807]:
+                        - generic [ref=f35e2808]:
+                          - tab "Untitled query" [selected] [ref=f35e2809] [cursor=pointer]
+                          - button "Close tab" [ref=f35e2822] [cursor=pointer]
+                        - separator [ref=f35e2826]
+                      - button [ref=f35e2827]
+                - status [ref=f35e2717]
+              - generic [ref=f35e2719]:
+                - generic [ref=f35e2720]:
+                  - generic [ref=f35e2829]: Unsaved edits
+                  - generic [ref=f35e2721]:
+                    - button "More actions" [ref=f35e2722] [cursor=pointer]
+                    - button "Add to favorites" [ref=f35e2728] [cursor=pointer]
+                    - button "Prettify SQL" [ref=f35e2732] [cursor=pointer]
+                  - generic [ref=f35e2735]:
+                    - 'button "Query source: Database" [ref=f35e2736] [cursor=pointer]':
+                      - generic [ref=f35e2742]: Database
+                    - generic [ref=f35e2746]:
+                      - button "Save" [ref=f35e2830] [cursor=pointer]:
+                        - generic [ref=f35e2833]: Ctrl S
+                      - button "Run" [ref=f35e2747] [cursor=pointer]:
+                        - generic [ref=f35e2834]: Ctrl ↵
+                - generic [ref=f35e2751]:
+                  - code [ref=f35e2759]:
+                    - generic [ref=f35e2760]:
+                      - generic [aria-hidden] [ref=f35e2762]:
+                        - generic [ref=f35e2835]: "66"
+                        - generic [ref=f35e2837]: "67"
+                        - generic [ref=f35e2839]: "68"
+                        - generic [ref=f35e2841]: "69"
+                        - generic [ref=f35e2843]: "70"
+                        - generic [ref=f35e2845]: "71"
+                        - generic [ref=f35e2847]: "72"
+                        - generic [ref=f35e2849]: "73"
+                        - generic [ref=f35e2851]: "74"
+                        - generic [ref=f35e2853]: "75"
+                      - generic [aria-hidden] [ref=f35e2770]:
+                        - generic [ref=f35e2867]: WITH CHECK (bucket_id = 'investigation-attachments');
+                        - generic [ref=f35e2870]: "-- investigation-attachments: Allow authenticated SELECT"
+                        - generic [ref=f35e2872]: CREATE POLICY "Allow authenticated read on investigation-attachments"
+                        - generic [ref=f35e2874]: ON storage.objects FOR SELECT
+                        - generic [ref=f35e2876]: TO authenticated
+                        - generic [ref=f35e2878]: USING (bucket_id = 'investigation-attachments');
+                        - generic [ref=f35e2881]: "-- Verify all policies"
+                        - generic [ref=f35e2883]: SELECT policyname, cmd, roles::text, qual::text FROM pg_policies WHERE tablename = 'objects' AND schemaname = 'storage' ORDER BY policyname;
+                      - textbox "Editor content" [active] [ref=f35e2773]: TO authenticated USING (bucket_id = 'investigation-attachments'); -- Verify all policies SELECT policyname, cmd, roles::text, qual::text FROM pg_policies WHERE tablename = 'objects' AND schemaname = 'storage' ORDER BY policyname;
+                  - separator [ref=f35e2774]
+                  - generic [ref=f35e2785]:
+                    - tablist [ref=f35e2786]:
+                      - generic [ref=f35e2787]:
+                        - tab "Results" [selected] [ref=f35e2788] [cursor=pointer]
+                        - tab "Chart" [ref=f35e2790] [cursor=pointer]
+                      - generic [ref=f35e2887]:
+                        - button "0 rows" [ref=f35e2888]:
+                          - paragraph [ref=f35e2889]:
+                            - generic [ref=f35e2890]: 0 rows
+                        - button "Export" [disabled]
+                    - generic [ref=f35e2891]:
+                      - paragraph [ref=f35e2893]: "Error: Failed to run sql query: ERROR: 42501: must be owner of table objects"
+                      - group [ref=f35e2895]:
+                        - button "Debug with Assistant" [ref=f35e2896] [cursor=pointer]
+                        - button "More actions" [ref=f35e2904] [cursor=pointer]
+  - region "Notifications alt+T"
+  - generic [ref=f35e2795]:
+    - alert
+    - alert

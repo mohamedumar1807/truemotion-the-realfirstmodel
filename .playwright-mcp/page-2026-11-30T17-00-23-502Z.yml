@@ -1,0 +1,215 @@
+- generic [ref=f48e4]:
+  - link "Skip to main content" [ref=f48e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f48e88]:
+    - generic [ref=f48e89]:
+      - navigation "Firebase Console products" [ref=f48e91]:
+        - heading [level=2] [ref=f48e92]:
+          - link "Firebase console (Go to project list)" [ref=f48e93] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f48e96]
+        - generic [ref=f48e100]:
+          - img [aria-hidden] [ref=f48e101]: search
+          - combobox "Search products and features" [ref=f48e102]
+        - link "Project Overview" [ref=f48e104] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f48e105]: gmp_nav20_overview
+        - menu [ref=f48e107]:
+          - menuitem "Settings" [ref=f48e108]:
+            - generic [ref=f48e109] [cursor=pointer]:
+              - img [aria-hidden] [ref=f48e110]: settings
+              - generic [ref=f48e111]: Settings
+              - img [aria-hidden] [ref=f48e112]: chevron_right
+      - separator [ref=f48e113]
+      - generic [ref=f48e114]:
+        - generic [ref=f48e115]: Project shortcuts
+        - group "Project shortcuts" [ref=f48e116]:
+          - link "Authentication" [ref=f48e118] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e119]: gmp_nav20_auth
+            - generic [ref=f48e121]:
+              - button "Hide Authentication" [ref=f48e122]
+              - button "Pin Authentication" [ref=f48e123]
+          - link "Storage" [ref=f48e125] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e126]: gmp_nav20_storage
+            - generic [ref=f48e128]:
+              - button "Hide Storage" [ref=f48e129]
+              - button "Pin Storage" [ref=f48e130]
+          - link "Firestore" [ref=f48e132] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f48e133]: gmp_firestore
+            - generic [ref=f48e135]:
+              - button "Hide Firestore" [ref=f48e136]
+              - button "Pin Firestore" [ref=f48e137]
+      - separator [ref=f48e138]
+      - generic [ref=f48e139]:
+        - generic [ref=f48e140]: Product categories
+        - menu "Product categories" [ref=f48e141]:
+          - menuitem "Databases & Storage" [ref=f48e142]:
+            - generic [ref=f48e143] [cursor=pointer]:
+              - generic [ref=f48e144]: Databases & Storage
+              - img [aria-hidden] [ref=f48e145]: chevron_right
+          - menuitem "Security" [ref=f48e146]:
+            - generic [ref=f48e147] [cursor=pointer]:
+              - generic [ref=f48e148]: Security
+              - img [aria-hidden] [ref=f48e149]: chevron_right
+          - menuitem "AI services" [ref=f48e150]:
+            - generic [ref=f48e151] [cursor=pointer]:
+              - generic [ref=f48e152]: AI services
+              - img [aria-hidden] [ref=f48e153]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f48e154]:
+            - generic [ref=f48e155] [cursor=pointer]:
+              - generic [ref=f48e156]: Hosting & Serverless
+              - img [aria-hidden] [ref=f48e157]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f48e158]:
+            - generic [ref=f48e159] [cursor=pointer]:
+              - generic [ref=f48e160]: DevOps & Engagement
+              - img [aria-hidden] [ref=f48e161]: chevron_right
+          - menuitem "Analytics" [ref=f48e162]:
+            - generic [ref=f48e163] [cursor=pointer]:
+              - generic [ref=f48e164]: Analytics
+              - img [aria-hidden] [ref=f48e165]: chevron_right
+    - generic [ref=f48e166]:
+      - separator [ref=f48e167]
+      - 'group "Billing plan: Spark" [ref=f48e168]':
+        - generic [ref=f48e169]:
+          - generic "Billing plan name" [ref=f48e170]:
+            - generic [ref=f48e171]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f48e172]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f48e174]:
+          - generic [ref=f48e175]:
+            - generic [ref=f48e176]: Upgrade
+            - generic [ref=f48e177]: New
+          - tooltip [aria-hidden] [ref=f48e182]
+      - separator [ref=f48e185]
+      - button "Toggle navigation sidebar" [expanded] [ref=f48e187] [cursor=pointer]:
+        - img [aria-hidden] [ref=f48e188]: chevron_left
+  - banner:
+    - button "TrueMotionqc (Open select project menu)" [ref=f48e192] [cursor=pointer]:
+      - text: TrueMotionqc
+      - img [aria-hidden] [ref=f48e193]: arrow_drop_down
+  - main [ref=f48e14]:
+    - generic [ref=f48e196]:
+      - region "Product header" [ref=f48e305]:
+        - generic [ref=f48e307]:
+          - heading "Authentication" [level=2] [ref=f48e311]
+          - tablist "Authentication features" [ref=f48e315]:
+            - generic [ref=f48e318]:
+              - tab "Users" [ref=f48e1104] [cursor=pointer]
+              - 'tab "Selected Tab: Sign-in method" [selected] [ref=f48e1105] [cursor=pointer]':
+                - generic [ref=f48e327]: Sign-in method
+              - tab "Templates" [ref=f48e1004] [cursor=pointer]
+              - tab "Usage" [ref=f48e337] [cursor=pointer]
+              - tab "Settings" [ref=f48e862] [cursor=pointer]
+      - generic [ref=f48e1108]:
+        - heading "Sign-in providers" [level=3] [ref=f48e1113]
+        - generic [ref=f48e1119]:
+          - heading "Get started with Firebase Auth by adding your first sign-in method" [level=3] [ref=f48e1121]
+          - generic [ref=f48e1122]:
+            - region "Native providers" [ref=f48e1123]:
+              - list [ref=f48e1126]:
+                - listitem [ref=f48e1127]:
+                  - button [ref=f48e1128]:
+                    - button "Email/Password" [active] [ref=f48e1129] [cursor=pointer]
+                - listitem [ref=f48e1136]:
+                  - button [ref=f48e1137]:
+                    - button "Phone" [ref=f48e1138] [cursor=pointer]
+                - listitem [ref=f48e1146]:
+                  - button [ref=f48e1147]:
+                    - button "Anonymous" [ref=f48e1148] [cursor=pointer]
+            - region "Additional providers" [ref=f48e1155]:
+              - list [ref=f48e1158]:
+                - listitem [ref=f48e1159]:
+                  - button [ref=f48e1160]:
+                    - button "Google" [ref=f48e1161] [cursor=pointer]
+                - listitem [ref=f48e1171]:
+                  - button [ref=f48e1172]:
+                    - button "Facebook" [ref=f48e1173] [cursor=pointer]
+                - listitem [ref=f48e1180]:
+                  - button [ref=f48e1181]:
+                    - button "Play Games" [ref=f48e1182] [cursor=pointer]
+                - listitem [ref=f48e1196]:
+                  - button [ref=f48e1197]:
+                    - button "Game Center" [ref=f48e1198] [cursor=pointer]
+                - listitem [ref=f48e1202]:
+                  - button [ref=f48e1203]:
+                    - button "Apple" [ref=f48e1204] [cursor=pointer]
+                - listitem [ref=f48e1208]:
+                  - button [ref=f48e1209]:
+                    - button "GitHub" [ref=f48e1210] [cursor=pointer]
+                - listitem [ref=f48e1214]:
+                  - button [ref=f48e1215]:
+                    - button "Microsoft" [ref=f48e1216] [cursor=pointer]
+                - listitem [ref=f48e1227]:
+                  - button [ref=f48e1228]:
+                    - button "Twitter" [ref=f48e1229] [cursor=pointer]
+                - listitem [ref=f48e1236]:
+                  - button [ref=f48e1237]:
+                    - button "Yahoo" [ref=f48e1238] [cursor=pointer]
+            - region "Custom providers" [ref=f48e1247]:
+              - list [ref=f48e1250]:
+                - listitem [ref=f48e1251]:
+                  - button [ref=f48e1252]:
+                    - button "OpenID Connect" [ref=f48e1253] [cursor=pointer]:
+                      - generic [ref=f48e1254]:
+                        - img [aria-hidden] [ref=f48e1256]: lock
+                        - generic [ref=f48e1257]: OpenID Connect
+                    - tooltip [aria-hidden] [ref=f48e1258]:
+                      - generic [ref=f48e1260]:
+                        - generic [ref=f48e1261]:
+                          - text: Upgrade to Firebase Auth with Identity Platform to access this feature.
+                          - link [ref=f48e1262] [cursor=pointer]:
+                            - /url: https://firebase.google.com/docs/auth?hl=en&authuser=0#identity-platform
+                            - text: Learn more open_in_new
+                        - button [ref=f48e1263]:
+                          - generic [ref=f48e1264]: Upgrade
+                - listitem [ref=f48e1269]:
+                  - button [ref=f48e1270]:
+                    - button "SAML" [ref=f48e1271] [cursor=pointer]:
+                      - generic [ref=f48e1272]:
+                        - img [aria-hidden] [ref=f48e1274]: lock
+                        - generic [ref=f48e1275]: SAML
+                    - tooltip [aria-hidden] [ref=f48e1276]:
+                      - generic [ref=f48e1278]:
+                        - generic [ref=f48e1279]:
+                          - text: Upgrade to Firebase Auth with Identity Platform to access this feature.
+                          - link [ref=f48e1280] [cursor=pointer]:
+                            - /url: https://firebase.google.com/docs/auth?hl=en&authuser=0#identity-platform
+                            - text: Learn more open_in_new
+                        - button [ref=f48e1281]:
+                          - generic [ref=f48e1282]: Upgrade
+        - heading "Advanced" [level=3] [ref=f48e1291]
+        - generic [ref=f48e1294]:
+          - heading "SMS Multi-factor Authentication" [level=4] [ref=f48e1295]:
+            - img [aria-hidden] [ref=f48e1297]: lock
+          - paragraph [ref=f48e1299]:
+            - text: Allow your users to add an extra layer of security to their account. Once enabled, integrated and configured, users can sign in to their account in two steps, using SMS.
+            - link "Learn more about SMS multi-factor authentication (opens in new tab)" [ref=f48e1300] [cursor=pointer]:
+              - /url: https://firebase.google.com/docs/auth?hl=en&authuser=0#multi-factor
+              - text: Learn more open_in_new
+          - status [ref=f48e1304]:
+            - img [aria-hidden] [ref=f48e1305]: star
+            - generic [ref=f48e1306]: "tip:"
+            - generic [ref=f48e1308]:
+              - generic [ref=f48e1309]: MFA and other advanced features are available with Identity Platform, Google Cloud's complete customer identity solution built in partnership with Firebase. This upgrade is available on both the Spark and Blaze plans.
+              - button "Upgrade to Firebase Auth with Identity Platform" [ref=f48e1311]:
+                - generic [ref=f48e1312]: Upgrade to enable
+  - generic "Gemini in Firebase" [ref=f48e33]:
+    - generic [ref=f48e34]:
+      - generic [ref=f48e35]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f48e43] [cursor=pointer]'
+        - button "Open alerts" [ref=f48e47] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e48]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f48e56] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e58]: spark
+        - button "Help" [ref=f48e61] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e62]: contact_support
+        - separator [ref=f48e65]
+        - button "Activate Cloud Shell" [ref=f48e66] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f48e72]
+        - button "Toggle Learn Panel" [ref=f48e75] [cursor=pointer]:
+          - img [aria-hidden] [ref=f48e76]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f48e80] [cursor=pointer]':
+        - img [aria-hidden] [ref=f48e81]: dark_mode

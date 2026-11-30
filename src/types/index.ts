@@ -1,13 +1,21 @@
-export type UserRole = 'admin' | 'seller' | 'customer';
+export type UserRole = 'admin' | 'seller' | 'customer' | 'investigator' | 'ai_analyst';
+
+export type AdminSubRole = 'Super Admin' | 'Verification Admin' | 'Complaint Admin' | 'Finance Admin';
 
 export interface User {
   userId: string;
   name: string;
   email: string;
   role: UserRole;
+  roles?: UserRole[];              // Legacy — kept for backward compat; prefer `role`
+  availableRoles?: UserRole[];     // Portals this user can log in to (e.g. customer + seller)
+  adminSubRole?: AdminSubRole;
   phone?: string;
   avatar?: string;
   status: 'Active' | 'Suspended';
+  mfaEnabled?: boolean;
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
 }
 
 export interface Seller {
@@ -15,6 +23,8 @@ export interface Seller {
   userId: string;
   businessName: string;
   gstin?: string;
+  aadhaarNumberMasked?: string;   // Stored masked: "XXXX XXXX 1234"
+  panNumber?: string;             // PAN in standard format: "ABCDE1234F"
   address: string;
   payoutDetails: {
     bankName: string;
@@ -23,6 +33,14 @@ export interface Seller {
     accountHolder: string;
   };
   verificationStatus: 'Pending' | 'Verified' | 'Rejected' | 'Suspended';
+  kycState?: 'Submitted' | 'Under Review' | 'Additional Information Requested' | 'Approved' | 'Rejected';
+  kycSubmittedAt?: string;
+  kycClockPaused?: boolean;
+  kycClockPausedReason?: string;
+  kycTargetDays?: number;
+  kycElapsedDays?: number;
+  warningCount?: number;
+  suspensionReason?: string;
   rating: number;
   totalSales: number;
   joinedDate: string;
@@ -133,6 +151,17 @@ export interface Watch {
   warrantyExpiryDate?: string;
   warrantyMonthsRemaining?: number;
   warrantyDurationMonths?: number;
+  productCategory?:
+    | 'Horology & Watches'
+    | 'Electronics'
+    | 'Bags & Travel'
+    | 'Home & Living'
+    | 'Beauty & Personal Care'
+    | 'Fashion'
+    | 'Books & Media'
+    | 'Sports & Outdoors';
+  trustBadges?: ProductTrustBadge[];
+  lowStockThreshold?: number;
 }
 
 export interface WatchServiceHistoryItem {
@@ -675,3 +704,99 @@ export interface WatchInsurancePolicy {
 }
 
 
+
+// =============================================================================
+// TRUSTMART REPORT COMPLIANCE: TRUST BADGES, SELLER KYC, AI RISK, INVESTIGATION
+// =============================================================================
+
+export type TrustBadgeType =
+  | 'Seller Verified'
+  | 'Listing Verified'
+  | 'Evidence Matched'
+  | 'Quality Inspected'
+  | 'Authenticity Verified'
+  | 'Under Review';
+
+export interface ProductTrustBadge {
+  badgeId: string;
+  type: TrustBadgeType;
+  status: 'Active' | 'Pending' | 'Revoked';
+  meaning: string;
+  eligibilityCondition: string;
+  verificationRecordId?: string;
+  approvedBy?: string;
+  approvedAt?: string;
+  reasonForChange?: string;
+}
+
+export interface SellerDocument {
+  docId: string;
+  sellerId: string;
+  type: 'Business Registration' | 'Government ID' | 'Tax / GSTIN' | 'Bank Proof';
+  fileName: string;
+  fileHash: string;
+  uploadedAt: string;
+  status: 'Pending' | 'Verified' | 'Rejected' | 'Additional Info Requested';
+  aiOcrSummary?: string;
+  reviewerNotes?: string;
+}
+
+export type AIRiskCategory = 'LOW' | 'MEDIUM' | 'HIGH' | 'INSUFFICIENT_EVIDENCE';
+
+export interface AIVerificationResult {
+  resultId: string;
+  entityType: 'seller_document' | 'product_listing' | 'complaint_evidence';
+  entityId: string;
+  entityLabel: string;
+  riskCategory: AIRiskCategory;
+  confidencePercent: number;
+  modelVersion: string;
+  reasons: string[];
+  evidenceReferences: string[];
+  ocrConsistency?: string;
+  duplicateDetected?: boolean;
+  summary: string;
+  disclaimer: string;
+  createdAt: string;
+}
+
+export interface InvestigationCase {
+  caseId: string;
+  disputeId: string;
+  orderId: string;
+  watchId: string;
+  tmqcWatchId: string;
+  sellerId: string;
+  customerId: string;
+  customerName: string;
+  assignedInvestigatorId: string;
+  assignedInvestigatorName: string;
+  priority: 'Low' | 'Medium' | 'High' | 'Urgent';
+  dueDate: string;
+  status: 'Assigned' | 'In Progress' | 'Evidence Review' | 'Report Submitted' | 'Closed';
+  checklist: Array<{ id: string; label: string; checked: boolean }>;
+  privateNotes: string;
+  findings?: string;
+  recommendedOutcome?:
+    | 'Full Refund'
+    | 'Partial Refund'
+    | 'Replacement'
+    | 'Reject Complaint'
+    | 'Request More Evidence';
+  recommendationRationale?: string;
+  reportSubmittedAt?: string;
+  evidenceHashes: Array<{ label: string; sha256: string; verified: boolean }>;
+}
+
+export interface CustomerAddress {
+  addressId: string;
+  label: string;
+  recipientName: string;
+  phone: string;
+  line1: string;
+  city: string;
+  state: string;
+  postalCode: string;
+  country: string;
+  isDefault: boolean;
+}

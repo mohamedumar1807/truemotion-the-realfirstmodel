@@ -26,9 +26,10 @@ import { GoogleDriveVaultModal } from './components/drive/GoogleDriveVaultModal'
 import { MarketplaceView } from './components/customer/MarketplaceView';
 import { SellerDashboard } from './components/seller/SellerDashboard';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { AIIntelligencePortal } from './components/ai/AIIntelligencePortal';
+import { InvestigationPortal } from './components/investigator/InvestigationPortal';
 import { SeparateLoginPages } from './components/auth/SeparateLoginPages';
-import { DemoJourneyController } from './components/common/DemoJourneyController';
-import { ShieldCheck, Lock, Sparkles, QrCode, Crown, Cloud, AlertTriangle, RefreshCw } from 'lucide-react';
+import { Lock, Sparkles, QrCode, ShoppingBag, RefreshCw, ShieldCheck } from 'lucide-react';
 
 interface ErrorBoundaryProps {
   children: React.ReactNode;
@@ -59,8 +60,8 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, { hasError: bool
       return (
         <div className="min-h-screen bg-[#07080B] text-[#E5E5E7] flex items-center justify-center p-6 font-sans">
           <div className="max-w-md w-full bg-[#0E1017] border border-[#D4AF37]/40 rounded-3xl p-8 shadow-2xl text-center">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1E190E] to-[#0D0E14] border border-[#D4AF37]/60 flex items-center justify-center text-[#D4AF37] mx-auto mb-4 shadow-lg">
-              <Crown className="w-8 h-8" />
+            <div className="w-16 h-16 rounded-2xl bg-[#162C22] border border-[#234234] flex items-center justify-center text-[#E88A56] mx-auto mb-4 shadow-lg">
+              <ShoppingBag className="w-8 h-8" />
             </div>
             <h2 className="text-xl font-luxury font-bold text-white mb-2">TRUEMOTION QC RECOVERY</h2>
             <p className="text-xs text-[#A69B82] mb-6 font-light">
@@ -108,6 +109,7 @@ const MainAppContent: React.FC = () => {
     setActiveMobileWatchId,
     authPageActive,
     isAuthenticated,
+    isAuthLoading,
     googleDriveModalOpen,
     setGoogleDriveModalOpen,
     googleDrivePreselectedWatchId,
@@ -116,113 +118,79 @@ const MainAppContent: React.FC = () => {
 
   const isHeritage = salonTheme === 'heritage-green';
 
+  // Wait for Firebase Auth session restoration on refresh before showing login or portal
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#07080B] text-[#FAF7EE]">
+        <div className="text-center space-y-3">
+          <div className="w-10 h-10 border-2 border-[#D4AF37] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs tracking-[0.18em] uppercase text-[#A69B82]">
+            Restoring TrueMotionQC Session…
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   // If separate login page view is requested or active, render the dedicated separate login portals
   if (authPageActive || !isAuthenticated) {
     return <SeparateLoginPages />;
   }
 
   return (
-    <div
-      className={`min-h-screen flex flex-col font-sans relative overflow-x-hidden transition-colors duration-700 ${
-        isHeritage
-          ? 'bg-[#071912] text-[#FAF7EE] selection:bg-[#C9A050] selection:text-[#071912]'
-          : 'bg-[#07080B] text-[#E5E5E7] selection:bg-[#C5A059] selection:text-black'
-      }`}
-    >
-      {/* Royal Ambient Glow Background Accents */}
-      <div
-        className={`fixed top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[380px] blur-[150px] pointer-events-none -z-10 transition-all duration-1000 ${
-          isHeritage
-            ? 'bg-gradient-to-b from-[#C9A050]/15 via-[#133A2A]/20 to-transparent'
-            : 'bg-gradient-to-b from-[#C5A059]/10 via-[#C5A059]/3 to-transparent'
-        }`}
-      />
-
-      {/* Sticky Royal Header (Responsive: Compact Mobile vs Full Desktop) */}
+    <div className="min-h-screen flex flex-col font-sans relative overflow-x-hidden bg-[#F7F3EC] text-[#1A231E] selection:bg-[#C2561A]/20 selection:text-[#162C22]">
+      {/* Sticky TrustMart Header */}
       <Header />
 
-      {/* Main Role-Specific Viewport with safe padding for bottom nav */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 pb-28 md:pb-12">
+      {/* Main Role-Specific Viewport with safe padding for mobile bottom nav */}
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 pb-28 lg:pb-12">
         {currentRole === 'customer' && <MarketplaceView />}
         {currentRole === 'seller' && <SellerDashboard />}
         {currentRole === 'admin' && <AdminDashboard />}
+        {currentRole === 'ai_analyst' && <AIIntelligencePortal />}
+        {currentRole === 'investigator' && <InvestigationPortal />}
       </main>
 
-      {/* Royal Horological Footer (Hidden or compact on mobile, full on desktop) */}
-      <footer
-        className={`hidden md:block py-8 px-4 sm:px-6 lg:px-8 mt-16 text-xs transition-colors duration-700 shadow-[0_-10px_40px_rgba(0,0,0,0.85)] ${
-          isHeritage
-            ? 'bg-[#040E0A] border-t border-[#C9A050]/25 text-[#E8DFC8]'
-            : 'bg-[#050609] border-t border-[#C5A059]/20 text-[#8A8D9A]'
-        }`}
-      >
+      {/* TrustMart Footer */}
+      <footer className="hidden lg:block py-8 px-6 mt-12 text-xs bg-[#162C22] text-[#D7DFD9] border-t border-[#234234]">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3.5">
-            <div
-              className={`w-9 h-9 border rounded-lg flex items-center justify-center shadow-md ${
-                isHeritage
-                  ? 'bg-gradient-to-br from-[#123827] to-[#061912] border-[#C9A050]/60 text-[#E2C479]'
-                  : 'bg-gradient-to-br from-[#1E190E] to-[#0D0E14] border-[#D4AF37]/50 text-[#E6CA65]'
-              }`}
-            >
-              <Crown className="w-5 h-5" />
-            </div>
+          <div className="flex items-center gap-3">
+            <span className="w-9 h-9 rounded-xl bg-[#C2561A] text-white flex items-center justify-center shadow-sm">
+              <ShoppingBag className="w-5 h-5" />
+            </span>
             <div>
-              <div
-                className={`font-luxury tracking-[0.16em] uppercase text-xs font-semibold ${
-                  isHeritage ? 'text-[#FAF7EE]' : 'text-white'
-                }`}
-              >
-                TRUEMOTION <span className="text-gold-gradient font-bold">QC</span>
-              </div>
-              <p
-                className={`text-[10px] tracking-[0.2em] uppercase font-light ${
-                  isHeritage ? 'text-[#C9A050]' : 'text-[#A69B82]'
-                }`}
-              >
-                Haute Horlogerie Trust, Forensic Verification & Custody
+              <div className="font-display font-extrabold text-sm text-white">TrueMotionQC</div>
+              <p className="text-[11px] text-[#B8C7BE]">
+                Evidence-Based Marketplace · Verified Sellers · Human-Led Oversight
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5 text-[10px] uppercase tracking-[0.16em] text-[#8C887B]">
+          <div className="flex flex-wrap items-center justify-center gap-5 text-xs">
             <button
               onClick={() => setTransactionShieldOpen(true)}
-              className="flex items-center gap-1.5 text-[#BDB59F] hover:text-[#E6CA65] transition cursor-pointer"
+              className="flex items-center gap-1.5 hover:text-white transition cursor-pointer"
             >
-              <Lock className="w-3.5 h-3.5 text-[#D4AF37]" />
-              Dual-Sided Escrow Vault
+              <Lock className="w-3.5 h-3.5 text-[#E88A56]" />
+              Escrow Protection
             </button>
-            <span className="text-[#C5A059]/30">|</span>
-            <span className="flex items-center gap-1.5 text-[#BDB59F]">
-              <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-              7-Stage AI Optical Scan
+            <span className="text-white/20">|</span>
+            <span className="flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#E88A56]" />
+              AI Decision Support
             </span>
-            <span className="text-[#C5A059]/30">|</span>
-            <button
-              onClick={() => openGoogleDriveVault()}
-              className="flex items-center gap-1.5 text-[#BDB59F] hover:text-[#E6CA65] transition cursor-pointer"
-            >
-              <Cloud className="w-3.5 h-3.5 text-[#D4AF37]" />
-              Google Drive Horological Vault
-            </button>
-            <span className="text-[#C5A059]/30">|</span>
+            <span className="text-white/20">|</span>
             <button
               onClick={() => setPublicVerifyWatchId('TMQC-W-2026-00184')}
-              className="flex items-center gap-1.5 text-[#E6CA65] hover:text-[#FFF] transition underline underline-offset-4 decoration-[#C5A059]/60 font-medium cursor-pointer"
+              className="flex items-center gap-1.5 text-[#E88A56] hover:text-white transition underline underline-offset-4 font-semibold cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5" />
-              Public Verification Portal
+              Verify Product Evidence
             </button>
           </div>
 
-          <div className="text-[10px] text-[#6E6B60] text-center md:text-right flex flex-col items-center md:items-end gap-1">
-            <div className="flex items-center gap-2">
-              <span className="uppercase tracking-[0.18em] font-mono-code text-[9px]">Custody Ledger v2.4.0-Geneva</span>
-              <span className="h-2 w-[1px] bg-[#C5A059]/30"></span>
-              <span className="text-[#D4AF37] uppercase tracking-wider font-mono-code text-[9px]">Cryptographically Sealed</span>
-            </div>
-            <span className="italic text-[#7A7463] font-serif">© 2026 TrueMotion QC • Synthetic Horological Demo Console</span>
+          <div className="text-[11px] text-[#B8C7BE] text-right">
+            © 2026 TrueMotionQC · Five Connected Portals, One Trusted Ecosystem
           </div>
         </div>
       </footer>
@@ -268,9 +236,6 @@ const MainAppContent: React.FC = () => {
         onClose={() => setGoogleDriveModalOpen(false)}
         preselectedWatchId={googleDrivePreselectedWatchId}
       />
-
-      {/* Required Demo Journey (Section 26) Controller */}
-      <DemoJourneyController />
     </div>
   );
 };

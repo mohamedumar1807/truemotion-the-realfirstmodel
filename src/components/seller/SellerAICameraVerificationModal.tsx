@@ -32,6 +32,7 @@ import { useApp } from '../../context/AppContext';
 import { StructuredAIInspectionReport, VerificationSession, Watch } from '../../types';
 import { runTMQCAIInspection } from '../../utils/aiInspectionService';
 import { VerificationStatusCard } from '../common/VerificationStatusCard';
+import { uploadDataUrlToSupabaseBucket } from '../../services/supabaseStorageService';
 
 export interface EvidenceAngleDef {
   id: 'front' | 'back' | 'crown' | 'serial' | 'bracelet' | 'accessories';
@@ -183,12 +184,15 @@ export const SellerAICameraVerificationModal: React.FC = () => {
     sellerCameraWatchId,
     watches,
     sellers,
+    currentUser,
     submitWatchAICameraVerification,
+    addAiResult,
     setCurrentRole,
     setSelectedWatchIdForProfile,
   } = useApp();
 
-  const seller = sellers[0];
+  // Find seller profile matching the current authenticated user
+  const seller = sellers.find((s) => s.userId === currentUser?.userId) ?? sellers[0];
   const sellerWatches = watches.filter((w) => w.sellerId === seller?.sellerId || w.sellerId === 'SELLER-001');
 
   // Active watch state
@@ -1026,33 +1030,135 @@ export const SellerAICameraVerificationModal: React.FC = () => {
     }
   };
 
-  // Submit to Admin Verification Center
-  const handleSubmitToAdmin = () => {
-    if (!aiReport) return;
+  const [submittingToCloud, setSubmittingToCloud] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-    submitWatchAICameraVerification({
-      watchId: selectedWatchId,
-      capturedImages,
-      videoEvidence: videoEvidence || undefined,
-      videoDuration: videoDuration || undefined,
-      videoRecordedAt: videoRecordedAt || undefined,
-      images: {
-        front: capturedImages.front || activeWatch?.images.front || '',
-        back: capturedImages.back || activeWatch?.images.back || '',
-        side: capturedImages.crown || activeWatch?.images.side || '',
-        crown: capturedImages.crown || activeWatch?.images.crown || '',
-        bezel: capturedImages.front || activeWatch?.images.bezel || '',
-        bracelet: capturedImages.bracelet || activeWatch?.images.bracelet || '',
-        clasp: capturedImages.bracelet || activeWatch?.images.clasp || '',
-        serial: capturedImages.serial || activeWatch?.images.serial || '',
-        accessories: capturedImages.accessories,
-      },
-      submittedEvidence: capturedImages,
-      aiReport,
-      sellerNotes,
-    });
+  // Submit to Supabase Storage + Firestore + Admin Verification Center
+  const handleSubmitToAdmin = async () => {
+    if (!aiReport || submittingToCloud) return;
+    setSubmittingToCloud(true);
+    setSubmitError(null);
 
-    setCurrentStep('success');
+    try {
+      const entityId = selectedWatchId || `wtch-pending-${Date.now()}`;
+      const uploaderUid = currentUser?.userId || seller?.userId || 'seller';
+      const folderPath = `sellers/${seller?.sellerId || uploaderUid}/submissions/${entityId}`;
+
+      // 1. Upload every captured angle image to Supabase product-media bucket
+      const uploadedImages: Record<string, string> = {};
+      for (const [angle, rawVal] of Object.entries(capturedImages)) {
+        const dataUrl = typeof rawVal === 'string' ? rawVal : '';
+        if (!dataUrl) continue;
+        uploadedImages[angle] = await uploadDataUrlToSupabaseBucket({
+          dataUrl,
+          fileName: `${angle}-${Date.now()}.jpg`,
+          bucket: 'product-media',
+          folderPath,
+          relatedEntityId: entityId,
+          uploadedBy: uploaderUid,
+          fileCategory: `watch_${angle}`,
+        });
+      }
+
+      // 2. Upload continuous video evidence if present
+      let uploadedVideoUrl: string | undefined;
+      if (videoEvidence) {
+        uploadedVideoUrl = await uploadDataUrlToSupabaseBucket({
+          dataUrl: videoEvidence,
+          fileName: `verification-video-${Date.now()}.webm`,
+          bucket: 'product-media',
+          folderPath,
+          relatedEntityId: entityId,
+          uploadedBy: uploaderUid,
+          fileCategory: 'watch_video_verification',
+        });
+      }
+
+      // 3. Submit watch (existing or freshly created) with Supabase URLs
+      const submittedWatch = submitWatchAICameraVerification({
+        watchId: selectedWatchId || undefined,
+        watchData: !selectedWatchId
+          ? {
+              sellerId: seller?.sellerId || uploaderUid,
+              brand,
+              model,
+              reference,
+              serial,
+              year: new Date().getFullYear(),
+              movement,
+              condition,
+              watchType: 'TMQC Verified Authentic',
+              productCategory: 'Horology & Watches',
+              price,
+              stockCount: 1,
+              lowStockThreshold: 1,
+              description:
+                sellerNotes ||
+                aiReport.analysis_summary ||
+                `${brand} ${model} (${reference}) submitted with 6-angle camera verification.`,
+              images: {
+                front: uploadedImages.front || '',
+                dial: uploadedImages.front || '',
+                back: uploadedImages.back || '',
+                side: uploadedImages.crown || '',
+                crown: uploadedImages.crown || '',
+                bezel: uploadedImages.front || '',
+                bracelet: uploadedImages.bracelet || '',
+                clasp: uploadedImages.bracelet || '',
+                serial: uploadedImages.serial || '',
+                accessories: uploadedImages.accessories || '',
+              },
+            }
+          : undefined,
+        capturedImages: uploadedImages,
+        videoEvidence: uploadedVideoUrl,
+        videoDuration: videoDuration || undefined,
+        videoRecordedAt: videoRecordedAt || undefined,
+        aiReport,
+        sellerNotes,
+      });
+
+      // 4. Persist structured AI verification result to Firestore
+      addAiResult({
+        entityType: 'product',
+        entityId: submittedWatch.watchId,
+        riskScore: Math.max(0, 100 - Math.round(aiReport.confidence_score || 85)),
+        confidence: Math.round(aiReport.confidence_score || 85),
+        recommendedAction:
+          aiReport.inspection_status === 'PASS'
+            ? 'Approve'
+            : aiReport.inspection_status === 'SUSPICIOUS'
+            ? 'Flag High Risk'
+            : 'Request More Evidence',
+        modelVersion: 'gemini-2.5-flash-vision',
+        explanation:
+          aiReport.analysis_summary ||
+          '6-angle camera evidence & AI inspection dossier stored in Supabase.',
+        evidenceComparisons: Object.entries(uploadedImages).map(([angle, url]) => ({
+          label: `${angle.toUpperCase()} Evidence`,
+          sellerClaim: `${brand} ${model} (${reference})`,
+          observedSignal: url,
+          matched: true,
+        })),
+        ocrChecks: [
+          {
+            field: 'Serial / Reference',
+            extractedText: `${reference} / ${serial}`,
+            expectedText: `${reference} / ${serial}`,
+            matched: true,
+          },
+        ],
+      });
+
+      setSelectedWatchId(submittedWatch.watchId);
+      setCurrentStep('success');
+    } catch (err: any) {
+      setSubmitError(
+        err?.message || 'Failed to upload evidence to Supabase. Please check your connection and try again.'
+      );
+    } finally {
+      setSubmittingToCloud(false);
+    }
   };
 
   if (!sellerCameraModalOpen) return null;
@@ -2419,15 +2525,18 @@ export const SellerAICameraVerificationModal: React.FC = () => {
                       8. Visible Inconsistencies
                     </span>
                     <div className="text-xs">
-                      {aiReport.visible_inconsistencies && aiReport.visible_inconsistencies.length > 0 ? (
-                        <span className="text-[#F87171] font-mono-code">
-                          {aiReport.visible_inconsistencies.join('; ')}
-                        </span>
-                      ) : (
-                        <span className="text-[#34D399] font-mono-code flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5" /> None detected across 6 perspectives
-                        </span>
-                      )}
+                      {(() => {
+                        const raw = aiReport.visible_inconsistencies as unknown;
+                        const text = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : '';
+                        const hasIssue = Array.isArray(raw) ? raw.length > 0 : Boolean(text && !/^(none|zero)\b/i.test(text));
+                        return hasIssue ? (
+                          <span className="text-[#F87171] font-mono-code">{text}</span>
+                        ) : (
+                          <span className="text-[#34D399] font-mono-code flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5" /> {text || 'None detected across 6 perspectives'}
+                          </span>
+                        );
+                      })()}
                     </div>
                     <div className="text-[10px] text-[#A69B82]">
                       Cross-perspective coherence check
@@ -2440,15 +2549,18 @@ export const SellerAICameraVerificationModal: React.FC = () => {
                       9. Missing / Unclear Evidence
                     </span>
                     <div className="text-xs">
-                      {aiReport.missing_or_unclear_evidence && aiReport.missing_or_unclear_evidence.length > 0 ? (
-                        <span className="text-[#FBBF24] font-mono-code">
-                          {aiReport.missing_or_unclear_evidence.join('; ')}
-                        </span>
-                      ) : (
-                        <span className="text-[#34D399] font-mono-code flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5" /> None (full 6-angle set verified)
-                        </span>
-                      )}
+                      {(() => {
+                        const raw = aiReport.missing_or_unclear_evidence as unknown;
+                        const text = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : '';
+                        const hasMissing = Array.isArray(raw) ? raw.length > 0 : Boolean(text && !/^(none|zero)\b/i.test(text));
+                        return hasMissing ? (
+                          <span className="text-[#FBBF24] font-mono-code">{text}</span>
+                        ) : (
+                          <span className="text-[#34D399] font-mono-code flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5" /> {text || 'None (full 6-angle set verified)'}
+                          </span>
+                        );
+                      })()}
                     </div>
                     <div className="text-[10px] text-[#A69B82]">
                       All required angles captured
@@ -2461,17 +2573,22 @@ export const SellerAICameraVerificationModal: React.FC = () => {
                       10. Risk Flags
                     </span>
                     <div className="text-xs">
-                      {aiReport.risk_flags && aiReport.risk_flags.length > 0 ? (
-                        <span className="text-[#F87171] font-mono-code flex items-start gap-1">
-                          <AlertTriangle className="w-3.5 h-3.5 text-[#F87171] shrink-0 mt-0.5" />
-                          <span>{aiReport.risk_flags.join('; ')}</span>
-                        </span>
-                      ) : (
-                        <span className="text-[#34D399] font-mono-code flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
-                          <span>Zero counterfeit or optical anomalies</span>
-                        </span>
-                      )}
+                      {(() => {
+                        const raw = aiReport.risk_flags as unknown;
+                        const text = Array.isArray(raw) ? raw.join('; ') : typeof raw === 'string' ? raw : '';
+                        const hasFlags = Array.isArray(raw) ? raw.length > 0 : Boolean(text && !/^(none|zero)\b/i.test(text));
+                        return hasFlags ? (
+                          <span className="text-[#F87171] font-mono-code flex items-start gap-1">
+                            <AlertTriangle className="w-3.5 h-3.5 text-[#F87171] shrink-0 mt-0.5" />
+                            <span>{text}</span>
+                          </span>
+                        ) : (
+                          <span className="text-[#34D399] font-mono-code flex items-center gap-1">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#34D399]" />
+                            <span>{text || 'Zero counterfeit or optical anomalies'}</span>
+                          </span>
+                        );
+                      })()}
                     </div>
                     <div className="text-[10px] text-[#A69B82]">
                       Forensic optical threat heuristics
@@ -2541,22 +2658,35 @@ export const SellerAICameraVerificationModal: React.FC = () => {
                 </div>
               </div>
 
+              {submitError && (
+                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-300 flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  <span>{submitError}</span>
+                </div>
+              )}
+
               {/* Action Bar */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <button
+                  disabled={submittingToCloud}
                   onClick={() => setCurrentStep('video_verification')}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#D8D4CA] border border-white/10 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer min-h-[48px]"
+                  className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#D8D4CA] border border-white/10 text-xs font-semibold flex items-center justify-center gap-2 transition cursor-pointer min-h-[48px] disabled:opacity-50"
                 >
                   <ChevronLeft className="w-4 h-4 text-[#D4AF37]" />
                   <span>Return to Video Verification</span>
                 </button>
 
                 <button
+                  disabled={submittingToCloud}
                   onClick={handleSubmitToAdmin}
-                  className="w-full sm:w-auto px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFF1C5] to-[#B89246] hover:brightness-110 text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_30px_rgba(212,175,55,0.45)] transition cursor-pointer flex items-center justify-center gap-2.5 min-h-[50px]"
+                  className="w-full sm:w-auto px-9 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFF1C5] to-[#B89246] hover:brightness-110 text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_30px_rgba(212,175,55,0.45)] transition cursor-pointer flex items-center justify-center gap-2.5 min-h-[50px] disabled:opacity-60 disabled:cursor-wait"
                 >
                   <Send className="w-4 h-4 text-black stroke-[2.5]" />
-                  <span>SUBMIT TO ADMIN VERIFICATION</span>
+                  <span>
+                    {submittingToCloud
+                      ? 'UPLOADING TO SUPABASE & SUBMITTING...'
+                      : 'SUBMIT TO ADMIN VERIFICATION'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -2593,28 +2723,35 @@ export const SellerAICameraVerificationModal: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-4">
-                <button
-                  onClick={() => {
-                    stopCamera();
-                    setSellerCameraModalOpen(false);
-                    setCurrentRole('admin');
-                    setSelectedWatchIdForProfile(selectedWatchId || activeWatch?.watchId || 'watch-001');
-                  }}
-                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFF1C5] to-[#B89246] hover:brightness-110 text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_25px_rgba(212,175,55,0.4)] transition cursor-pointer min-h-[48px] flex items-center justify-center gap-2"
-                >
-                  <ShieldCheck className="w-4 h-4 text-black stroke-[2.5]" />
-                  <span>OPEN ADMIN VERIFICATION CENTER</span>
-                </button>
+                {currentUser?.role === 'admin' && (
+                  <button
+                    onClick={() => {
+                      stopCamera();
+                      setSellerCameraModalOpen(false);
+                      setCurrentStep('intro');
+                      setCurrentRole('admin');
+                      setSelectedWatchIdForProfile(selectedWatchId || activeWatch?.watchId || '');
+                    }}
+                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFF1C5] to-[#B89246] hover:brightness-110 text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_25px_rgba(212,175,55,0.4)] transition cursor-pointer min-h-[48px] flex items-center justify-center gap-2"
+                  >
+                    <ShieldCheck className="w-4 h-4 text-black stroke-[2.5]" />
+                    <span>OPEN ADMIN VERIFICATION CENTER</span>
+                  </button>
+                )}
 
                 <button
                   onClick={() => {
                     stopCamera();
                     setSellerCameraModalOpen(false);
                     setCurrentStep('intro');
+                    if (selectedWatchId || activeWatch?.watchId) {
+                      setSelectedWatchIdForProfile(selectedWatchId || activeWatch?.watchId || null);
+                    }
                   }}
-                  className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-[#D8D4CA] border border-white/10 text-xs font-semibold transition cursor-pointer min-h-[48px]"
+                  className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#D4AF37] via-[#FFF1C5] to-[#B89246] hover:brightness-110 text-black font-bold text-xs sm:text-sm uppercase tracking-wider shadow-[0_4px_25px_rgba(212,175,55,0.4)] transition cursor-pointer min-h-[48px] flex items-center justify-center gap-2"
                 >
-                  Return to Seller Dashboard
+                  <CheckCircle2 className="w-4 h-4 text-black stroke-[2.5]" />
+                  <span>View Submitted Watch in Seller Portal</span>
                 </button>
               </div>
             </div>

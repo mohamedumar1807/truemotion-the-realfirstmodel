@@ -1,0 +1,258 @@
+- generic [ref=f60e4]:
+  - link "Skip to main content" [ref=f60e5] [cursor=pointer]:
+    - /url: "#main"
+  - generic [ref=f60e7]:
+    - generic [ref=f60e8]:
+      - navigation "Firebase Console products" [ref=f60e10]:
+        - heading [level=2] [ref=f60e11]:
+          - link "Firebase console (Go to project list)" [ref=f60e12] [cursor=pointer]:
+            - /url: "#"
+            - img "Firebase logo" [ref=f60e15]
+        - generic [ref=f60e19]:
+          - img [aria-hidden] [ref=f60e20]: search
+          - combobox "Search products and features" [ref=f60e21]
+        - link "Project Overview" [ref=f60e23] [cursor=pointer]:
+          - /url: "#"
+          - img [aria-hidden] [ref=f60e24]: gmp_nav20_overview
+        - menu [ref=f60e26]:
+          - menuitem "Settings" [ref=f60e27]:
+            - generic [ref=f60e28] [cursor=pointer]:
+              - img [aria-hidden] [ref=f60e29]: settings
+              - generic [ref=f60e30]: Settings
+              - img [aria-hidden] [ref=f60e31]: chevron_right
+      - separator [ref=f60e32]
+      - generic [ref=f60e142]:
+        - generic [ref=f60e143]: Project shortcuts
+        - group "Project shortcuts" [ref=f60e144]:
+          - link "Authentication" [ref=f60e146] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f60e147]: gmp_nav20_auth
+            - generic [ref=f60e149]:
+              - button "Hide Authentication" [ref=f60e150]
+              - button "Pin Authentication" [ref=f60e151]
+          - link "Storage" [ref=f60e153] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f60e154]: gmp_nav20_storage
+            - generic [ref=f60e156]:
+              - button "Hide Storage" [ref=f60e157]
+              - button "Pin Storage" [ref=f60e158]
+          - link "Firestore" [ref=f60e160] [cursor=pointer]:
+            - /url: "#"
+            - img [aria-hidden] [ref=f60e161]: gmp_firestore
+            - generic [ref=f60e163]:
+              - button "Hide Firestore" [ref=f60e164]
+              - button "Pin Firestore" [ref=f60e165]
+      - separator [ref=f60e166]
+      - generic [ref=f60e33]:
+        - generic [ref=f60e34]: Product categories
+        - menu "Product categories" [ref=f60e35]:
+          - menuitem "Databases & Storage" [ref=f60e36]:
+            - generic [ref=f60e37] [cursor=pointer]:
+              - generic [ref=f60e38]: Databases & Storage
+              - img [aria-hidden] [ref=f60e39]: chevron_right
+          - menuitem "Security" [ref=f60e40]:
+            - generic [ref=f60e41] [cursor=pointer]:
+              - generic [ref=f60e42]: Security
+              - img [aria-hidden] [ref=f60e43]: chevron_right
+          - menuitem "AI services" [ref=f60e44]:
+            - generic [ref=f60e45] [cursor=pointer]:
+              - generic [ref=f60e46]: AI services
+              - img [aria-hidden] [ref=f60e47]: chevron_right
+          - menuitem "Hosting & Serverless" [ref=f60e48]:
+            - generic [ref=f60e49] [cursor=pointer]:
+              - generic [ref=f60e50]: Hosting & Serverless
+              - img [aria-hidden] [ref=f60e51]: chevron_right
+          - menuitem "DevOps & Engagement" [ref=f60e52]:
+            - generic [ref=f60e53] [cursor=pointer]:
+              - generic [ref=f60e54]: DevOps & Engagement
+              - img [aria-hidden] [ref=f60e55]: chevron_right
+          - menuitem "Analytics" [ref=f60e56]:
+            - generic [ref=f60e57] [cursor=pointer]:
+              - generic [ref=f60e58]: Analytics
+              - img [aria-hidden] [ref=f60e59]: chevron_right
+    - generic [ref=f60e60]:
+      - separator [ref=f60e61]
+      - 'group "Billing plan: Spark" [ref=f60e167]':
+        - generic [ref=f60e168]:
+          - generic "Billing plan name" [ref=f60e169]:
+            - generic [ref=f60e170]: "Billing plan:"
+            - text: Spark
+          - generic "Billing plan description" [ref=f60e171]: No-cost ($0/month)
+        - button "Upgrade billing plan" [ref=f60e173]:
+          - generic [ref=f60e174]:
+            - generic [ref=f60e175]: Upgrade
+            - generic [ref=f60e176]: New
+          - tooltip [aria-hidden] [ref=f60e181]
+      - separator [ref=f60e63]
+      - button "Toggle navigation sidebar" [expanded] [ref=f60e65] [cursor=pointer]:
+        - img [aria-hidden] [ref=f60e66]: chevron_left
+  - banner:
+    - button "TrueMotionqc (Open select project menu)" [ref=f60e186] [cursor=pointer]:
+      - text: TrueMotionqc
+      - img [aria-hidden] [ref=f60e187]: arrow_drop_down
+  - main [ref=f60e71]:
+    - generic [ref=f60e191]:
+      - region "Product header" [ref=f60e192]:
+        - generic [ref=f60e193]:
+          - navigation "Breadcrumbs" [ref=f60e195]:
+            - generic [ref=f60e196] [cursor=pointer]:
+              - link "Cloud Firestore" [ref=f60e197]
+              - text: chevron_right
+          - generic [ref=f60e198]:
+            - generic [ref=f60e199]:
+              - heading "Database" [level=2] [ref=f60e202]
+              - generic [ref=f60e203]:
+                - button "Undefined parameter - DATABASE_ID select a database" [ref=f60e206] [cursor=pointer]:
+                  - generic [ref=f60e207]: (default)
+                  - img [aria-hidden] [ref=f60e208]: arrow_drop_down
+                - button [ref=f60e210]:
+                  - generic [ref=f60e212]:
+                    - img [aria-hidden] [ref=f60e213]: spark
+                    - text: Ask Gemini about the core concepts to use Firestore
+            - tablist "Product features" [ref=f60e219]:
+              - generic [ref=f60e222]:
+                - tab "Data" [ref=f60e355] [cursor=pointer]
+                - 'tab "Selected Tab: Rules" [selected] [ref=f60e356] [cursor=pointer]':
+                  - generic [ref=f60e231]: Rules
+                - tab "Indexes" [ref=f60e235] [cursor=pointer]
+                - tab "Disaster Recovery" [ref=f60e241] [cursor=pointer]
+                - tab "Usage" [ref=f60e247] [cursor=pointer]
+                - tab "Query Insights" [ref=f60e253] [cursor=pointer]
+      - generic [ref=f60e357]:
+        - generic [ref=f60e358]:
+          - generic [ref=f60e360]:
+            - status [ref=f60e361]:
+              - img [aria-hidden] [ref=f60e362]: star
+              - generic [ref=f60e363]: "tip:"
+              - generic [ref=f60e365]:
+                - text: Using an AI coding agent? Use a prompt that specifically asks for
+                - link "Firebase agent skills (opens Firebase documentation in new tab)" [ref=f60e366] [cursor=pointer]:
+                  - /url: https://firebase.google.com/docs/ai-assistance/agent-skills?hl=en&authuser=0
+                  - text: Firebase agent skills open_in_new
+                - text: to write, validate, and even deploy your security rules.
+                - link "Learn more about writing Firestore security rules" [ref=f60e367] [cursor=pointer]:
+                  - /url: https://firebase.google.com/docs/firestore/security/rules-structure?hl=en&authuser=0
+                  - text: Learn more open_in_new
+            - button "Dismiss" [ref=f60e370]
+          - button "Develop & Test" [ref=f60e377]
+        - generic [ref=f60e388]:
+          - generic [ref=f60e389]:
+            - tablist:
+              - generic [ref=f60e485]:
+                - button "Right now unpublished changes" [ref=f60e487] [cursor=pointer]:
+                  - generic [ref=f60e492]:
+                    - generic [ref=f60e493]: Right now
+                    - generic [ref=f60e494]: unpublished changes
+                - button "star Today • 9:40 PM" [ref=f60e496] [cursor=pointer]:
+                  - generic [ref=f60e497]: star
+                  - generic [ref=f60e501]: Today • 9:40 PM
+              - button "Rules Playground Experiment and explore with Security Rules" [ref=f60e408] [cursor=pointer]:
+                - generic [ref=f60e409]:
+                  - generic [ref=f60e410]:
+                    - img [aria-hidden] [ref=f60e411]: tune
+                    - generic [ref=f60e412]: Rules Playground
+                  - generic [ref=f60e413]: Experiment and explore with Security Rules
+                - img [aria-hidden] [ref=f60e414]: expand_less
+          - tabpanel [ref=f60e415]:
+            - generic [ref=f60e417]:
+              - generic [ref=f60e452]:
+                - generic [ref=f60e503]: unpublished changes
+                - button [disabled]:
+                  - generic:
+                    - progressbar
+                - button "Discard" [ref=f60e509]
+              - generic [ref=f60e456]:
+                - generic [ref=f60e458]:
+                  - generic [ref=f60e459]: "1"
+                  - generic [ref=f60e460]: "2"
+                  - generic [ref=f60e461]: "3"
+                  - generic [ref=f60e462]: "4"
+                  - generic [ref=f60e463]: "5"
+                  - generic [ref=f60e464]: "6"
+                  - generic [ref=f60e465]: "7"
+                  - generic [ref=f60e466]: "8"
+                  - generic [ref=f60e467]: "9"
+                  - generic [ref=f60e513]: "10"
+                  - generic [ref=f60e514]: "11"
+                  - generic [ref=f60e515]: "12"
+                  - generic [ref=f60e516]: "13"
+                  - generic [ref=f60e517]: "14"
+                  - generic [ref=f60e518]: "15"
+                  - generic [ref=f60e519]: "16"
+                  - generic [ref=f60e520]: "17"
+                  - generic [ref=f60e521]: "18"
+                  - generic [ref=f60e522]: "19"
+                  - generic [ref=f60e523]: "20"
+                  - generic [ref=f60e524]: "21"
+                  - generic [ref=f60e525]: "22"
+                  - generic [ref=f60e526]: "23"
+                  - generic [ref=f60e527]: "24"
+                  - generic [ref=f60e528]: "25"
+                  - generic [ref=f60e529]: "26"
+                  - generic [ref=f60e530]: "27"
+                  - generic [ref=f60e531]: "28"
+                  - generic [ref=f60e532]: "29"
+                  - generic [ref=f60e533]: "30"
+                  - generic [ref=f60e534]: "31"
+                  - generic [ref=f60e535]: "32"
+                  - generic [ref=f60e536]: "33"
+                  - generic [ref=f60e537]: "34"
+                  - generic [ref=f60e538]: "35"
+                  - generic [ref=f60e539]: "36"
+                  - generic [ref=f60e540]: "37"
+                  - generic [ref=f60e541]: "38"
+                  - generic [ref=f60e542]: "39"
+                  - generic [ref=f60e543]: "40"
+                  - generic [ref=f60e544]: "41"
+                - textbox [ref=f60e472]:
+                  - generic [ref=f60e473]: rules_version = '2';
+                  - generic [ref=f60e545]: "service cloud.firestore {"
+                  - generic [ref=f60e546]: "match /databases/{database}/documents {"
+                  - generic [ref=f60e548]: "function isSignedIn() {"
+                  - generic [ref=f60e549]: return request.auth != null;
+                  - generic [ref=f60e550]: "}"
+                  - generic [ref=f60e552]: "function hasRole(role) {"
+                  - generic [ref=f60e553]: return isSignedIn() && (
+                  - generic [ref=f60e554]: request.auth.token.role == role ||
+                  - generic [ref=f60e555]: (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+                  - generic [ref=f60e556]: get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role)
+                  - generic [ref=f60e557]: );
+                  - generic [ref=f60e558]: "}"
+                  - generic [ref=f60e560]: "function isAdmin() {"
+                  - generic [ref=f60e561]: return hasRole('admin');
+                  - generic [ref=f60e562]: "}"
+                  - generic [ref=f60e564]: "function isSeller() {"
+                  - generic [ref=f60e565]: return hasRole('seller');
+                  - generic [ref=f60e566]: "}"
+                  - generic [ref=f60e568]: "function isInvestigator() {"
+                  - generic [ref=f60e569]: return hasRole('investigator');
+                  - generic [ref=f60e570]: "}"
+                  - generic [ref=f60e572]: "function isAiAnalyst() {"
+                  - generic [ref=f60e573]: return hasRole('ai_analyst');
+                  - generic [ref=f60e574]: "}"
+                  - generic [ref=f60e576]: "match /users/{userId} {"
+                  - generic [ref=f60e577]: "allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());"
+                  - generic [ref=f60e578]: "allow create: if isSignedIn()"
+                  - generic [ref=f60e579]: "&& request.auth.uid == userId"
+                  - generic [ref=f60e580]: "&& request.resource.data.role in ['customer', 'seller']"
+                  - generic [ref=f60e581]: "&& request.resource.data.status == 'Active';"
+                  - generic [ref=f60e582]: "allow update: if isSignedIn() && ("
+                  - generic [ref=f60e583]: (request.auth.uid == userId
+                  - generic [ref=f60e584]: "&& request.resource.data.role == resource.data.role"
+  - generic "Gemini in Firebase" [ref=f60e88]:
+    - generic [ref=f60e89]:
+      - generic [ref=f60e90]:
+        - 'button "Google Account: Mohamed Umar M A (mohamedumar0607@gmail.com)" [ref=f60e98] [cursor=pointer]'
+        - button "Open alerts" [ref=f60e102] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e103]: notifications
+        - button "Chat with Gemini (Alt+G)" [ref=f60e111] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e113]: spark
+        - button "Help" [ref=f60e116] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e117]: contact_support
+        - separator [ref=f60e120]
+        - button "Activate Cloud Shell" [ref=f60e121] [cursor=pointer]:
+          - tooltip [aria-hidden] [ref=f60e127]
+        - button "Toggle Learn Panel" [ref=f60e130] [cursor=pointer]:
+          - img [aria-hidden] [ref=f60e131]: school
+      - 'button "Current theme: Light, adjust theme" [ref=f60e135] [cursor=pointer]':
+        - img [aria-hidden] [ref=f60e136]: dark_mode
