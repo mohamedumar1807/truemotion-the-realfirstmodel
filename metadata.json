@@ -1,0 +1,11 @@
+{
+  "name": "Remix TrueMotion QC the first  model",
+  "description": "Watch trust, verification, traceability, and transaction platform. Know the Watch. Trust the Journey.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --color-slate-950: #050505;
+  --color-slate-900: #0f0f0f;
+  --color-slate-850: #141414;
+  --color-slate-800: #1a1a1a;
+  --color-slate-750: #222222;
+  --color-slate-700: #282828;
+  --color-slate-600: #333333;
+  --color-slate-500: #555555;
+  --color-slate-400: #888888;
+  --color-slate-300: #aaaaaa;
+  --color-slate-200: #cccccc;
+  --color-slate-100: #e0e0e0;
+  --color-slate-50: #ffffff;
+
+  --color-amber-300: #d6b876;
+  --color-amber-400: #C5A059;
+  --color-amber-500: #C5A059;
+  --color-amber-600: #b38d43;
+  --color-amber-700: #967330;
+  --color-amber-800: #6e5421;
+  --color-amber-900: #3d2f13;
+  --color-amber-950: #1a1408;
+
+  --color-gold: #C5A059;
+  --color-gold-hover: #b8934b;
+  --color-gold-muted: rgba(197, 160, 89, 0.2);
+
+  --font-serif: 'Cinzel', Georgia, serif;
+  --font-luxury: 'Cinzel', Georgia, serif;
+  --font-mono-code: 'JetBrains Mono', 'Space Mono', monospace;
+}
+
+@layer base {
+  body {
+    background-color: #080D1A;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 100% 40%, rgba(15, 23, 42, 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 0% 80%, rgba(197, 160, 89, 0.03) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: #F8FAFC;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-luxury {
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+  }
+
+  .font-serif-watch {
+    font-family: 'Cinzel', Georgia, serif;
+  }
+
+  .font-mono-code {
+    font-family: 'JetBrains Mono', 'Space Mono', monospace;
+  }
+}
+
+/* Verification Emerald Glows & Tech Styles */
+.glow-emerald-subtle {
+  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.25);
+}
+
+.glow-emerald-border {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+}
+
+.glow-emerald-pulse {
+  animation: emeraldPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes emeraldPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
+  }
+}
+
+/* Royal Gold & Luxury Horological Accents */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F9F2DB 0%, #E8D28A 25%, #D4AF37 55%, #AA7C11 85%, #DFBF77 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-subtle {
+  background: linear-gradient(180deg, #FFFFFF 0%, #E8D39E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-platinum {
+  background: linear-gradient(180deg, #FFFFFF 0%, #D4D6DE 70%, #A4A7B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F5E6B8 35%, #D4AF37 60%, #9B772E 100%);
+}
+
+.btn-royal-gold {
+  background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 35%, #C5A059 70%, #A67D28 100%);
+  color: #0A0B0E;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-royal-gold:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.btn-royal-gold:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.btn-royal-outline {
+  background: rgba(14, 16, 24, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #E6CA65;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(212, 175, 55, 0.15);
+  transition: all 0.25s ease;
+}
+
+.btn-royal-outline:hover {
+  border-color: rgba(212, 175, 55, 0.8);
+  background: rgba(26, 22, 13, 0.9);
+  color: #FFF;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+.bg-royal-card {
+  background: linear-gradient(180deg, rgba(16, 18, 26, 0.96) 0%, rgba(9, 10, 15, 0.98) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: 0 12px 40px -8px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.08), inset 0 0 12px rgba(212, 175, 55, 0.03);
+}
+
+.bg-royal-card:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow: 0 16px 45px -8px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+.royal-glass {
+  background: rgba(12, 14, 20, 0.88);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+}
+
+.royal-gold-border {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.royal-gold-glow {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.22);
+}
+
+/* Guilloché / Horological Micro-Pattern */
+.guilloche-pattern {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle hairline divider */
+.border-hairline {
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+/* Custom scrollbars for data tables and logs */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07080B;
+}
+::-webkit-scrollbar-thumb {
+  background: #252219;
+  border-radius: 9999px;
+  border: 1px solid #3d3521;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
